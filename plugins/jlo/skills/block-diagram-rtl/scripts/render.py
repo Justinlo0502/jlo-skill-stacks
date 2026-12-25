@@ -76,18 +76,31 @@ def num(v):
 
 
 def split_range(s):
-    """'data[7:0]' -> ('data', 8); '[W-1:0]' -> ('', 'W'); 'clk' -> ('clk', None)"""
-    m = re.fullmatch(r"([^\[]*)\[(.+?)(?::(.+))?\]", s)
+    """'data[7:0]' -> ('data', 8); '[W-1:0]' -> ('', 'W'); '[D-1:0][W-1:0]' -> ('', 'DxW'); 'clk' -> ('clk', None)"""
+    m = re.fullmatch(r"([^\[]*)((?:\[[^\[\]]+\])+)", s)
     if not m:
         return s, None
-    name, hi, lo = m.groups()
-    if lo is None:
-        return name, 1
+    name, dims = m.groups()
+    sizes = [width_of(d) for d in re.findall(r"\[([^\[\]]+)\]", dims)]
+    return name, sizes[0] if len(sizes) == 1 else "\u00d7".join(str(x) for x in sizes)
+
+
+def width_of(r):
+    hi, sep, lo = r.partition(":")
+    hi, lo = hi.strip(), lo.strip()
+    if not sep:
+        return 1
     try:
-        return name, abs(int(hi) - int(lo)) + 1
+        return abs(int(hi) - int(lo)) + 1
     except ValueError:
+        pass
+    m = re.fullmatch(re.escape(lo) + r"\s*\+\s*(\d+)", hi)        # [j+3:j]
+    if m:
+        return int(m.group(1)) + 1
+    if lo == "0":
         m = re.fullmatch(r"(.+?)\s*-\s*1", hi)
-        return name, m.group(1) if m and lo.strip() == "0" else f"{hi}:{lo}"
+        return m.group(1) if m else f"{hi}+1"
+    return f"{hi}:{lo}"
 
 
 # ---------------------------------------------------------------- symbols
@@ -125,7 +138,7 @@ class Node:
         self.prims.append(("line", [("M", 0, y - 7), ("L", 12, y), ("L", 0, y + 7)]))
         self.pin("clk", "left", 0, y, "in")["stub"] = name
 
-    def reset(self, name, x=None):
+    def reset(self, name, x=None, value=None):
         """Reset pin at the bottom, with a bubble when it is active low."""
         x = up(self.w / 2) if x is None else x
         p = self.pin("rst", "bottom", x, self.h, "in")
@@ -133,7 +146,7 @@ class Node:
         if re.search(r"(_n|_ni|_b|_l|n)$", name) and name not in ("in",):
             self.prims.append(("dot", x, self.h + 4, 4))
             p["ay"] = self.h + 8
-        self.text("R", x, self.h - 10)
+        self.text("R" if value is None else f"R={value}", x, self.h - 10)
 
     def extent(self):
         r = [(0, 0, self.w, self.h)] + self.halo
@@ -165,7 +178,7 @@ def make_reg(d, ctx):
     clk, rst = clocked(d, ctx, True)
     n.clock(n.h - 20, clk or "clk")
     if rst:
-        n.reset(rst)
+        n.reset(rst, value=d.get("rst_value"))
     n.title(d.get("name", d["id"]))
     return n
 
@@ -183,7 +196,7 @@ def make_pipe(d, ctx):
     clk, rst = clocked(d, ctx, True)
     n.clock(n.h - 20, clk or "clk")
     if rst:
-        n.reset(rst, 20)
+        n.reset(rst, 20, value=d.get("rst_value"))
     n.title(d.get("name", d["id"]))
     return n
 
@@ -327,7 +340,7 @@ def make_const(d, ctx):
     v = str(d.get("value", d.get("name", "0")))
     n = Node(d["id"], "const", up(text_w(v, WIRE_PX) + 8), 40)
     n.text(v, n.w - 5, 20, "end", px=WIRE_PX)
-    n.pin("y", "right", n.w, 20, "out", bits=d.get("bits"), text="[" if "'" in v else "")   # 8'd1 shows its width
+    n.pin("y", "right", n.w, 20, "out", bits=d.get("bits"), text="[" if "'" in v or '"' in v else "")   # 8'd1 and "000" show their width
     return n
 
 
@@ -361,7 +374,10 @@ def make_block(d, ctx):
     typ = d["type"]
     ins, outs, tops, bots = ([split_range(p) for p in d.get(k, [])] for k in ("in", "out", "top", "bottom"))
     clk, rst = clocked(d, ctx, typ in ("fsm", "memory"))
-    name, desc = d.get("name", d["id"]), d.get("desc", "")
+    name = d.get("name", d["id"])
+    desc = d.get("desc") or (d.get("module", "") if typ == "module" else "")
+    lines = [str(x) for x in (desc if isinstance(desc, list) else desc.split("\n")) if x != ""]
+    extra = 20 * max(0, len(lines) - 1)
     hide = not d.get("pin_names", True)
     lab = lambda ps: max([text_w(p[0], PIN_PX) for p in ps] or [0])
     # pins of a child module that carry the default clock or reset use the usual positions
@@ -374,12 +390,14 @@ def make_block(d, ctx):
                 rst = p[0]
                 ins.remove(p)
     plain = hide and not (tops or bots or clk or rst)      # just a name between two sides
-    head = 0 if plain else 40 + (20 if tops else 0)
+    head = 0 if plain else 40 + (20 if tops else 0) + up(extra)
     rows = max(len(ins), len(outs), 1)
     h = head + 40 * rows + (40 if clk else 0) + (20 if bots or (rst and not clk) else 0)
+    if plain and len(lines) > 1:
+        h = max(h, up(24 + 18 * len(lines), 40))
     if h % 40 and not (ins or outs) and not plain:
         h += 20
-    w = max(text_w(name, NAME_PX, True) + 24, text_w(desc, PIN_PX) + 20,
+    w = max(text_w(name, NAME_PX, True) + 24, max([text_w(x, PIN_PX) for x in lines] or [0]) + 20,
             0 if hide else lab(ins) + lab(outs) + 40, 100,
             *[len(ps) * (max(40, lab(ps) + 14)) for ps in (tops, bots)])
     w = max(up(w, 40), d.get("width", 0) * U)
@@ -387,10 +405,10 @@ def make_block(d, ctx):
     n.prims.append(box(w, h))
     if typ == "memory":
         n.prims.append(("line", [("M", 0, 5), ("L", w, 5)]))
-    yn = h / 2 - (8 if desc else 0) if plain else 17 + (18 if tops else 0)
+    yn = h / 2 - 8 * len(lines) if plain else 17 + (18 if tops else 0)
     n.text(name, w / 2, yn, px=NAME_PX, bold=True)
-    if desc:
-        n.text(desc, w / 2, yn + 17)
+    for i, x in enumerate(lines):
+        n.text(x, w / 2, yn + 17 + 18 * i)
     for ps, side, role in ((ins, "left", "in"), (outs, "right", "out")):
         off = up((rows - len(ps)) * 20)
         for i, (p, bits) in enumerate(ps):
@@ -433,6 +451,11 @@ MAKERS = {"reg": make_reg, "pipe": make_pipe, "mux": make_mux, "alu": make_alu, 
 
 # ---------------------------------------------------------------- one module
 
+NODE_KEYS = {"id", "type", "at", "name", "bits", "mark", "nc", "en", "clk", "rst", "rst_value", "lanes", "inputs", "cases", "sel",
+             "symbol", "flags", "op", "gate", "neg", "value", "out", "in", "top", "bottom", "desc", "pin_names", "width",
+             "module", "nodes", "wires", "class"}
+
+
 class Module:
     """An expanded module: ports on its frame, symbols and wires inside."""
 
@@ -457,6 +480,9 @@ class Module:
                 if key not in s:
                     self.fail(f"node {s.get('id', s)}: missing '{key}'")
             nid = s["id"]
+            odd = sorted(set(s) - NODE_KEYS)
+            if odd:
+                self.warn.append(f"{self.path}: node '{nid}' has unknown fields {', '.join(odd)}; they are ignored")
             if nid in self.nodes or nid in self.ports or "." in nid:
                 self.fail(f"id '{nid}' is used twice, equals a port name, or contains a dot")
             if s["type"] not in MAKERS:
@@ -550,17 +576,29 @@ class Module:
             kind = wr.get("kind", "data")
             if kind not in ("data", "control"):
                 self.fail(f"wire {name}: kind must be data or control")
-            if wr.get("tag"):
+            tag = wr.get("tag")
+            if tag:
                 label = label or wr["from"].split(".")[0]
+                named = as_list(wr["to"])
+                if isinstance(tag, list) and set(tag) - set(named):
+                    self.fail(f"wire {name}: 'tag' lists {sorted(set(tag) - set(named))}, which are not in 'to'")
+                # an output port is always wired: a stub on a port at the far edge helps nobody
+                tagged = [p for t, p in zip(named, sinks) if (tag is True or t in tag) and p["node"].type != "port"]
                 mark = self.check_mark(wr, f"wire {name}")
                 look = (MARKS[mark][2] if mark else CTL if kind == "control" else INK, BIT if str(bits) == "1" else BUS)
-                for p in sinks + [src]:
-                    p["look"] = look
-                for p in sinks:
-                    p["stub"] = label
-                if src["node"].type != "port":
+                for p in tagged:
+                    p["look"], p["stub"] = look, label
+                sinks = [p for p in sinks if p not in tagged]
+                src["look"], src["tag"] = look, label
+                if not sinks:
                     src["stub"] = label
-                continue
+                    continue
+                src["used"] = True
+                if not tagged:
+                    src["tag"] = None
+            if not wr.get("bits") and all(p["bits"] is None for p in sinks + [src]) \
+                    and src["node"].type in ("add", "alu"):
+                self.warn.append(f"{self.path}: wire {name} has no width, so it is drawn as 1 bit; set 'bits'")
             self.nets.append(dict(i=len(self.nets), name=name, src=src, sinks=sinks, bits=bits, label=label,
                                   kind=kind, sw=BIT if str(bits) == "1" else BUS,
                                   mark=self.check_mark(wr, f"wire {name}"), marked={}, show=str(bits) != "1" and "[" not in src["text"]))
@@ -585,6 +623,13 @@ class Module:
             for p in n.pins:
                 if p["stub"]:
                     self.add_stub(n, p)
+        # a port that only feeds named stubs shows the same stub, so it does not look unconnected
+        for name, p in self.ports.items():
+            q = p.pins[0]
+            if p.loose and not q["stub"] and (q.get("drv") or name in stubs or q["used"]):
+                q["stub"] = q.get("tag") or name
+                p.halo = []
+                self.add_stub(p, q)
 
     @staticmethod
     def add_stub(n, p):
@@ -733,6 +778,11 @@ class Module:
                                 for q in ends if q["node"].type != "port")
                     if ys:
                         p.want = ys[0][1]
+                if p.want is None and p.pins[0]["stub"] not in (None, self.ctx["clk"], self.ctx["rst"]):
+                    peers = [(abs(n.col - p.col), n.y + q["y"]) for n in nodes for q in n.pins
+                             if p.pins[0]["stub"] in (q["stub"], q.get("tag"))]
+                    if peers:
+                        p.want = min(peers)[1]
             live = sorted((p for p in ps if p.want is not None), key=lambda p: p.want)
             # keep 2 grid steps between ports, moving each as little as possible
             for p in live:

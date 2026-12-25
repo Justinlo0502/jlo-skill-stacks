@@ -11,7 +11,7 @@ You write a JSON spec that says which symbols exist, roughly where they sit, and
 
 ## Steps
 
-1. **Read the RTL**, or the user's description if there is no code yet. Every symbol and wire needs a source. Do not invent a reset, an enable or a width; ask or say what you assumed.
+1. **Read the RTL**, or the user's description if there is no code yet. For RTL, follow [references/translating.md](references/translating.md): it says how each construct becomes symbols. Every symbol and wire needs a source. Do not invent a reset, an enable or a width; ask or say what you assumed.
 2. **Pick the level.** Decide what the reader should learn and draw only that. Expand the modules that matter and leave the rest as closed boxes.
 3. **Write the spec** as `<name>.json` following [references/spec.md](references/spec.md). Start from the closest example:
    - [counter.json](examples/counter.json): register, mux, adder, feedback
@@ -26,7 +26,7 @@ You write a JSON spec that says which symbols exist, roughly where they sit, and
 
    It writes `<name>.drawio` and `<name>.svg` beside the spec. It writes nothing if an input is undriven, a pin has two drivers or a wire cannot be routed. Read the warnings too: a width mismatch or an unused output is often a mistake in the spec.
 5. **Look at the result** if you have a browser or image tool. Is the main data path a mostly straight line from left to right? Does any wire take a long detour? Fix it by changing `at`, not by adding more wires.
-6. **Check it against the RTL**: each register's enable and reset, the order of the mux inputs, and each bus width.
+6. **Check it against the RTL**, going back to the code, not to your spec: for every register, the next value, the enable, the reset value and whether the reset is used at all; every `!` and `~`; the order of the mux inputs; each bus width; and that each signal name is the one the RTL uses at that point. If subagents are available and the diagram matters, have a second one do this review.
 7. **Deliver** the `.drawio` as the editable file and the `.svg` for documents. Say what you left out or assumed.
 
 If the user has edited the `.drawio` by hand, do not re-render over it. Edit that file, or render under a new name with `-o`.
@@ -58,6 +58,6 @@ Say in your reply what the colour stands for.
 - Keep it compact. The symbols should dominate the picture, not the wires between them, and the text must be readable when the whole diagram fits on a page. Do not leave empty columns.
 - If the renderer warns that the drawing is wide, fold it: put submodules above each other in one column instead of one long row, close a submodule, or tag control wires.
 - Aim for 5 to 15 symbols per module. Above that, close a submodule or make a second diagram.
-- Do not go down to gates unless the gates are the subject. One gate that forms an enable is fine; an adder made of gates is not.
+- Draw a one-line enable, valid or ready expression as its gates. Do not build adders, comparators or decoders out of gates.
 
 [references/conventions.md](references/conventions.md) explains where these conventions come from. Read it when the user questions a symbol or wants a different house style.

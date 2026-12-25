@@ -37,7 +37,7 @@ Every node has `id`, `type` and `at: [column, row]`. `name` is the text shown an
 
 | `type` | Pins (inputs; outputs) | Extra fields |
 |---|---|---|
-| `reg` | `d`, `en`; `q` | `en: true` adds the enable pin |
+| `reg` | `d`, `en`; `q` | `en: true` adds the enable pin; `rst_value: "1"` shows a reset value other than zero |
 | `pipe` | one lane per name, same name on both sides | `lanes: ["pc[31:0]", "valid"]` |
 | `mux` | `0`, `1`, ... and `sel`; `y` | `inputs` (default 2), `cases: ["ADD", "SUB"]` for other labels, `sel: "top"` |
 | `add` | `a`, `b`; `y` | `symbol`, for example `"-"` |
@@ -57,6 +57,8 @@ Every node has `id`, `type` and `at: [column, row]`. `name` is the text shown an
 
 **Clock and reset.** `reg`, `pipe`, `fsm` and `memory` get a clock stub, and a reset stub when `rst` is set. Override per node with `"clk": "clk_rx"` or `"rst": null`. A `block` is clocked only if it has its own `"clk"`. Set `"rst": null` on registers without a reset, because the difference matters. A reset name ending in `n` or `_n` gets the active-low bubble.
 
+**Descriptions.** `desc` may be a list of lines, for example the equations of a decode block. A closed `module` shows its `module` name.
+
 **Open submodule.** Give a `module` node its own `in`, `out`, `nodes` and `wires`. `module` is the module name and `name` the instance name. List `clk` and `rst_n` in its `in`; they connect by name.
 
 ```json
@@ -72,8 +74,8 @@ Every node has `id`, `type` and `at: [column, row]`. `name` is the text shown an
 | `to` | One sink, or a list for fan-out. Use one wire per source |
 | `label` | Signal name. Label nets that have a name in the RTL and leave out the obvious ones |
 | `bits` | Only needed when neither end has a width |
-| `kind` | `data` (default) or `control` |
-| `tag` | `true` draws a named stub at each end instead of a line |
+| `kind` | `data` (default) or `control`. It colours the whole wire, every sink |
+| `tag` | `true` draws a named stub at each end instead of a line. A list of sinks, as in `["mux.sel"]`, tags only those. Output ports are always wired |
 
 Use `tag` for control signals that cross the whole diagram, such as decoder outputs in a processor. Keep local control, such as an enable from the gate beside it, as a real wire.
 
