@@ -1,6 +1,6 @@
 # jlo-skill-stacks
 
-My own agent skills, plus skill stacks I have forked. This repo is the single source; Claude Code and other agents install from it.
+Developing my own AI skill stack as I work on my projects.
 
 ## Install
 
