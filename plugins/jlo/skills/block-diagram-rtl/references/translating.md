@@ -54,4 +54,4 @@ State in your reply whether reset is synchronous or asynchronous. The symbol doe
 
 ## Names
 
-Use the RTL's names, on the wire where the RTL uses them. If the code drives a mux with `t_ctr_inc`, do not draw it from `state_update` because they happen to be equal. A wire label such as `!start` does not invert anything: draw the inverter or `neg`.
+Use the RTL's names, on the wire where the RTL uses them. When one wire stands for several signals, label it with their names (`a_reg..h_reg`), not a new one such as `a_h`. An output of a block is the signal that block drives (`ready_flag`), not the port it is later assigned to. If the code drives a mux with `t_ctr_inc`, do not draw it from `state_update` because they happen to be equal. A wire label such as `!start` does not invert anything: draw the inverter or `neg`.
