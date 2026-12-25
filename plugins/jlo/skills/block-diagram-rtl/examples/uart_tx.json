@@ -45,7 +45,7 @@
       "in": ["line_sel[1:0]", "load", "shift", "data[7:0]", "clk", "rst_n"],
       "out": ["txd"],
       "nodes": [
-        {"id": "u_sh", "type": "block", "class": "register", "name": "shift_reg", "desc": "8 bit, LSB first", "clk": "clk", "at": [0, 1], "in": ["load", "shift", "d[7:0]"], "out": ["q0"]},
+        {"id": "u_sh", "type": "block", "name": "shift_reg", "desc": "8 bit, LSB first", "clk": "clk", "at": [0, 1], "in": ["load", "shift", "d[7:0]"], "out": ["q0"]},
         {"id": "hi", "type": "const", "value": "1'b1", "bits": 1, "at": [0.5, 0]},
         {"id": "lo", "type": "const", "value": "1'b0", "bits": 1, "at": [0.5, 0.5]},
         {"id": "m_line", "type": "mux", "sel": "top", "inputs": 3, "at": [1, 1]},

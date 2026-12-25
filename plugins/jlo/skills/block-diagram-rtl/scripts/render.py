@@ -29,15 +29,13 @@ BIT, BUS = 1.5, 3.2         # stroke widths of a single bit and of a bus
 PIN_PX, NAME_PX, WIRE_PX = 14, 16, 14
 HEAD_PX = 18
 HEAD = 40                   # title strip of an expanded module
-# class: (legend name, fill, border)
-CLASSES = {
-    "register": ("Register", "#C6D6E9", "#4F6C8E"),
-    "mux":      ("Mux", "#EFDDB9", "#94743B"),
-    "arith":    ("Arithmetic", "#C8DEC9", "#578360"),
-    "logic":    ("Logic", "#C3DFDF", "#47797E"),
-    "memory":   ("Memory", "#E8CDDA", "#94607A"),
-    "control":  ("Control / FSM", "#D6CCE8", "#74639A"),
-    "module":   ("Module", "#E1E5EA", "#67717D"),
+DASH = "6 4"
+# Symbols are white. A colour always answers "why is this one different?", and the key says so.
+# mark: (legend name, fill, line)
+MARKS = {
+    "added":   ("Added", "#D3ECD7", "#2F7D3F"),
+    "removed": ("Removed", "#F8D7D3", "#B3392F"),
+    "focus":   ("", "#F8E7BC", "#9A6C10"),
 }
 E, S, W, N = 0, 1, 2, 3
 STEP = ((1, 0), (0, 1), (-1, 0), (0, -1))
@@ -97,8 +95,9 @@ def split_range(s):
 class Node:
     """A placed symbol. Coordinates are local to the symbol until placed."""
 
-    def __init__(self, nid, typ, cls, w, h):
-        self.id, self.type, self.cls, self.w, self.h = nid, typ, cls, w, h
+    def __init__(self, nid, typ, w, h):
+        self.id, self.type, self.w, self.h = nid, typ, w, h
+        self.mark, self.spec = None, {}
         self.x = self.y = 0
         self.col = self.row = 0
         self.pins, self.prims, self.texts, self.halo = [], [], [], []
@@ -153,7 +152,7 @@ def clocked(d, ctx, default):
 
 def make_reg(d, ctx):
     en = d.get("en", False)
-    n = Node(d["id"], "reg", "register", 80, 120 if en else 80)
+    n = Node(d["id"], "reg", 80, 120 if en else 80)
     bits = d.get("bits")
     n.prims.append(box(n.w, n.h))
     n.pin("d", "left", 0, 20, "in", bits=bits)
@@ -175,7 +174,7 @@ def make_pipe(d, ctx):
     lanes = d.get("lanes") or []
     if not lanes:
         raise SpecError(f"'{d['id']}': a pipe needs 'lanes', one name per signal it registers")
-    n = Node(d["id"], "pipe", "register", 40, 40 * len(lanes) + 40)
+    n = Node(d["id"], "pipe", 40, 40 * len(lanes) + 40)
     n.prims.append(box(n.w, n.h))
     for i, l in enumerate(lanes):
         name, bits = split_range(l)
@@ -196,7 +195,7 @@ def make_mux(d, ctx):
         k = len(cases)
     tw = max(text_w(c, PIN_PX) for c in cases)
     w, h, top = (40 if tw < 24 else 80), 40 * k, d.get("sel", "bottom") == "top"
-    n = Node(d["id"], "mux", "mux", w, h)
+    n = Node(d["id"], "mux", w, h)
     s = 16 if k == 2 else 20
     n.prims.append(("body", [("M", 0, 0), ("L", w, s), ("L", w, h - s), ("L", 0, h), ("Z",)]))
     bits = d.get("bits")
@@ -214,7 +213,7 @@ def make_mux(d, ctx):
 
 
 def make_alu(d, ctx):
-    n = Node(d["id"], "alu", "arith", 80, 120)
+    n = Node(d["id"], "alu", 80, 120)
     n.prims.append(("body", [("M", 0, 0), ("L", 80, 30), ("L", 80, 90), ("L", 0, 120), ("L", 0, 74),
                              ("L", 16, 60), ("L", 0, 46), ("Z",)]))
     bits = d.get("bits")
@@ -237,7 +236,7 @@ def make_alu(d, ctx):
 
 
 def make_add(d, ctx):
-    n = Node(d["id"], "add", "arith", 40, 80)
+    n = Node(d["id"], "add", 40, 80)
     n.prims.append(("body", [("M", 0, 0), ("L", 40, 20), ("L", 40, 60), ("L", 0, 80), ("L", 0, 50),
                              ("L", 10, 40), ("L", 0, 30), ("Z",)]))
     bits = d.get("bits")
@@ -263,7 +262,7 @@ def make_op(d, ctx):
         raise SpecError(f"'{d['id']}': an op needs a 'symbol' such as ==, <<2 or \u00d7")
     one = d.get("inputs", 2) == 1
     w = max(40, up(text_w(sym, PIN_PX, True) + 20)) if one else 60
-    n = Node(d["id"], "op", "logic" if d.get("class") == "logic" else "arith", w, 40 if one else 80)
+    n = Node(d["id"], "op", w, 40 if one else 80)
     if one:
         k = 20 * 0.4477
         n.prims.append(("body", [("M", 20, 0), ("L", w - 20, 0), ("C", w - k, 0, w, k, w, 20), ("C", w, 40 - k, w - k, 40, w - 20, 40),
@@ -290,7 +289,7 @@ def make_gate(d, ctx):
         raise SpecError(f"'{d['id']}': a gate takes 2 to 4 inputs; use a block for more")
     h = {1: 40, 2: 80, 3: 80, 4: 120}[k]
     ys = {1: [20], 2: [20, 60], 3: [20, 40, 60], 4: [20, 40, 80, 100]}[k]
-    n = Node(d["id"], "gate", "logic", 60 if k > 1 else 40, h)
+    n = Node(d["id"], "gate", 60 if k > 1 else 40, h)
     r, t, b, m = n.w - (8 if neg_out else 0), 8, h - 8, h / 2
     x0 = 7 if base == "xor" else 0
     if base == "buf":
@@ -326,7 +325,7 @@ def make_gate(d, ctx):
 
 def make_const(d, ctx):
     v = str(d.get("value", d.get("name", "0")))
-    n = Node(d["id"], "const", None, up(text_w(v, WIRE_PX) + 8), 40)
+    n = Node(d["id"], "const", up(text_w(v, WIRE_PX) + 8), 40)
     n.text(v, n.w - 5, 20, "end", px=WIRE_PX)
     n.pin("y", "right", n.w, 20, "out", bits=d.get("bits"), text="[" if "'" in v else "")   # 8'd1 shows its width
     return n
@@ -337,7 +336,7 @@ def make_split(d, ctx):
     if not many:
         raise SpecError(f"'{d['id']}': {d['type']} needs a list of slices in '{'out' if d['type'] == 'split' else 'in'}'")
     k, out = len(many), d["type"] == "split"
-    n = Node(d["id"], d["type"], None, 20, 40 * k)
+    n = Node(d["id"], d["type"], 20, 40 * k)
     n.prims.append(("bar", [("M", 7, 6), ("L", 13, 6), ("L", 13, n.h - 6), ("L", 7, n.h - 6), ("Z",)]))
     for i, s in enumerate(many):
         y = 20 + 40 * i
@@ -360,9 +359,6 @@ def make_split(d, ctx):
 
 def make_block(d, ctx):
     typ = d["type"]
-    cls = {"fsm": "control", "memory": "memory", "module": "module"}.get(typ, d.get("class", "logic"))
-    if cls not in CLASSES:
-        raise SpecError(f"'{d['id']}': class '{cls}' is not one of {', '.join(CLASSES)}")
     ins, outs, tops, bots = ([split_range(p) for p in d.get(k, [])] for k in ("in", "out", "top", "bottom"))
     clk, rst = clocked(d, ctx, typ in ("fsm", "memory"))
     name, desc = d.get("name", d["id"]), d.get("desc", "")
@@ -387,7 +383,7 @@ def make_block(d, ctx):
             0 if hide else lab(ins) + lab(outs) + 40, 100,
             *[len(ps) * (max(40, lab(ps) + 14)) for ps in (tops, bots)])
     w = max(up(w, 40), d.get("width", 0) * U)
-    n = Node(d["id"], typ, cls, w, h)
+    n = Node(d["id"], typ, w, h)
     n.prims.append(box(w, h))
     if typ == "memory":
         n.prims.append(("line", [("M", 0, 5), ("L", w, 5)]))
@@ -419,7 +415,7 @@ def make_block(d, ctx):
 
 def make_port(name, bits, role, label):
     w = up(text_w(label, WIRE_PX, True) + 24)
-    n = Node(name, "port", None, w, 20)
+    n = Node(name, "port", w, 20)
     n.prims.append(("port", [("M", 0, 1), ("L", w - 9, 1), ("L", w, 10), ("L", w - 9, 19), ("L", 0, 19), ("Z",)]))
     n.text(label, (w - 7) / 2, 10, px=WIRE_PX, bold=True)
     if role == "in":
@@ -446,7 +442,8 @@ class Module:
         self.path = path or self.name
         self.warn = []
         self.nodes, self.ports = {}, {}
-        self.ctx = ctx = {"clk": d.get("clk", ctx["clk"]), "rst": d.get("rst", ctx["rst"])}
+        self.mark = None
+        self.ctx = ctx = {"focus": ctx.get("focus"), "clk": d.get("clk", ctx["clk"]), "rst": d.get("rst", ctx["rst"])}
         for role in ("in", "out"):
             for s in d.get(role, []):
                 name, bits = split_range(s)
@@ -472,6 +469,9 @@ class Module:
                 except SpecError as e:
                     self.fail(str(e))
             n.col, n.row = s["at"]
+            n.spec, n.mark = s, self.check_mark(s, nid)
+            if n.child:
+                n.child.mark = n.mark
             n.nc = as_list(s.get("nc", []))
             self.nodes[nid] = n
         self.connect(d.get("wires", []))
@@ -479,11 +479,19 @@ class Module:
     def fail(self, msg):
         raise SpecError(f"module '{self.path}': {msg}")
 
+    def check_mark(self, d, what):
+        m = d.get("mark")
+        if m is not None and m not in MARKS:
+            self.fail(f"{what}: mark '{m}' is not one of {', '.join(MARKS)}")
+        if m == "focus" and not self.ctx["focus"]:
+            self.fail(f"{what}: mark 'focus' needs a top-level 'focus' text that says what the colour means")
+        return m
+
     def expand(self, s, ctx):
         m = Module(s, ctx, f"{self.path}.{s['id']}")
         m.solve()
         self.warn += m.warn
-        n = Node(s["id"], "expanded", None, m.w, m.h)
+        n = Node(s["id"], "expanded", m.w, m.h)
         n.child = m
         for p in m.ports.values():
             left = p.role == "in"
@@ -544,7 +552,8 @@ class Module:
                 self.fail(f"wire {name}: kind must be data or control")
             if wr.get("tag"):
                 label = label or wr["from"].split(".")[0]
-                look = (CTL if kind == "control" else INK, BIT if str(bits) == "1" else BUS)
+                mark = self.check_mark(wr, f"wire {name}")
+                look = (MARKS[mark][2] if mark else CTL if kind == "control" else INK, BIT if str(bits) == "1" else BUS)
                 for p in sinks + [src]:
                     p["look"] = look
                 for p in sinks:
@@ -554,7 +563,7 @@ class Module:
                 continue
             self.nets.append(dict(i=len(self.nets), name=name, src=src, sinks=sinks, bits=bits, label=label,
                                   kind=kind, sw=BIT if str(bits) == "1" else BUS,
-                                  show=str(bits) != "1" and "[" not in src["text"]))
+                                  mark=self.check_mark(wr, f"wire {name}"), marked={}, show=str(bits) != "1" and "[" not in src["text"]))
         for n in self.nodes.values():
             for p in n.pins:
                 if p["name"] in n.nc:
@@ -984,8 +993,21 @@ class Module:
 
 # ---------------------------------------------------------------- output
 
-def wire_style(e):
-    return CTL if e["kind"] == "control" else INK, e["sw"]
+def wire_style(e, mark=None):
+    return MARKS[mark][2] if mark else CTL if e["kind"] == "control" else INK, e["sw"]
+
+
+def edge_marks(e):
+    """The mark of each stretch of a net: that of the sinks behind it, if they all agree."""
+    def sinks(end):
+        if end[0] == "pin":
+            return [end[1]]
+        return [t for a, b, _ in e["edges"] if a == end for t in sinks(b)]
+    out = []
+    for _, b, _ in e["edges"]:
+        ms = {e["mark"] or e["marked"].get(id(t)) for t in sinks(b)}
+        out.append(ms.pop() if len(ms) == 1 else None)
+    return out
 
 
 def stub_line(n, p):
@@ -997,35 +1019,84 @@ def stub_line(n, p):
 
 def style_of(n, kind):
     """(fill, stroke, width)"""
+    fill, line = MARKS[n.mark][1:] if n.mark else ("#FFFFFF", INK)
     if kind == "bar":
-        return INK, INK, 1
+        return line, line, 1
     if kind == "port":
-        return "#FFFFFF", FRAME, 1.5
-    _, fill, edge = CLASSES[n.cls]
-    return {"body": (fill, edge, 2), "line": ("none", edge, 1.6), "dot": ("#FFFFFF", edge, 1.6)}[kind]
+        return fill, line if n.mark else FRAME, 1.5
+    return {"body": (fill, line, 2), "line": ("none", line, 1.6), "dot": ("#FFFFFF", line, 1.6)}[kind]
 
 
-def frame_fill(depth):
-    return "#FBFCFD" if depth % 2 == 0 else "#F1F4F7"
+def text_colour(n, col):
+    """A constant has no body to fill, so a mark colours its text."""
+    return MARKS[n.mark][2] if n.mark and n.type == "const" else col
 
 
-def legend(top, right):
-    """Classes and line types in use: (class or line, name, x, y) and the total height."""
-    used, lines = set(), set()
+def frame_style(m, depth):
+    """(fill, stroke, width)"""
+    if m.mark:
+        return MARKS[m.mark][1], MARKS[m.mark][2], 2
+    return "#FFFFFF" if depth == 0 else "#F3F5F7" if depth % 2 else "#FFFFFF", FRAME, 2 if depth == 0 else 1.6
+
+
+def compare(old, new):
+    """Mark what differs between two modules: red in the old one, green in the new one."""
+    def pair(a, b, set_a, set_b):
+        for k in [*a, *(k for k in b if k not in a)]:
+            if k not in a or k not in b or a[k][0] != b[k][0]:
+                if k in a:
+                    set_a(a[k][1], "removed")
+                if k in b:
+                    set_b(b[k][1], "added")
+
+    def set_node(n, m):
+        n.mark = m
+        if n.child:
+            n.child.mark = m
+    pair({k: ((p.role, str(p.pins[0]["bits"])), p) for k, p in old.ports.items()},
+         {k: ((p.role, str(p.pins[0]["bits"])), p) for k, p in new.ports.items()}, set_node, set_node)
+    skip = ("at", "mark", "nodes", "wires")
+
+    def key(n):      # an open module is compared by its contents
+        d = {k: v for k, v in n.spec.items() if k not in skip + (("in", "out") if n.child else ())}
+        return json.dumps([d, bool(n.child)], sort_keys=True)
+    pair({k: (key(n), n) for k, n in old.nodes.items()}, {k: (key(n), n) for k, n in new.nodes.items()}, set_node, set_node)
+    for k, n in new.nodes.items():
+        if n.child and k in old.nodes and old.nodes[k].child:
+            compare(old.nodes[k].child, n.child)
+    ref = lambda p: (p["node"].id, p["name"])
+    wires = lambda m: {(ref(e["src"]), ref(t)): (str(e["bits"]), (e, t)) for e in m.nets for t in e["sinks"]}
+
+    def set_wire(w, m):
+        w[0]["marked"][id(w[1])] = m
+    pair(wires(old), wires(new), set_wire, set_wire)
+    stubs = lambda m: {ref(p): (p["stub"], p) for n in m.nodes.values() for p in n.pins if p["stub"]}
+
+    def set_stub(p, m):
+        p["look"] = (MARKS[m][2], p.get("look", (INK, BIT))[1])
+    pair(stubs(old), stubs(new), set_stub, set_stub)
+
+
+def legend(tops, right, focus):
+    """Marks and line types in use: (mark or line, name, x, y) and the total height."""
+    marks, lines = set(), set()
 
     def walk(m):
-        for n in m.nodes.values():
-            if n.cls:
-                used.add(n.cls)
+        marks.add(m.mark)
+        for n in [*m.nodes.values(), *m.ports.values()]:
+            marks.add(n.mark)
+            lines.update("ctl" for p in n.pins if p.get("look", (INK,))[0] == CTL)
             if n.child:
                 walk(n.child)
         for e in m.nets:
-            lines.add("ctl" if e["kind"] == "control" else "bit" if e["sw"] == BIT else "bus")
-        for n in m.nodes.values():
-            lines.update("ctl" for p in n.pins if p.get("look", (INK,))[0] == CTL)
-    walk(top)
+            ms = edge_marks(e)
+            marks.update(ms)
+            if None in ms:
+                lines.add("ctl" if e["kind"] == "control" else "bit" if e["sw"] == BIT else "bus")
+    for m in tops:
+        walk(m)
     names = {"bus": "Bus", "bit": "Single bit", "ctl": "Control signal"}
-    items = [(c, CLASSES[c][0], 16) for c in CLASSES if c in used] + [(k, names[k], 28) for k in names if k in lines]
+    items = [(k, MARKS[k][0] or focus, 16) for k in MARKS if k in marks] + [(k, names[k], 28) for k in names if k in lines]
     out, x, y = [], 0, 0
     for k, name, icon in items:
         w = icon + 8 + text_w(name, PIN_PX) + 22
@@ -1043,7 +1114,7 @@ def svg_path(cmds, ox=0, oy=0):
     return "".join(o)
 
 
-def to_svg(title, top, key, w, h, x0, y0, ky):
+def to_svg(title, panels, key, w, h, x0, ky):
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {num(w)} {num(h)}" width="{num(w)}" height="{num(h)}" '
          f'role="img" aria-labelledby="t" font-family="{FONT}">', f'<title id="t">{escape(title)}</title>',
          f'<rect width="{num(w)}" height="{num(h)}" fill="#FFFFFF"/>']
@@ -1052,19 +1123,23 @@ def to_svg(title, top, key, w, h, x0, y0, ky):
         o.append(f'<text x="{num(x)}" y="{num(y + px * 0.35)}" font-size="{px}" text-anchor="{anchor}"'
                  + (' font-weight="700"' if bold else "") + f' fill="{col}">{escape(str(s))}</text>')
 
+    def dash(mark):
+        return f' stroke-dasharray="{DASH}"' if mark == "removed" else ""
+
     def module(m, ox, oy, depth):
-        o.append(f'<rect x="{num(ox)}" y="{num(oy)}" width="{m.w}" height="{m.h}" fill="{frame_fill(depth)}" '
-                 f'stroke="{FRAME}" stroke-width="{2 if depth == 0 else 1.6}"/>')
+        fill, line, sw = frame_style(m, depth)
+        o.append(f'<rect x="{num(ox)}" y="{num(oy)}" width="{m.w}" height="{m.h}" fill="{fill}" '
+                 f'stroke="{line}" stroke-width="{sw}"{dash(m.mark)}/>')
         text(m.name, ox + 12, oy + 20, "start", HEAD_PX, True)
         if m.inst:
             text(m.inst, ox + 12 + text_w(m.name, HEAD_PX, True) + 8, oy + 20, "start", PIN_PX, col=FRAME)
         for e in sorted(m.nets, key=lambda e: -e["sw"]):
-            col, sw = wire_style(e)
-            for _, _, pts in e["edges"]:
+            for (_, end, pts), mark in sorted(zip(e["edges"], edge_marks(e)), key=lambda z: bool(z[1])):
+                col, sw = wire_style(e, mark)
                 o.append(f'<path d="{svg_path([("M" if i == 0 else "L", *p) for i, p in enumerate(pts)], ox, oy)}" '
-                         f'fill="none" stroke="{col}" stroke-width="{sw}"/>')
-            for x, y in e["dots"]:
-                o.append(f'<circle cx="{num(ox + x)}" cy="{num(oy + y)}" r="{4.5 if sw == BUS else 3.5}" fill="{col}"/>')
+                         f'fill="none" stroke="{col}" stroke-width="{sw}"{dash(mark)}/>')
+            for (x, y), col in zip(e["dots"], dot_colours(e)):
+                o.append(f'<circle cx="{num(ox + x)}" cy="{num(oy + y)}" r="{4.5 if e["sw"] == BUS else 3.5}" fill="{col}"/>')
         for n in [*m.nodes.values(), *m.ports.values()]:
             nx, ny = ox + n.x, oy + n.y
             for p in n.pins:
@@ -1080,13 +1155,14 @@ def to_svg(title, top, key, w, h, x0, y0, ky):
                 if pr[0] == "dot":
                     o.append(f'<circle cx="{num(nx + pr[1])}" cy="{num(ny + pr[2])}" r="{pr[3]}" fill="{fill}" stroke="{edge}" stroke-width="{sw}"/>')
                 else:
-                    o.append(f'<path d="{svg_path(pr[1], nx, ny)}" fill="{fill}" stroke="{edge}" stroke-width="{sw}"/>')
+                    o.append(f'<path d="{svg_path(pr[1], nx, ny)}" fill="{fill}" stroke="{edge}" stroke-width="{sw}"{dash(n.mark)}/>')
             for s, x, y, anchor, px, bold, col in n.texts:
+                col = text_colour(n, col)
                 text(s, nx + x, ny + y, anchor, px, bold, col)
         for e in m.nets:
             t = e["tag"]
             if t:
-                col, _ = wire_style(e)
+                col, _ = wire_style(e, edge_marks(e)[t["edge"]])
                 x, y = ox + t["x"], oy + t["y"]
                 if t["text"]:
                     text(t["text"], x, y - 9, "start", WIRE_PX, True, col)
@@ -1095,13 +1171,16 @@ def to_svg(title, top, key, w, h, x0, y0, ky):
                     o.append(f'<path d="M{num(x)} {num(y + 6)}L{num(x + 8)} {num(y - 6)}" stroke="{col}" stroke-width="1.5"/>')
                     text(e["bits"], x + 10, y - 9, "start", PIN_PX, False, col)
 
-    if title != top.name:
+    if title != panels[0][2].name:
         text(title, x0, 28, "start", 22, True)
-    module(top, x0, y0, 0)
+    for _, head, m, y in panels:
+        if head:
+            text(head, x0, y - 13, "start", HEAD_PX, True)
+        module(m, x0, y, 0)
     for k, name, x, y, icon in key:
         x, y = x + x0, y + ky
-        if k in CLASSES:
-            o.append(f'<rect x="{num(x)}" y="{num(y)}" width="16" height="16" fill="{CLASSES[k][1]}" stroke="{CLASSES[k][2]}" stroke-width="1.5"/>')
+        if k in MARKS:
+            o.append(f'<rect x="{num(x)}" y="{num(y)}" width="16" height="16" fill="{MARKS[k][1]}" stroke="{MARKS[k][2]}" stroke-width="1.5"{dash(k)}/>')
         else:
             o.append(f'<path d="M{num(x)} {num(y + 8)}h28" stroke="{CTL if k == "ctl" else INK}" stroke-width="{BUS if k == "bus" else BIT}"/>')
         text(name, x + icon + 8, y + 8, "start", PIN_PX)
@@ -1133,8 +1212,15 @@ def stencil(n, w, h):
     return base64.b64encode(c.compress(quote(xml, safe="~()*!.'").encode()) + c.flush()).decode()
 
 
-def to_drawio(title, top, key, w, h, x0, y0, ky):
+def dot_colours(e):
+    """A junction takes the colour of the wire that arrives at it."""
+    ms = edge_marks(e)
+    return [wire_style(e, next(m for (_, b, _), m in zip(e["edges"], ms) if b == ("dot", i)))[0] for i in range(len(e["dots"]))]
+
+
+def to_drawio(title, panels, key, w, h, x0, ky):
     o = []
+    dash = lambda mark: f"dashed=1;dashPattern={DASH};fixDash=1;" if mark == "removed" else ""
     font = "fontFamily=Arial;"
 
     def vertex(i, value, style, x, y, vw, vh, parent="1", extra=""):
@@ -1151,9 +1237,9 @@ def to_drawio(title, top, key, w, h, x0, y0, ky):
         vertex(i, s, f"text;html=1;align={al};verticalAlign=middle;spacing=0;spacingLeft={pad};spacingRight={pad};{font}fontSize={px};fontStyle={int(bold)};fontColor={col};"
                + ("part=1;connectable=0;movable=0;" if part else ""), left, y - 9, tw, 18, parent)
 
-    def edge(i, parent, a, b, pts, col, sw):
+    def edge(i, parent, a, b, pts, col, sw, extra=""):
         """a and b are (cell id, x fraction, y fraction)."""
-        st = f"html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;startArrow=none;strokeColor={col};strokeWidth={sw};"
+        st = f"html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;startArrow=none;strokeColor={col};strokeWidth={sw};{extra}"
         for side, (_, fx, fy) in (("exit", a), ("entry", b)):
             st += f"{side}X={fx:.5g};{side}Y={fy:.5g};{side}Dx=0;{side}Dy=0;{side}Perimeter=0;"
         way = "".join(f'<mxPoint x="{num(x)}" y="{num(y)}"/>' for x, y in pts[1:-1])
@@ -1161,9 +1247,10 @@ def to_drawio(title, top, key, w, h, x0, y0, ky):
                  f'<mxGeometry relative="1" as="geometry">' + (f'<Array as="points">{way}</Array>' if way else "") + '</mxGeometry></mxCell>')
 
     def module(m, mid, ox, oy, parent, depth):
+        fill, line, sw = frame_style(m, depth)
         name = f"<b>{escape(m.name)}</b>" + (f'&nbsp;&nbsp;<font style="font-size:{PIN_PX}px" color="{FRAME}">{escape(m.inst)}</font>' if m.inst else "")
         o.append(f'<mxCell id={quoteattr(mid)} value={quoteattr(name)} style="html=1;container=1;collapsible=0;recursiveResize=0;rounded=0;'
-                 f'fillColor={frame_fill(depth)};strokeColor={FRAME};strokeWidth={2 if depth == 0 else 1.6};verticalAlign=top;align=left;'
+                 f'fillColor={fill};strokeColor={line};strokeWidth={sw};{dash(m.mark)}verticalAlign=top;align=left;'
                  f'spacingLeft=10;spacingTop=5;{font}fontSize={HEAD_PX};fontColor={INK};" vertex="1" parent={quoteattr(parent)}>'
                  f'<mxGeometry x="{num(ox)}" y="{num(oy)}" width="{m.w}" height="{m.h}" as="geometry"/></mxCell>')
         sid = lambda n: f"{mid}/{n.id}"
@@ -1182,11 +1269,12 @@ def to_drawio(title, top, key, w, h, x0, y0, ky):
             elif n.prims:
                 fill, col, sw = style_of(n, n.prims[0][0])
                 pts = ",".join(f"[{p['ax'] / n.w:.4g},{p['ay'] / n.h:.4g},0]" for p in n.pins)
-                vertex(sid(n), "", f"shape=stencil({stencil(n, n.w, n.h)});html=1;fillColor={fill};strokeColor={col};strokeWidth={sw};"
+                vertex(sid(n), "", f"shape=stencil({stencil(n, n.w, n.h)});html=1;fillColor={fill};strokeColor={col};strokeWidth={sw};{dash(n.mark)}"
                        f"points=[{pts}];", n.x, n.y, n.w, n.h, mid)
             else:
                 vertex(sid(n), "", "html=1;fillColor=none;strokeColor=none;", n.x, n.y, n.w, n.h, mid)
             for i, (s, x, y, anchor, px, bold, col) in enumerate(n.texts):
+                col = text_colour(n, col)
                 text(f"{sid(n)}-t{i}", s, x, y, anchor, px, bold, col, sid(n))
             for i, p in enumerate(n.pins):
                 if p["stub"]:
@@ -1201,13 +1289,14 @@ def to_drawio(title, top, key, w, h, x0, y0, ky):
                     edge(tid + "-w", mid, at, (tid, *{"left": (1, .5), "right": (0, .5), "bottom": (.5, 0), "top": (.5, 1)}[p["side"]]),
                          [], col, sw)
         for e in m.nets:
-            col, sw = wire_style(e)
-            for i, (x, y) in enumerate(e["dots"]):
-                r = 4.5 if sw == BUS else 3.5
+            marks = edge_marks(e)
+            for i, ((x, y), col) in enumerate(zip(e["dots"], dot_colours(e))):
+                r = 4.5 if e["sw"] == BUS else 3.5
                 vertex(f"{mid}/net{e['i']}-dot{i}", "", f"ellipse;html=1;fillColor={col};strokeColor=none;resizable=0;", x - r, y - r, 2 * r, 2 * r, mid)
             for k, (a, b, pts) in enumerate(e["edges"]):
                 eid = f"{mid}/net{e['i']}-{k}"
-                edge(eid, mid, end(*a, e), end(*b, e), pts, col, sw)
+                col, sw = wire_style(e, marks[k])
+                edge(eid, mid, end(*a, e), end(*b, e), pts, col, sw, dash(marks[k]))
                 t = e["tag"]
                 if not t or t["edge"] != k:
                     continue
@@ -1235,13 +1324,16 @@ def to_drawio(title, top, key, w, h, x0, y0, ky):
                     bw = text_w(e["bits"], PIN_PX)
                     on_wire(eid + "-bits", e["bits"], ls + f"fontSize={PIN_PX};", x + 10 + bw / 2, -9, 0, 0)
 
-    if title != top.name:
+    if title != panels[0][2].name:
         text("title", title, x0, 28, "start", 22, True, INK, "1", part=False)
-    module(top, "top", x0, y0, "1", 0)
+    for i, head, m, y in panels:
+        if head:
+            text(f"{i}-head", head, x0, y - 13, "start", HEAD_PX, True, INK, "1", part=False)
+        module(m, i, x0, y, "1", 0)
     for i, (k, name, x, y, icon) in enumerate(key):
         x, y = x + x0, y + ky
-        if k in CLASSES:
-            vertex(f"key-{i}", "", f"html=1;fillColor={CLASSES[k][1]};strokeColor={CLASSES[k][2]};strokeWidth=1.5;", x, y, 16, 16)
+        if k in MARKS:
+            vertex(f"key-{i}", "", f"html=1;fillColor={MARKS[k][1]};strokeColor={MARKS[k][2]};strokeWidth=1.5;{dash(k)}", x, y, 16, 16)
         else:
             o.append(f'<mxCell id="key-{i}" style="html=1;endArrow=none;strokeColor={CTL if k == "ctl" else INK};strokeWidth={BUS if k == "bus" else BIT};" '
                      f'edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="{num(x)}" y="{num(y + 8)}" as="sourcePoint"/>'
@@ -1254,7 +1346,7 @@ def to_drawio(title, top, key, w, h, x0, y0, ky):
 
 
 def _slash():
-    n = Node("s", "slash", None, 8, 12)
+    n = Node("s", "slash", 8, 12)
     n.prims = [("line", [("M", 0, 12), ("L", 8, 0)])]
     return stencil(n, 8, 12)
 
@@ -1262,35 +1354,53 @@ def _slash():
 SLASH = _slash()
 
 
+def read(path):
+    spec = json.loads(Path(path).read_text(encoding="utf-8"))
+    spec.setdefault("name", spec.get("module") or Path(path).stem)
+    spec.pop("module", None)
+    top = Module(spec, {"clk": "clk", "rst": None, "focus": spec.get("focus")})
+    top.solve()
+    return spec, top
+
+
 def main():
     ap = argparse.ArgumentParser(description="Render an RTL block diagram spec to .drawio and .svg")
     ap.add_argument("spec")
+    ap.add_argument("--before", metavar="OLD", help="older version of the spec: draws both, removed parts red and added parts green")
     ap.add_argument("-o", "--out", help="output path without extension (default: next to the spec)")
     args = ap.parse_args()
     try:
-        spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
-        spec.setdefault("name", spec.get("module") or Path(args.spec).stem)
-        spec.pop("module", None)
-        top = Module(spec, {"clk": "clk", "rst": None})
-        top.solve()
+        spec, top = read(args.spec)
+        old = read(args.before)[1] if args.before else None
     except (SpecError, json.JSONDecodeError) as e:
         print(f"error: {e}\nNothing written.", file=sys.stderr)
         return 1
-    for w in dict.fromkeys(top.warn):
+    tops = [old, top] if old else [top]
+    for w in dict.fromkeys(w for m in tops for w in m.warn):
         print(f"warning: {w}", file=sys.stderr)
     title = spec.get("title", top.name)
-    if top.w > 1600:
-        print(f"warning: the drawing is {top.w} px wide, so its text gets small on a page; stack parts in rows, "
+    wide = max(400, *(m.w for m in tops))
+    if wide > 1600:
+        print(f"warning: the drawing is {wide} px wide, so its text gets small on a page; stack parts in rows, "
               "group them into submodules, or tag control wires", file=sys.stderr)
-    x0, y0 = 24, 24 if title == top.name else 52
-    key, kh = legend(top, max(top.w, 400))
-    ky = y0 + top.h + 18
-    w, h = max(top.w, 400) + 48, ky + kh + 24
+    x0, y, panels = 24, 24 if title == tops[0].name else 52, []
+    if old:
+        compare(old, top)
+        for i, head, m in (("before", "Before", old), ("after", "After", top)):
+            panels.append((i, head, m, y + 26))
+            y += 26 + m.h + 22
+    else:
+        panels.append(("top", "", top, y))
+        y += top.h + 18
+    key, kh = legend(tops, wide, spec.get("focus"))
+    w, h = wide + 48, y + kh + 24
     base = Path(args.out) if args.out else Path(args.spec).with_suffix("")
+    if old and not args.out:
+        base = base.with_name(base.name + "_diff")
     base.parent.mkdir(parents=True, exist_ok=True)
     for ext, fn in ((".drawio", to_drawio), (".svg", to_svg)):
         f = base.with_name(base.name + ext)
-        f.write_text(fn(title, top, key, w, h, x0, y0, ky), encoding="utf-8")
+        f.write_text(fn(title, panels, key, w, h, x0, y), encoding="utf-8")
         print(f"wrote {f}")
     return 0
 

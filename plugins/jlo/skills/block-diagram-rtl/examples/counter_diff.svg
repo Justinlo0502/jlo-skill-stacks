@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 848 828" width="848" height="828" role="img" aria-labelledby="t" font-family="Arial, Helvetica, sans-serif">
+<title id="t">Loadable up counter</title>
+<rect width="848" height="828" fill="#FFFFFF"/>
+<text x="24" y="35.7" font-size="22" text-anchor="start" font-weight="700" fill="#2B3138">Loadable up counter</text>
+<text x="24" y="71.3" font-size="18" text-anchor="start" font-weight="700" fill="#2B3138">Before</text>
+<rect x="24" y="78" width="680" height="260" fill="#FFFFFF" stroke="#6B7480" stroke-width="2"/>
+<text x="36" y="104.3" font-size="18" text-anchor="start" font-weight="700" fill="#2B3138">counter</text>
+<path d="M164 178L204 178" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<path d="M244 158L344 158L344 178L364 178" fill="none" stroke="#B3392F" stroke-width="3.2" stroke-dasharray="6 4"/>
+<path d="M444 178L464 178" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<path d="M464 178L464 138L484 138" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<path d="M464 178L484 178" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<path d="M484 178L484 318L184 318L184 138L204 138" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<path d="M484 178L604 178" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<circle cx="464" cy="178" r="4.5" fill="#2B3138"/>
+<circle cx="484" cy="178" r="4.5" fill="#2B3138"/>
+<path d="M84 218L364 218" fill="none" stroke="#B3392F" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M564 138L664 138" fill="none" stroke="#2B3138" stroke-width="1.5"/>
+<text x="159" y="182.9" font-size="14" text-anchor="end" fill="#2B3138">8'd1</text>
+<path d="M204 118L244 138L244 178L204 198L204 168L214 158L204 148Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
+<text x="229" y="165.7" font-size="22" text-anchor="middle" font-weight="700" fill="#2B3138">+</text>
+<path d="M364 258L348 258" stroke="#2B3138" stroke-width="1.5"/>
+<text x="345" y="262.9" font-size="14" text-anchor="end" fill="#2B3138">clk</text>
+<path d="M404 286L404 294" stroke="#2B3138" stroke-width="1.5"/>
+<text x="404" y="306.9" font-size="14" text-anchor="middle" fill="#2B3138">rst_n</text>
+<path d="M364 158L444 158L444 278L364 278Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
+<path d="M364 251L376 258L364 265" fill="none" stroke="#2B3138" stroke-width="1.6"/>
+<circle cx="404" cy="282" r="4" fill="#FFFFFF" stroke="#2B3138" stroke-width="1.6"/>
+<text x="375" y="182.9" font-size="14" text-anchor="middle" fill="#2B3138">D</text>
+<text x="432" y="182.9" font-size="14" text-anchor="middle" fill="#2B3138">Q</text>
+<text x="380" y="222.9" font-size="14" text-anchor="middle" fill="#2B3138">EN</text>
+<text x="404" y="272.9" font-size="14" text-anchor="middle" fill="#2B3138">R</text>
+<text x="404" y="152.6" font-size="16" text-anchor="middle" font-weight="700" fill="#2B3138">count_q</text>
+<path d="M504 118L544 118C555.05 118 564 126.95 564 138C564 149.05 555.05 158 544 158L504 158C492.95 158 484 149.05 484 138C484 126.95 492.95 118 504 118Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
+<text x="524" y="142.9" font-size="14" text-anchor="middle" font-weight="700" fill="#2B3138">==255</text>
+<path d="M24 209L75 209L84 218L75 227L24 227Z" fill="#FFFFFF" stroke="#6B7480" stroke-width="1.5"/>
+<text x="50.5" y="222.9" font-size="14" text-anchor="middle" font-weight="700" fill="#2B3138">en</text>
+<path d="M24 249L75 249L84 258L75 267L24 267Z" fill="#FFFFFF" stroke="#6B7480" stroke-width="1.5"/>
+<text x="50.5" y="262.9" font-size="14" text-anchor="middle" font-weight="700" fill="#2B3138">clk</text>
+<path d="M24 289L75 289L84 298L75 307L24 307Z" fill="#FFFFFF" stroke="#6B7480" stroke-width="1.5"/>
+<text x="50.5" y="302.9" font-size="14" text-anchor="middle" font-weight="700" fill="#2B3138">rst_n</text>
+<path d="M604 169L695 169L704 178L695 187L604 187Z" fill="#FFFFFF" stroke="#6B7480" stroke-width="1.5"/>
+<text x="650.5" y="182.9" font-size="14" text-anchor="middle" font-weight="700" fill="#2B3138">count[7:0]</text>
+<path d="M664 129L695 129L704 138L695 147L664 147Z" fill="#FFFFFF" stroke="#6B7480" stroke-width="1.5"/>
+<text x="680.5" y="142.9" font-size="14" text-anchor="middle" font-weight="700" fill="#2B3138">tc</text>
+<text x="248" y="153.9" font-size="14" text-anchor="start" font-weight="700" fill="#B3392F">count_d</text>
+<path d="M309.8 164L317.8 152" stroke="#B3392F" stroke-width="1.5"/>
+<text x="319.8" y="153.9" font-size="14" text-anchor="start" fill="#B3392F">8</text>
+<path d="M458 324L466 312" stroke="#2B3138" stroke-width="1.5"/>
+<text x="468" y="313.9" font-size="14" text-anchor="start" fill="#2B3138">8</text>
+<text x="24" y="379.3" font-size="18" text-anchor="start" font-weight="700" fill="#2B3138">After</text>
+<rect x="24" y="386" width="800" height="380" fill="#FFFFFF" stroke="#6B7480" stroke-width="2"/>
+<text x="36" y="412.3" font-size="18" text-anchor="start" font-weight="700" fill="#2B3138">counter</text>
+<path d="M184 706L224 706" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<path d="M264 686L304 686L304 466L344 466" fill="none" stroke="#2F7D3F" stroke-width="3.2"/>
+<path d="M104 506L344 506" fill="none" stroke="#2F7D3F" stroke-width="3.2"/>
+<path d="M384 486L484 486" fill="none" stroke="#2F7D3F" stroke-width="3.2"/>
+<path d="M564 486L584 486" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<path d="M584 486L584 526" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<path d="M584 526L584 746L204 746L204 666L224 666" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<path d="M584 526L604 526" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<path d="M584 486L724 486" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<circle cx="584" cy="486" r="4.5" fill="#2B3138"/>
+<circle cx="584" cy="526" r="4.5" fill="#2B3138"/>
+<path d="M84 546L284 546" fill="none" stroke="#2F7D3F" stroke-width="1.5"/>
+<path d="M284 546L284 586L328.88 586" fill="none" stroke="#2F7D3F" stroke-width="1.5"/>
+<path d="M284 546L364 546L364 518" fill="none" stroke="#2F7D3F" stroke-width="1.5"/>
+<circle cx="284" cy="546" r="3.5" fill="#2F7D3F"/>
+<path d="M84 626L328.88 626" fill="none" stroke="#2F7D3F" stroke-width="1.5"/>
+<path d="M384 606L424 606L424 526L484 526" fill="none" stroke="#2F7D3F" stroke-width="1.5"/>
+<path d="M684 526L784 526" fill="none" stroke="#2B3138" stroke-width="1.5"/>
+<text x="179" y="710.9" font-size="14" text-anchor="end" fill="#2B3138">8'd1</text>
+<path d="M224 646L264 666L264 706L224 726L224 696L234 686L224 676Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
+<text x="249" y="693.7" font-size="22" text-anchor="middle" font-weight="700" fill="#2B3138">+</text>
+<path d="M344 446L384 462L384 510L344 526Z" fill="#D3ECD7" stroke="#2F7D3F" stroke-width="2"/>
+<text x="350" y="470.9" font-size="14" text-anchor="start" fill="#2B3138">0</text>
+<text x="350" y="510.9" font-size="14" text-anchor="start" fill="#2B3138">1</text>
+<path d="M324 574C358 574 372 592 384 606C372 620 358 638 324 638Q340 606 324 574Z" fill="#D3ECD7" stroke="#2F7D3F" stroke-width="2"/>
+<path d="M484 566L468 566" stroke="#2B3138" stroke-width="1.5"/>
+<text x="465" y="570.9" font-size="14" text-anchor="end" fill="#2B3138">clk</text>
+<path d="M524 594L524 602" stroke="#2B3138" stroke-width="1.5"/>
+<text x="524" y="614.9" font-size="14" text-anchor="middle" fill="#2B3138">rst_n</text>
+<path d="M484 466L564 466L564 586L484 586Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
+<path d="M484 559L496 566L484 573" fill="none" stroke="#2B3138" stroke-width="1.6"/>
+<circle cx="524" cy="590" r="4" fill="#FFFFFF" stroke="#2B3138" stroke-width="1.6"/>
+<text x="495" y="490.9" font-size="14" text-anchor="middle" fill="#2B3138">D</text>
+<text x="552" y="490.9" font-size="14" text-anchor="middle" fill="#2B3138">Q</text>
+<text x="500" y="530.9" font-size="14" text-anchor="middle" fill="#2B3138">EN</text>
+<text x="524" y="580.9" font-size="14" text-anchor="middle" fill="#2B3138">R</text>
+<text x="524" y="460.6" font-size="16" text-anchor="middle" font-weight="700" fill="#2B3138">count_q</text>
+<path d="M624 506L664 506C675.05 506 684 514.95 684 526C684 537.05 675.05 546 664 546L624 546C612.95 546 604 537.05 604 526C604 514.95 612.95 506 624 506Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
+<text x="644" y="530.9" font-size="14" text-anchor="middle" font-weight="700" fill="#2B3138">==255</text>
+<path d="M24 497L95 497L104 506L95 515L24 515Z" fill="#D3ECD7" stroke="#2F7D3F" stroke-width="1.5"/>
+<text x="60.5" y="510.9" font-size="14" text-anchor="middle" font-weight="700" fill="#2B3138">d[7:0]</text>
+<path d="M24 537L75 537L84 546L75 555L24 555Z" fill="#D3ECD7" stroke="#2F7D3F" stroke-width="1.5"/>
+<text x="50.5" y="550.9" font-size="14" text-anchor="middle" font-weight="700" fill="#2B3138">load</text>
+<path d="M24 617L75 617L84 626L75 635L24 635Z" fill="#FFFFFF" stroke="#6B7480" stroke-width="1.5"/>
+<text x="50.5" y="630.9" font-size="14" text-anchor="middle" font-weight="700" fill="#2B3138">en</text>
+<path d="M24 657L75 657L84 666L75 675L24 675Z" fill="#FFFFFF" stroke="#6B7480" stroke-width="1.5"/>
+<text x="50.5" y="670.9" font-size="14" text-anchor="middle" font-weight="700" fill="#2B3138">clk</text>
+<path d="M24 697L75 697L84 706L75 715L24 715Z" fill="#FFFFFF" stroke="#6B7480" stroke-width="1.5"/>
+<text x="50.5" y="710.9" font-size="14" text-anchor="middle" font-weight="700" fill="#2B3138">rst_n</text>
+<path d="M724 477L815 477L824 486L815 495L724 495Z" fill="#FFFFFF" stroke="#6B7480" stroke-width="1.5"/>
+<text x="770.5" y="490.9" font-size="14" text-anchor="middle" font-weight="700" fill="#2B3138">count[7:0]</text>
+<path d="M784 517L815 517L824 526L815 535L784 535Z" fill="#FFFFFF" stroke="#6B7480" stroke-width="1.5"/>
+<text x="800.5" y="530.9" font-size="14" text-anchor="middle" font-weight="700" fill="#2B3138">tc</text>
+<path d="M268 692L276 680" stroke="#2F7D3F" stroke-width="1.5"/>
+<text x="278" y="681.9" font-size="14" text-anchor="start" fill="#2F7D3F">8</text>
+<text x="388" y="481.9" font-size="14" text-anchor="start" font-weight="700" fill="#2F7D3F">count_d</text>
+<path d="M449.8 492L457.8 480" stroke="#2F7D3F" stroke-width="1.5"/>
+<text x="459.8" y="481.9" font-size="14" text-anchor="start" fill="#2F7D3F">8</text>
+<path d="M558 752L566 740" stroke="#2B3138" stroke-width="1.5"/>
+<text x="568" y="741.9" font-size="14" text-anchor="start" fill="#2B3138">8</text>
+<rect x="24" y="788" width="16" height="16" fill="#D3ECD7" stroke="#2F7D3F" stroke-width="1.5"/>
+<text x="48" y="800.9" font-size="14" text-anchor="start" fill="#2B3138">Added</text>
+<rect x="112" y="788" width="16" height="16" fill="#F8D7D3" stroke="#B3392F" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="136" y="800.9" font-size="14" text-anchor="start" fill="#2B3138">Removed</text>
+<path d="M220.86 796h28" stroke="#2B3138" stroke-width="3.2"/>
+<text x="256.86" y="800.9" font-size="14" text-anchor="start" fill="#2B3138">Bus</text>
+<path d="M304.9 796h28" stroke="#2B3138" stroke-width="1.5"/>
+<text x="340.9" y="800.9" font-size="14" text-anchor="start" fill="#2B3138">Single bit</text>
+</svg>

@@ -12,7 +12,7 @@
     {"id": "imem",  "type": "memory", "name": "imem", "desc": "instructions", "clk": null, "rst": null, "at": [2, 1],
      "in": ["addr[31:0]"], "out": ["rdata[31:0]"]},
     {"id": "f",     "type": "split", "bits": 32, "at": [3, 1], "out": ["[19:15]", "[24:20]", "[11:7]", "[31:7]"]},
-    {"id": "ctl",   "type": "block", "class": "control", "name": "decoder", "desc": "control signals", "at": [4, 0],
+    {"id": "ctl",   "type": "block", "name": "decoder", "desc": "control signals", "at": [4, 0],
      "in": ["instr[31:0]", "zero"], "out": ["pc_src", "alu_op[3:0]", "alu_src", "mem_we", "wb_sel[1:0]", "reg_we", "imm_sel[2:0]"]},
     {"id": "rf",    "type": "memory", "name": "regfile", "desc": "32 x 32", "rst": null, "at": [4, 1],
      "in": ["ra1[4:0]", "ra2[4:0]", "wa[4:0]", "wd[31:0]", "we"], "out": ["rd1[31:0]", "rd2[31:0]"]},

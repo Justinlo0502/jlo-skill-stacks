@@ -8,7 +8,7 @@
     {"id": "s1", "type": "pipe", "name": "S1", "lanes": ["a[15:0]", "b[15:0]", "valid", "clear"], "at": [0, 0]},
     {"id": "mul", "type": "op", "symbol": "×", "at": [1, 0]},
     {"id": "s2", "type": "pipe", "name": "S2", "lanes": ["prod[31:0]", "valid", "clear"], "at": [2, 0]},
-    {"id": "sx", "type": "block", "class": "arith", "name": "sign_ext", "in": ["i[31:0]"], "out": ["o[39:0]"], "at": [3, 0], "pin_names": false},
+    {"id": "sx", "type": "block", "name": "sign_ext", "in": ["i[31:0]"], "out": ["o[39:0]"], "at": [3, 0], "pin_names": false},
     {"id": "sum", "type": "add", "bits": 40, "at": [5, 0]},
     {"id": "m_clr", "type": "mux", "bits": 40, "at": [4, 1]},
     {"id": "zero", "type": "const", "value": "40'd0", "bits": 40, "at": [3, 1]},

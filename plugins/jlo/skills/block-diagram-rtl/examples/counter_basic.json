@@ -1,0 +1,20 @@
+{
+  "title": "Up counter",
+  "name": "counter",
+  "rst": "rst_n",
+  "in": ["en", "clk", "rst_n"],
+  "out": ["count[7:0]", "tc"],
+  "nodes": [
+    {"id": "one",   "type": "const", "value": "8'd1", "bits": 8, "at": [0, 1]},
+    {"id": "inc",   "type": "add", "bits": 8, "at": [1, 1]},
+    {"id": "r_cnt", "type": "reg", "name": "count_q", "bits": 8, "en": true, "at": [3, 0]},
+    {"id": "max",   "type": "op", "symbol": "==255", "inputs": 1, "at": [4, 1]}
+  ],
+  "wires": [
+    {"from": "one", "to": "inc.b"},
+    {"from": "inc", "to": "r_cnt.d", "label": "count_d"},
+    {"from": "en", "to": "r_cnt.en", "kind": "control"},
+    {"from": "r_cnt", "to": ["count", "inc.a", "max"]},
+    {"from": "max", "to": "tc"}
+  ]
+}

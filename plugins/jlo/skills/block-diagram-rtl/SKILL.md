@@ -31,12 +31,29 @@ You write a JSON spec that says which symbols exist, roughly where they sit, and
 
 If the user has edited the `.drawio` by hand, do not re-render over it. Edit that file, or render under a new name with `-o`.
 
+## Colour
+
+Most diagrams need none. Before adding any, finish this sentence: "this block is coloured because ...". If the reason is not about what the reader should compare or notice, leave it white.
+
+- **Before and after.** When the diagram explains a change (a pull request, a bug fix, a refactor), write one spec per version and let the script compare them:
+
+  ```
+  python <this skill's folder>/scripts/render.py after.json --before before.json
+  ```
+
+  It writes `after_diff.drawio` and `after_diff.svg` with both versions, one above the other. Removed parts are red and dashed in "Before", added parts are green in "After", and everything unchanged stays white. A part that was modified is red in the first and green in the second. Keep the same `id` and `at` for unchanged parts, so that they match and stay in place. [counter_basic.json](examples/counter_basic.json) and [counter.json](examples/counter.json) are such a pair.
+- **One thing to notice**, such as a critical path or the block under discussion: set `"mark": "focus"` on it, and put the reason in the top-level `"focus"` field. The key shows that text.
+- To mark a single diagram by hand, use `"mark": "added"` or `"mark": "removed"`.
+
+Say in your reply what the colour stands for.
+
 ## Rules
 
 - Registers are the landmarks. Draw each one as `reg` or `pipe`, never as a plain box. The clock triangle is at the lower left, the reset at the bottom.
 - Draw each choice as a `mux`, with the real select value at each input. A `case` or `if` that picks data is a mux; do not hide it in a box called "logic".
 - Clock and reset are never routed as wires. They appear as short named stubs.
-- Colour means symbol type and nothing else. Blue lines are control, dark lines are data, thick lines are buses.
+- **Blocks are white.** Colour a block only when the diagram has to say that this block is different, and never by symbol type or for decoration. See "Colour" below.
+- Dark lines are data, blue lines are control, thick lines are buses.
 - Use names from the RTL. No tags, badges, icons or slogans inside blocks.
 - Keep it compact. The symbols should dominate the picture, not the wires between them, and the text must be readable when the whole diagram fits on a page. Do not leave empty columns.
 - If the renderer warns that the drawing is wide, fold it: put submodules above each other in one column instead of one long row, close a submodule, or tag control wires.

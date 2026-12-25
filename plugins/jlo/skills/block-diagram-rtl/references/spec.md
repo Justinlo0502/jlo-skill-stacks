@@ -29,6 +29,7 @@
 | `in`, `out` | Ports, written as in RTL: `clk`, `data[7:0]`, `data[W-1:0]` |
 | `clk`, `rst` | Net names that registers use by default. `clk` is `"clk"` and `rst` is none unless set |
 | `nodes`, `wires` | The contents |
+| `focus` | What the `focus` colour means, for example `"Critical path"`. Only with `mark: "focus"` |
 
 ## Nodes
 
@@ -47,12 +48,12 @@ Every node has `id`, `type` and `at: [column, row]`. `name` is the text shown an
 | `const` | ; `y` | `value`: `"32'd4"` |
 | `split` | `in`; one per slice | `out: ["[31:26]", "[25:21]"]` |
 | `concat` | one per slice; `y` | `in: ["[31:8]", "[7:0]"]` |
-| `block` | `in`; `out` | `in`, `out`, `top`, `bottom` pin lists, `desc`, `class`, `pin_names: false` |
+| `block` | `in`; `out` | `in`, `out`, `top`, `bottom` pin lists, `desc`, `pin_names: false` |
 | `fsm` | as `block`, clocked | `desc` can list the states |
 | `memory` | as `block`, clocked | RAM, ROM, register file, FIFO. `"clk": null` for a combinational read-only one |
 | `module` | as `block` | Closed box, or open when it has its own `nodes` |
 
-`class` sets the colour of a `block`: `logic` (default), `arith`, `control`, `memory`, `register`, `module`.
+**Colour.** Nodes are white. `mark` on a node or a wire colours it: `added` (green), `removed` (red, dashed) or `focus` (amber, needs the top-level `focus` text). For a before-and-after diagram, do not set marks by hand; use `--before`.
 
 **Clock and reset.** `reg`, `pipe`, `fsm` and `memory` get a clock stub, and a reset stub when `rst` is set. Override per node with `"clk": "clk_rx"` or `"rst": null`. A `block` is clocked only if it has its own `"clk"`. Set `"rst": null` on registers without a reset, because the difference matters. A reset name ending in `n` or `_n` gets the active-low bubble.
 
@@ -99,4 +100,5 @@ An unused input needs `"nc": ["pin"]` on its node.
 | could not route | Too many wires between two columns. Tag control nets, or split the module |
 | wire is 8 bits, but x is 16 | Add a `split`, `concat` or extension block, or correct the width |
 | the drawing is ... px wide | Fold it into rows, close a submodule, or tag control wires |
+| mark 'focus' needs a top-level 'focus' text | Say what the colour means, or remove the mark |
 | no room for the label | Shorten the label, or move the sink one column on |

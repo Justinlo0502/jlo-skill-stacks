@@ -2,7 +2,7 @@
 <title id="t">Single-cycle RISC-V datapath</title>
 <rect width="1608" height="1010" fill="#FFFFFF"/>
 <text x="24" y="35.7" font-size="22" text-anchor="start" font-weight="700" fill="#2B3138">Single-cycle RISC-V datapath</text>
-<rect x="24" y="52" width="1560" height="900" fill="#FBFCFD" stroke="#6B7480" stroke-width="2"/>
+<rect x="24" y="52" width="1560" height="900" fill="#FFFFFF" stroke="#6B7480" stroke-width="2"/>
 <text x="36" y="78.3" font-size="18" text-anchor="start" font-weight="700" fill="#2B3138">riscv_core</text>
 <path d="M184 592L264 592" fill="none" stroke="#2B3138" stroke-width="3.2"/>
 <path d="M344 592L364 592" fill="none" stroke="#2B3138" stroke-width="3.2"/>
@@ -44,25 +44,25 @@
 <path d="M1524 572L1544 572L1544 732L644 732L644 612L724 612" fill="none" stroke="#2B3138" stroke-width="3.2"/>
 <path d="M164 624L164 648" stroke="#3E6FA3" stroke-width="1.5"/>
 <text x="164" y="660.9" font-size="14" text-anchor="middle" fill="#3E6FA3">pc_src</text>
-<path d="M144 552L184 568L184 616L144 632Z" fill="#EFDDB9" stroke="#94743B" stroke-width="2"/>
+<path d="M144 552L184 568L184 616L144 632Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
 <text x="150" y="576.9" font-size="14" text-anchor="start" fill="#2B3138">0</text>
 <text x="150" y="616.9" font-size="14" text-anchor="start" fill="#2B3138">1</text>
 <path d="M264 632L248 632" stroke="#2B3138" stroke-width="1.5"/>
 <text x="245" y="636.9" font-size="14" text-anchor="end" fill="#2B3138">clk</text>
 <path d="M304 660L304 668" stroke="#2B3138" stroke-width="1.5"/>
 <text x="304" y="680.9" font-size="14" text-anchor="middle" fill="#2B3138">rst_n</text>
-<path d="M264 572L344 572L344 652L264 652Z" fill="#C6D6E9" stroke="#4F6C8E" stroke-width="2"/>
-<path d="M264 625L276 632L264 639" fill="none" stroke="#4F6C8E" stroke-width="1.6"/>
-<circle cx="304" cy="656" r="4" fill="#FFFFFF" stroke="#4F6C8E" stroke-width="1.6"/>
+<path d="M264 572L344 572L344 652L264 652Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
+<path d="M264 625L276 632L264 639" fill="none" stroke="#2B3138" stroke-width="1.6"/>
+<circle cx="304" cy="656" r="4" fill="#FFFFFF" stroke="#2B3138" stroke-width="1.6"/>
 <text x="275" y="596.9" font-size="14" text-anchor="middle" fill="#2B3138">D</text>
 <text x="332" y="596.9" font-size="14" text-anchor="middle" fill="#2B3138">Q</text>
 <text x="304" y="646.9" font-size="14" text-anchor="middle" fill="#2B3138">R</text>
 <text x="304" y="566.6" font-size="16" text-anchor="middle" font-weight="700" fill="#2B3138">pc_q</text>
 <text x="339" y="816.9" font-size="14" text-anchor="end" fill="#2B3138">32'd4</text>
-<path d="M424 752L464 772L464 812L424 832L424 802L434 792L424 782Z" fill="#C8DEC9" stroke="#578360" stroke-width="2"/>
+<path d="M424 752L464 772L464 812L424 832L424 802L434 792L424 782Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
 <text x="449" y="799.7" font-size="22" text-anchor="middle" font-weight="700" fill="#2B3138">+</text>
-<path d="M384 532L504 532L504 612L384 612Z" fill="#E8CDDA" stroke="#94607A" stroke-width="2"/>
-<path d="M384 537L504 537" fill="none" stroke="#94607A" stroke-width="1.6"/>
+<path d="M384 532L504 532L504 612L384 612Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
+<path d="M384 537L504 537" fill="none" stroke="#2B3138" stroke-width="1.6"/>
 <text x="444" y="554.6" font-size="16" text-anchor="middle" font-weight="700" fill="#2B3138">imem</text>
 <text x="444" y="570.9" font-size="14" text-anchor="middle" fill="#2B3138">instructions</text>
 <text x="391" y="596.9" font-size="14" text-anchor="start" fill="#2B3138">addr</text>
@@ -88,7 +88,7 @@
 <text x="883" y="356.9" font-size="14" text-anchor="start" fill="#3E6FA3">reg_we</text>
 <path d="M864 392L880 392" stroke="#3E6FA3" stroke-width="3.2"/>
 <text x="883" y="396.9" font-size="14" text-anchor="start" fill="#3E6FA3">imm_sel</text>
-<path d="M704 92L864 92L864 412L704 412Z" fill="#D6CCE8" stroke="#74639A" stroke-width="2"/>
+<path d="M704 92L864 92L864 412L704 412Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
 <text x="784" y="114.6" font-size="16" text-anchor="middle" font-weight="700" fill="#2B3138">decoder</text>
 <text x="784" y="130.9" font-size="14" text-anchor="middle" fill="#2B3138">control signals</text>
 <text x="711" y="256.9" font-size="14" text-anchor="start" fill="#2B3138">instr</text>
@@ -104,9 +104,9 @@
 <text x="705" y="656.9" font-size="14" text-anchor="end" fill="#3E6FA3">reg_we</text>
 <path d="M724 692L708 692" stroke="#2B3138" stroke-width="1.5"/>
 <text x="705" y="696.9" font-size="14" text-anchor="end" fill="#2B3138">clk</text>
-<path d="M724 432L844 432L844 712L724 712Z" fill="#E8CDDA" stroke="#94607A" stroke-width="2"/>
-<path d="M724 437L844 437" fill="none" stroke="#94607A" stroke-width="1.6"/>
-<path d="M724 685L736 692L724 699" fill="none" stroke="#94607A" stroke-width="1.6"/>
+<path d="M724 432L844 432L844 712L724 712Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
+<path d="M724 437L844 437" fill="none" stroke="#2B3138" stroke-width="1.6"/>
+<path d="M724 685L736 692L724 699" fill="none" stroke="#2B3138" stroke-width="1.6"/>
 <text x="784" y="454.6" font-size="16" text-anchor="middle" font-weight="700" fill="#2B3138">regfile</text>
 <text x="784" y="470.9" font-size="14" text-anchor="middle" fill="#2B3138">32 x 32</text>
 <text x="731" y="496.9" font-size="14" text-anchor="start" fill="#2B3138">ra1</text>
@@ -118,7 +118,7 @@
 <text x="837" y="596.9" font-size="14" text-anchor="end" fill="#2B3138">rd2</text>
 <path d="M784 852L784 868" stroke="#3E6FA3" stroke-width="3.2"/>
 <text x="784" y="880.9" font-size="14" text-anchor="middle" fill="#3E6FA3">imm_sel</text>
-<path d="M724 752L844 752L844 852L724 852Z" fill="#C3DFDF" stroke="#47797E" stroke-width="2"/>
+<path d="M724 752L844 752L844 852L724 852Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
 <text x="784" y="774.6" font-size="16" text-anchor="middle" font-weight="700" fill="#2B3138">imm_gen</text>
 <text x="784" y="790.9" font-size="14" text-anchor="middle" fill="#2B3138">sign extend</text>
 <text x="731" y="816.9" font-size="14" text-anchor="start" fill="#2B3138">instr</text>
@@ -126,26 +126,26 @@
 <text x="784" y="846.9" font-size="14" text-anchor="middle" fill="#2B3138">sel</text>
 <path d="M984 644L984 668" stroke="#3E6FA3" stroke-width="1.5"/>
 <text x="984" y="680.9" font-size="14" text-anchor="middle" fill="#3E6FA3">alu_src</text>
-<path d="M964 572L1004 588L1004 636L964 652Z" fill="#EFDDB9" stroke="#94743B" stroke-width="2"/>
+<path d="M964 572L1004 588L1004 636L964 652Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
 <text x="970" y="596.9" font-size="14" text-anchor="start" fill="#2B3138">0</text>
 <text x="970" y="636.9" font-size="14" text-anchor="start" fill="#2B3138">1</text>
 <path d="M1164 552L1180 552" stroke="#3E6FA3" stroke-width="1.5"/>
 <text x="1183" y="556.9" font-size="14" text-anchor="start" fill="#3E6FA3">zero</text>
 <path d="M1124 577L1124 608" stroke="#3E6FA3" stroke-width="3.2"/>
 <text x="1124" y="620.9" font-size="14" text-anchor="middle" fill="#3E6FA3">alu_op</text>
-<path d="M1084 472L1164 502L1164 562L1084 592L1084 546L1100 532L1084 518Z" fill="#C8DEC9" stroke="#578360" stroke-width="2"/>
+<path d="M1084 472L1164 502L1164 562L1084 592L1084 546L1100 532L1084 518Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
 <text x="1095" y="500.9" font-size="14" text-anchor="middle" fill="#2B3138">A</text>
 <text x="1095" y="572.9" font-size="14" text-anchor="middle" fill="#2B3138">B</text>
 <text x="1131" y="537.6" font-size="16" text-anchor="middle" font-weight="700" fill="#2B3138">ALU</text>
-<path d="M1104 752L1144 772L1144 812L1104 832L1104 802L1114 792L1104 782Z" fill="#C8DEC9" stroke="#578360" stroke-width="2"/>
+<path d="M1104 752L1144 772L1144 812L1104 832L1104 802L1114 792L1104 782Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
 <text x="1129" y="799.7" font-size="22" text-anchor="middle" font-weight="700" fill="#2B3138">+</text>
 <path d="M1324 612L1308 612" stroke="#3E6FA3" stroke-width="1.5"/>
 <text x="1305" y="616.9" font-size="14" text-anchor="end" fill="#3E6FA3">mem_we</text>
 <path d="M1324 652L1308 652" stroke="#2B3138" stroke-width="1.5"/>
 <text x="1305" y="656.9" font-size="14" text-anchor="end" fill="#2B3138">clk</text>
-<path d="M1324 472L1444 472L1444 672L1324 672Z" fill="#E8CDDA" stroke="#94607A" stroke-width="2"/>
-<path d="M1324 477L1444 477" fill="none" stroke="#94607A" stroke-width="1.6"/>
-<path d="M1324 645L1336 652L1324 659" fill="none" stroke="#94607A" stroke-width="1.6"/>
+<path d="M1324 472L1444 472L1444 672L1324 672Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
+<path d="M1324 477L1444 477" fill="none" stroke="#2B3138" stroke-width="1.6"/>
+<path d="M1324 645L1336 652L1324 659" fill="none" stroke="#2B3138" stroke-width="1.6"/>
 <text x="1384" y="494.6" font-size="16" text-anchor="middle" font-weight="700" fill="#2B3138">dmem</text>
 <text x="1384" y="510.9" font-size="14" text-anchor="middle" fill="#2B3138">data</text>
 <text x="1331" y="536.9" font-size="14" text-anchor="start" fill="#2B3138">addr</text>
@@ -154,7 +154,7 @@
 <text x="1437" y="576.9" font-size="14" text-anchor="end" fill="#2B3138">rdata</text>
 <path d="M1504 622L1504 648" stroke="#3E6FA3" stroke-width="3.2"/>
 <text x="1504" y="660.9" font-size="14" text-anchor="middle" fill="#3E6FA3">wb_sel</text>
-<path d="M1484 512L1524 532L1524 612L1484 632Z" fill="#EFDDB9" stroke="#94743B" stroke-width="2"/>
+<path d="M1484 512L1524 532L1524 612L1484 632Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
 <text x="1490" y="536.9" font-size="14" text-anchor="start" fill="#2B3138">0</text>
 <text x="1490" y="576.9" font-size="14" text-anchor="start" fill="#2B3138">1</text>
 <text x="1490" y="616.9" font-size="14" text-anchor="start" fill="#2B3138">2</text>
@@ -196,20 +196,8 @@
 <text x="1363" y="727.9" font-size="14" text-anchor="start" font-weight="700" fill="#2B3138">wb_data</text>
 <path d="M1429.99 738L1437.99 726" stroke="#2B3138" stroke-width="1.5"/>
 <text x="1439.99" y="727.9" font-size="14" text-anchor="start" fill="#2B3138">32</text>
-<rect x="24" y="970" width="16" height="16" fill="#C6D6E9" stroke="#4F6C8E" stroke-width="1.5"/>
-<text x="48" y="982.9" font-size="14" text-anchor="start" fill="#2B3138">Register</text>
-<rect x="126.28" y="970" width="16" height="16" fill="#EFDDB9" stroke="#94743B" stroke-width="1.5"/>
-<text x="150.28" y="982.9" font-size="14" text-anchor="start" fill="#2B3138">Mux</text>
-<rect x="201.12" y="970" width="16" height="16" fill="#C8DEC9" stroke="#578360" stroke-width="1.5"/>
-<text x="225.12" y="982.9" font-size="14" text-anchor="start" fill="#2B3138">Arithmetic</text>
-<rect x="317.82" y="970" width="16" height="16" fill="#C3DFDF" stroke="#47797E" stroke-width="1.5"/>
-<text x="341.82" y="982.9" font-size="14" text-anchor="start" fill="#2B3138">Logic</text>
-<rect x="402.6" y="970" width="16" height="16" fill="#E8CDDA" stroke="#94607A" stroke-width="1.5"/>
-<text x="426.6" y="982.9" font-size="14" text-anchor="start" fill="#2B3138">Memory</text>
-<rect x="503.06" y="970" width="16" height="16" fill="#D6CCE8" stroke="#74639A" stroke-width="1.5"/>
-<text x="527.06" y="982.9" font-size="14" text-anchor="start" fill="#2B3138">Control / FSM</text>
-<path d="M644.68 978h28" stroke="#2B3138" stroke-width="3.2"/>
-<text x="680.68" y="982.9" font-size="14" text-anchor="start" fill="#2B3138">Bus</text>
-<path d="M728.72 978h28" stroke="#3E6FA3" stroke-width="1.5"/>
-<text x="764.72" y="982.9" font-size="14" text-anchor="start" fill="#2B3138">Control signal</text>
+<path d="M24 978h28" stroke="#2B3138" stroke-width="3.2"/>
+<text x="60" y="982.9" font-size="14" text-anchor="start" fill="#2B3138">Bus</text>
+<path d="M108.04 978h28" stroke="#3E6FA3" stroke-width="1.5"/>
+<text x="144.04" y="982.9" font-size="14" text-anchor="start" fill="#2B3138">Control signal</text>
 </svg>

@@ -2,7 +2,7 @@
 <title id="t">Pipelined multiply-accumulate</title>
 <rect width="1128" height="530" fill="#FFFFFF"/>
 <text x="24" y="35.7" font-size="22" text-anchor="start" font-weight="700" fill="#2B3138">Pipelined multiply-accumulate</text>
-<rect x="24" y="52" width="1080" height="420" fill="#FBFCFD" stroke="#6B7480" stroke-width="2"/>
+<rect x="24" y="52" width="1080" height="420" fill="#FFFFFF" stroke="#6B7480" stroke-width="2"/>
 <text x="36" y="78.3" font-size="18" text-anchor="start" font-weight="700" fill="#2B3138">mac</text>
 <path d="M104 152L184 152" fill="none" stroke="#2B3138" stroke-width="3.2"/>
 <path d="M104 192L184 192" fill="none" stroke="#2B3138" stroke-width="3.2"/>
@@ -32,27 +32,27 @@
 <text x="165" y="316.9" font-size="14" text-anchor="end" fill="#2B3138">clk</text>
 <path d="M204 340L204 348" stroke="#2B3138" stroke-width="1.5"/>
 <text x="204" y="360.9" font-size="14" text-anchor="middle" fill="#2B3138">rst_n</text>
-<path d="M184 132L224 132L224 332L184 332Z" fill="#C6D6E9" stroke="#4F6C8E" stroke-width="2"/>
-<path d="M184 305L196 312L184 319" fill="none" stroke="#4F6C8E" stroke-width="1.6"/>
-<circle cx="204" cy="336" r="4" fill="#FFFFFF" stroke="#4F6C8E" stroke-width="1.6"/>
+<path d="M184 132L224 132L224 332L184 332Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
+<path d="M184 305L196 312L184 319" fill="none" stroke="#2B3138" stroke-width="1.6"/>
+<circle cx="204" cy="336" r="4" fill="#FFFFFF" stroke="#2B3138" stroke-width="1.6"/>
 <text x="204" y="326.9" font-size="14" text-anchor="middle" fill="#2B3138">R</text>
 <text x="204" y="126.6" font-size="16" text-anchor="middle" font-weight="700" fill="#2B3138">S1</text>
-<path d="M322 172C322 187.46 309.46 200 294 200C278.54 200 266 187.46 266 172C266 156.54 278.54 144 294 144C309.46 144 322 156.54 322 172Z" fill="#C8DEC9" stroke="#578360" stroke-width="2"/>
+<path d="M322 172C322 187.46 309.46 200 294 200C278.54 200 266 187.46 266 172C266 156.54 278.54 144 294 144C309.46 144 322 156.54 322 172Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
 <text x="294" y="179" font-size="20" text-anchor="middle" font-weight="700" fill="#2B3138">×</text>
 <path d="M404 292L388 292" stroke="#2B3138" stroke-width="1.5"/>
 <text x="385" y="296.9" font-size="14" text-anchor="end" fill="#2B3138">clk</text>
 <path d="M424 320L424 328" stroke="#2B3138" stroke-width="1.5"/>
 <text x="424" y="340.9" font-size="14" text-anchor="middle" fill="#2B3138">rst_n</text>
-<path d="M404 152L444 152L444 312L404 312Z" fill="#C6D6E9" stroke="#4F6C8E" stroke-width="2"/>
-<path d="M404 285L416 292L404 299" fill="none" stroke="#4F6C8E" stroke-width="1.6"/>
-<circle cx="424" cy="316" r="4" fill="#FFFFFF" stroke="#4F6C8E" stroke-width="1.6"/>
+<path d="M404 152L444 152L444 312L404 312Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
+<path d="M404 285L416 292L404 299" fill="none" stroke="#2B3138" stroke-width="1.6"/>
+<circle cx="424" cy="316" r="4" fill="#FFFFFF" stroke="#2B3138" stroke-width="1.6"/>
 <text x="424" y="306.9" font-size="14" text-anchor="middle" fill="#2B3138">R</text>
 <text x="424" y="146.6" font-size="16" text-anchor="middle" font-weight="700" fill="#2B3138">S2</text>
-<path d="M484 152L604 152L604 192L484 192Z" fill="#C8DEC9" stroke="#578360" stroke-width="2"/>
+<path d="M484 152L604 152L604 192L484 192Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
 <text x="544" y="177.6" font-size="16" text-anchor="middle" font-weight="700" fill="#2B3138">sign_ext</text>
-<path d="M744 92L784 112L784 152L744 172L744 142L754 132L744 122Z" fill="#C8DEC9" stroke="#578360" stroke-width="2"/>
+<path d="M744 92L784 112L784 152L744 172L744 142L754 132L744 122Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
 <text x="769" y="139.7" font-size="22" text-anchor="middle" font-weight="700" fill="#2B3138">+</text>
-<path d="M644 352L684 368L684 416L644 432Z" fill="#EFDDB9" stroke="#94743B" stroke-width="2"/>
+<path d="M644 352L684 368L684 416L644 432Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
 <text x="650" y="376.9" font-size="14" text-anchor="start" fill="#2B3138">0</text>
 <text x="650" y="416.9" font-size="14" text-anchor="start" fill="#2B3138">1</text>
 <text x="579" y="416.9" font-size="14" text-anchor="end" fill="#2B3138">40'd0</text>
@@ -60,9 +60,9 @@
 <text x="865" y="216.9" font-size="14" text-anchor="end" fill="#2B3138">clk</text>
 <path d="M924 240L924 248" stroke="#2B3138" stroke-width="1.5"/>
 <text x="924" y="260.9" font-size="14" text-anchor="middle" fill="#2B3138">rst_n</text>
-<path d="M884 112L964 112L964 232L884 232Z" fill="#C6D6E9" stroke="#4F6C8E" stroke-width="2"/>
-<path d="M884 205L896 212L884 219" fill="none" stroke="#4F6C8E" stroke-width="1.6"/>
-<circle cx="924" cy="236" r="4" fill="#FFFFFF" stroke="#4F6C8E" stroke-width="1.6"/>
+<path d="M884 112L964 112L964 232L884 232Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
+<path d="M884 205L896 212L884 219" fill="none" stroke="#2B3138" stroke-width="1.6"/>
+<circle cx="924" cy="236" r="4" fill="#FFFFFF" stroke="#2B3138" stroke-width="1.6"/>
 <text x="895" y="136.9" font-size="14" text-anchor="middle" fill="#2B3138">D</text>
 <text x="952" y="136.9" font-size="14" text-anchor="middle" fill="#2B3138">Q</text>
 <text x="900" y="176.9" font-size="14" text-anchor="middle" fill="#2B3138">EN</text>
@@ -72,9 +72,9 @@
 <text x="865" y="376.9" font-size="14" text-anchor="end" fill="#2B3138">clk</text>
 <path d="M924 400L924 408" stroke="#2B3138" stroke-width="1.5"/>
 <text x="924" y="420.9" font-size="14" text-anchor="middle" fill="#2B3138">rst_n</text>
-<path d="M884 312L964 312L964 392L884 392Z" fill="#C6D6E9" stroke="#4F6C8E" stroke-width="2"/>
-<path d="M884 365L896 372L884 379" fill="none" stroke="#4F6C8E" stroke-width="1.6"/>
-<circle cx="924" cy="396" r="4" fill="#FFFFFF" stroke="#4F6C8E" stroke-width="1.6"/>
+<path d="M884 312L964 312L964 392L884 392Z" fill="#FFFFFF" stroke="#2B3138" stroke-width="2"/>
+<path d="M884 365L896 372L884 379" fill="none" stroke="#2B3138" stroke-width="1.6"/>
+<circle cx="924" cy="396" r="4" fill="#FFFFFF" stroke="#2B3138" stroke-width="1.6"/>
 <text x="895" y="336.9" font-size="14" text-anchor="middle" fill="#2B3138">D</text>
 <text x="952" y="336.9" font-size="14" text-anchor="middle" fill="#2B3138">Q</text>
 <text x="924" y="386.9" font-size="14" text-anchor="middle" fill="#2B3138">R</text>
@@ -113,14 +113,8 @@
 <text x="846.29" y="127.9" font-size="14" text-anchor="start" fill="#2B3138">40</text>
 <path d="M953 298L961 286" stroke="#2B3138" stroke-width="1.5"/>
 <text x="963" y="287.9" font-size="14" text-anchor="start" fill="#2B3138">40</text>
-<rect x="24" y="490" width="16" height="16" fill="#C6D6E9" stroke="#4F6C8E" stroke-width="1.5"/>
-<text x="48" y="502.9" font-size="14" text-anchor="start" fill="#2B3138">Register</text>
-<rect x="126.28" y="490" width="16" height="16" fill="#EFDDB9" stroke="#94743B" stroke-width="1.5"/>
-<text x="150.28" y="502.9" font-size="14" text-anchor="start" fill="#2B3138">Mux</text>
-<rect x="201.12" y="490" width="16" height="16" fill="#C8DEC9" stroke="#578360" stroke-width="1.5"/>
-<text x="225.12" y="502.9" font-size="14" text-anchor="start" fill="#2B3138">Arithmetic</text>
-<path d="M317.82 498h28" stroke="#2B3138" stroke-width="3.2"/>
-<text x="353.82" y="502.9" font-size="14" text-anchor="start" fill="#2B3138">Bus</text>
-<path d="M401.86 498h28" stroke="#3E6FA3" stroke-width="1.5"/>
-<text x="437.86" y="502.9" font-size="14" text-anchor="start" fill="#2B3138">Control signal</text>
+<path d="M24 498h28" stroke="#2B3138" stroke-width="3.2"/>
+<text x="60" y="502.9" font-size="14" text-anchor="start" fill="#2B3138">Bus</text>
+<path d="M108.04 498h28" stroke="#3E6FA3" stroke-width="1.5"/>
+<text x="144.04" y="502.9" font-size="14" text-anchor="start" fill="#2B3138">Control signal</text>
 </svg>
