@@ -12,7 +12,7 @@ Use one method per agent, or the same skill will show up twice.
 2. Enter `Justinlo0502/jlo-skill-stacks`.
 3. Add the **jlo** plugin, then start a new session.
 
-Updates arrive automatically. Claude Code in the terminal (2.1.273 or newer) also picks it up when signed in with the same claude.ai account, so skip the next section there.
+To get updates without checking, turn on **Sync automatically** for the marketplace on that page. Claude Code in the terminal (2.1.273 or newer) also picks it up when signed in with the same claude.ai account, so skip the next section there.
 
 ### Claude Code only
 
