@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 696" width="920" height="696" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+<title id="t">Wireless sensor node</title>
+<desc id="d">Block diagram of ESP32-S3, ADS1115, BMI270, SSD1306, nRF24L01+, Soil probe, Antenna, NEO-M9N, W25Q128, AP2112K, Li-ion cell.</desc>
+<defs>
+<marker id="a-digital" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L12 5L0 10z" fill="#3A414A"/></marker>
+<marker id="a-analog" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L12 5L0 10z" fill="#3B777C"/></marker>
+<marker id="a-power" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L12 5L0 10z" fill="#A5574D"/></marker>
+<marker id="a-rf" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L12 5L0 10z" fill="#735F9C"/></marker>
+</defs>
+<rect width="920" height="696" fill="#FFFFFF"/>
+<text x="40" y="46" font-size="20" font-weight="700" fill="#1B1F24">Wireless sensor node</text>
+<g transform="translate(0 32)">
+<path d="M408 76H484" fill="none" stroke="#3A414A" stroke-width="2" marker-start="url(#a-digital)"/>
+<path d="M484 76H512" fill="none" stroke="#3A414A" stroke-width="2" marker-end="url(#a-digital)"/>
+<path d="M484 76V180" fill="none" stroke="#3A414A" stroke-width="2"/>
+<path d="M484 180H512" fill="none" stroke="#3A414A" stroke-width="2" marker-end="url(#a-digital)"/>
+<path d="M484 180V284H512" fill="none" stroke="#3A414A" stroke-width="2" marker-end="url(#a-digital)"/>
+<circle cx="484" cy="76" r="4.5" fill="#3A414A"/>
+<circle cx="484" cy="180" r="4.5" fill="#3A414A"/>
+<text x="446" y="68" font-size="13" font-weight="700" fill="#3A414A" text-anchor="middle">I2C</text>
+<path d="M408 388H512" fill="none" stroke="#3A414A" stroke-width="2" marker-start="url(#a-digital)" marker-end="url(#a-digital)"/>
+<text x="446" y="380" font-size="13" font-weight="700" fill="#3A414A" text-anchor="middle">SPI</text>
+<path d="M272 76H176" fill="none" stroke="#3A414A" stroke-width="2" marker-start="url(#a-digital)" marker-end="url(#a-digital)"/>
+<text x="224" y="68" font-size="13" font-weight="700" fill="#3A414A" text-anchor="middle">UART</text>
+<path d="M272 180H176" fill="none" stroke="#3A414A" stroke-width="2" marker-start="url(#a-digital)" marker-end="url(#a-digital)"/>
+<text x="224" y="172" font-size="13" font-weight="700" fill="#3A414A" text-anchor="middle">QSPI</text>
+<path d="M744 76H648" fill="none" stroke="#3B777C" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#a-analog)"/>
+<text x="696" y="68" font-size="13" font-weight="700" fill="#3B777C" text-anchor="middle">0-3 V</text>
+<path d="M648 388H744" fill="none" stroke="#735F9C" stroke-width="2" stroke-dasharray="2 4" marker-start="url(#a-rf)" marker-end="url(#a-rf)"/>
+<text x="696" y="380" font-size="13" font-weight="700" fill="#735F9C" text-anchor="middle">RF</text>
+<path d="M108 480V424" fill="none" stroke="#A5574D" stroke-width="3.5" marker-end="url(#a-power)"/>
+<text x="118" y="456.5" font-size="13" font-weight="700" fill="#A5574D" text-anchor="start">VBAT</text>
+<path d="M176 388H272" fill="none" stroke="#A5574D" stroke-width="3.5" marker-end="url(#a-power)"/>
+<text x="224" y="380" font-size="13" font-weight="700" fill="#A5574D" text-anchor="middle">3V3</text>
+<rect x="272" y="40" width="136" height="384" fill="#B9C9DE" stroke="#56708F" stroke-width="2"/><text x="340" y="230" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">ESP32-S3</text>
+<text x="340" y="248" font-size="12" fill="#1B1F24" text-anchor="middle">Main controller</text>
+<rect x="512" y="40" width="136" height="72" fill="#BCDCDC" stroke="#4C8489" stroke-width="2"/><text x="580" y="74" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">ADS1115</text>
+<text x="580" y="92" font-size="12" fill="#1B1F24" text-anchor="middle">16-bit ADC</text>
+<rect x="512" y="144" width="136" height="72" fill="#C5DCC6" stroke="#5F8A66" stroke-width="2"/><text x="580" y="178" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">BMI270</text>
+<text x="580" y="196" font-size="12" fill="#1B1F24" text-anchor="middle">Motion sensor</text>
+<rect x="512" y="248" width="136" height="72" fill="#C6DDF2" stroke="#5B87AE" stroke-width="2"/><text x="580" y="282" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">SSD1306</text>
+<text x="580" y="300" font-size="12" fill="#1B1F24" text-anchor="middle">OLED display</text>
+<rect x="512" y="352" width="136" height="72" fill="#D3C8E6" stroke="#7A68A0" stroke-width="2"/><text x="580" y="386" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">nRF24L01+</text>
+<text x="580" y="404" font-size="12" fill="#1B1F24" text-anchor="middle">2.4 GHz radio</text>
+<rect x="744" y="40" width="136" height="72" fill="#FFFFFF" stroke="#7B838D" stroke-width="2"/><text x="812" y="74" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">Soil probe</text>
+<text x="812" y="92" font-size="12" fill="#1B1F24" text-anchor="middle">Moisture sensor</text>
+<rect x="744" y="352" width="136" height="72" fill="#FFFFFF" stroke="#7B838D" stroke-width="2"/><text x="812" y="386" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">Antenna</text>
+<text x="812" y="404" font-size="12" fill="#1B1F24" text-anchor="middle">2.4 GHz</text>
+<rect x="40" y="40" width="136" height="72" fill="#C5DCC6" stroke="#5F8A66" stroke-width="2"/><text x="108" y="74" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">NEO-M9N</text>
+<text x="108" y="92" font-size="12" fill="#1B1F24" text-anchor="middle">GPS receiver</text>
+<rect x="40" y="144" width="136" height="72" fill="#E8C9D8" stroke="#9C6480" stroke-width="2"/><text x="108" y="178" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">W25Q128</text>
+<text x="108" y="196" font-size="12" fill="#1B1F24" text-anchor="middle">16 MB flash</text>
+<rect x="40" y="352" width="136" height="72" fill="#EDC8C1" stroke="#AB645A" stroke-width="2"/><text x="108" y="386" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">AP2112K</text>
+<text x="108" y="404" font-size="12" fill="#1B1F24" text-anchor="middle">3.3 V regulator</text>
+<rect x="40" y="480" width="136" height="72" fill="#FFFFFF" stroke="#7B838D" stroke-width="2"/><text x="108" y="514" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">Li-ion cell</text>
+<text x="108" y="532" font-size="12" fill="#1B1F24" text-anchor="middle">3.7 V</text>
+<rect x="40" y="584" width="16" height="16" fill="#B9C9DE" stroke="#56708F" stroke-width="1.5"/>
+<text x="64" y="596.5" font-size="12" fill="#1B1F24">Controller</text>
+<rect x="140.4" y="584" width="16" height="16" fill="#D3C8E6" stroke="#7A68A0" stroke-width="1.5"/>
+<text x="164.4" y="596.5" font-size="12" fill="#1B1F24">Radio</text>
+<rect x="217.6" y="584" width="16" height="16" fill="#C5DCC6" stroke="#5F8A66" stroke-width="1.5"/>
+<text x="241.6" y="596.5" font-size="12" fill="#1B1F24">Sensor</text>
+<rect x="301.7" y="584" width="16" height="16" fill="#BCDCDC" stroke="#4C8489" stroke-width="1.5"/>
+<text x="325.7" y="596.5" font-size="12" fill="#1B1F24">Analog / converter</text>
+<rect x="451.3" y="584" width="16" height="16" fill="#C6DDF2" stroke="#5B87AE" stroke-width="1.5"/>
+<text x="475.3" y="596.5" font-size="12" fill="#1B1F24">Display / UI</text>
+<rect x="564.4" y="584" width="16" height="16" fill="#E8C9D8" stroke="#9C6480" stroke-width="1.5"/>
+<text x="588.4" y="596.5" font-size="12" fill="#1B1F24">Memory</text>
+<rect x="655.1" y="584" width="16" height="16" fill="#EDC8C1" stroke="#AB645A" stroke-width="1.5"/>
+<text x="679.1" y="596.5" font-size="12" fill="#1B1F24">Power</text>
+<rect x="736.6" y="584" width="16" height="16" fill="#FFFFFF" stroke="#7B838D" stroke-width="1.5"/>
+<text x="760.6" y="596.5" font-size="12" fill="#1B1F24">Off-board</text>
+<path d="M40 616h32" stroke="#3A414A" stroke-width="2"/>
+<text x="80" y="620.5" font-size="12" fill="#1B1F24">Digital</text>
+<path d="M138.6 616h32" stroke="#3B777C" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="178.6" y="620.5" font-size="12" fill="#1B1F24">Analog</text>
+<path d="M238.7 616h32" stroke="#A5574D" stroke-width="3.5"/>
+<text x="278.7" y="620.5" font-size="12" fill="#1B1F24">Power</text>
+<path d="M336.2 616h32" stroke="#735F9C" stroke-width="2" stroke-dasharray="2 4"/>
+<text x="376.2" y="620.5" font-size="12" fill="#1B1F24">RF</text>
+</g>
+</svg>
