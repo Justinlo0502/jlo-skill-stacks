@@ -86,7 +86,9 @@ An unused input needs `"nc": ["pin"]` on its node.
 4. Only the order of rows matters. The script slides symbols up and down to straighten wires.
 5. Put a constant half a column before its sink: `"at": [2.5, 1]`.
 6. Order rows the way the pins are ordered. The block that drives `m.0` sits above the one that drives `m.1`.
-7. Leave a column free only where many wires turn.
+7. Never leave a column empty. Gaps start as narrow as possible and widen only when wires or labels need it.
+8. Prefer rows to columns. Two submodules above each other read better than two side by side, as in [uart_tx.json](../examples/uart_tx.json).
+9. Keep labels short: a long wire name pushes its two symbols apart.
 
 ## Messages
 
@@ -96,4 +98,5 @@ An unused input needs `"nc": ["pin"]` on its node.
 | has two drivers | A pin takes one source. Add the missing mux |
 | could not route | Too many wires between two columns. Tag control nets, or split the module |
 | wire is 8 bits, but x is 16 | Add a `split`, `concat` or extension block, or correct the width |
+| the drawing is ... px wide | Fold it into rows, close a submodule, or tag control wires |
 | no room for the label | Shorten the label, or move the sink one column on |

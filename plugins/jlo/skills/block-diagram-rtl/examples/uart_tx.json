@@ -5,19 +5,24 @@
   "in": ["tx_valid", "tx_data[7:0]", "clk", "rst_n"],
   "out": ["tx_ready", "txd"],
   "nodes": [
+    {"id": "u_fsm", "type": "fsm", "name": "tx_fsm", "desc": "idle, start, data, stop", "at": [0, 0], "in": ["tick", "valid"], "out": ["ready", "busy", "line_sel[1:0]", "load", "shift"]},
     {
-      "id": "u_baud", "type": "module", "module": "baud_gen", "name": "u_baud", "at": [0, 0],
+      "id": "u_baud",
+      "type": "module",
+      "module": "baud_gen",
+      "name": "u_baud",
+      "at": [1, 0],
       "in": ["run", "clk", "rst_n"],
       "out": ["tick"],
       "nodes": [
-        {"id": "one",  "type": "const", "value": "1", "bits": 16, "at": [0, 1]},
-        {"id": "inc",  "type": "add", "bits": 16, "at": [1, 1]},
-        {"id": "clr",  "type": "or", "inputs": 2, "neg": ["a"], "at": [1, 2]},
+        {"id": "one", "type": "const", "value": "1", "bits": 16, "at": [0, 1]},
+        {"id": "inc", "type": "add", "bits": 16, "at": [1, 1]},
+        {"id": "clr", "type": "or", "inputs": 2, "neg": ["a"], "at": [1, 2]},
         {"id": "zero", "type": "const", "value": "0", "bits": 16, "at": [1.5, 1.6]},
-        {"id": "m",    "type": "mux", "bits": 16, "at": [2, 1]},
-        {"id": "cnt",  "type": "reg", "name": "div_q", "bits": 16, "at": [3, 1]},
-        {"id": "eq",   "type": "op", "symbol": "==", "at": [4, 1]},
-        {"id": "lim",  "type": "const", "value": "DIV-1", "bits": 16, "at": [3.5, 2]}
+        {"id": "m", "type": "mux", "bits": 16, "at": [2, 1]},
+        {"id": "cnt", "type": "reg", "name": "div_q", "bits": 16, "at": [3, 1]},
+        {"id": "eq", "type": "op", "symbol": "==", "at": [4, 1]},
+        {"id": "lim", "type": "const", "value": "DIV-1", "bits": 16, "at": [3.5, 2]}
       ],
       "wires": [
         {"from": "one", "to": "inc.b"},
@@ -31,28 +36,43 @@
         {"from": "eq", "to": ["tick", "clr.b"]}
       ]
     },
-    {"id": "u_fsm", "type": "fsm", "name": "tx_fsm", "desc": "IDLE  START  DATA  STOP", "at": [1, 0],
-     "in": ["tick", "valid"], "out": ["ready", "busy", "load", "shift", "line_sel[1:0]"]},
-    {"id": "u_sh",  "type": "block", "class": "register", "name": "shift_reg", "desc": "8 bit, LSB first", "clk": "clk", "at": [2, 1],
-     "in": ["d[7:0]", "load", "shift"], "out": ["q0"]},
-    {"id": "m_line", "type": "mux", "inputs": 3, "at": [3, 1]},
-    {"id": "hi", "type": "const", "value": "1'b1", "bits": 1, "at": [2.5, 0]},
-    {"id": "lo", "type": "const", "value": "1'b0", "bits": 1, "at": [2.5, 0.5]},
-    {"id": "r_txd", "type": "reg", "name": "txd_q", "bits": 1, "at": [4, 1]}
+    {
+      "id": "u_path",
+      "type": "module",
+      "module": "tx_path",
+      "name": "u_path",
+      "at": [1, 1],
+      "in": ["line_sel[1:0]", "load", "shift", "data[7:0]", "clk", "rst_n"],
+      "out": ["txd"],
+      "nodes": [
+        {"id": "u_sh", "type": "block", "class": "register", "name": "shift_reg", "desc": "8 bit, LSB first", "clk": "clk", "at": [0, 1], "in": ["load", "shift", "d[7:0]"], "out": ["q0"]},
+        {"id": "hi", "type": "const", "value": "1'b1", "bits": 1, "at": [0.5, 0]},
+        {"id": "lo", "type": "const", "value": "1'b0", "bits": 1, "at": [0.5, 0.5]},
+        {"id": "m_line", "type": "mux", "sel": "top", "inputs": 3, "at": [1, 1]},
+        {"id": "r_txd", "type": "reg", "name": "txd_q", "bits": 1, "at": [2, 1]}
+      ],
+      "wires": [
+        {"from": "data", "to": "u_sh.d"},
+        {"from": "load", "to": "u_sh.load", "kind": "control"},
+        {"from": "shift", "to": "u_sh.shift", "kind": "control"},
+        {"from": "line_sel", "to": "m_line.sel", "kind": "control"},
+        {"from": "hi", "to": "m_line.0"},
+        {"from": "lo", "to": "m_line.1"},
+        {"from": "u_sh.q0", "to": "m_line.2"},
+        {"from": "m_line", "to": "r_txd.d"},
+        {"from": "r_txd", "to": "txd"}
+      ]
+    }
   ],
   "wires": [
     {"from": "u_baud.tick", "to": "u_fsm.tick"},
     {"from": "tx_valid", "to": "u_fsm.valid", "kind": "control"},
-    {"from": "tx_data", "to": "u_sh.d"},
+    {"from": "tx_data", "to": "u_path.data"},
     {"from": "u_fsm.ready", "to": "tx_ready", "kind": "control"},
-    {"from": "u_fsm.busy", "to": "u_baud.run", "kind": "control", "label": "busy"},
-    {"from": "u_fsm.load", "to": "u_sh.load", "kind": "control"},
-    {"from": "u_fsm.shift", "to": "u_sh.shift", "kind": "control"},
-    {"from": "u_fsm.line_sel", "to": "m_line.sel", "kind": "control"},
-    {"from": "hi", "to": "m_line.0"},
-    {"from": "lo", "to": "m_line.1"},
-    {"from": "u_sh.q0", "to": "m_line.2"},
-    {"from": "m_line", "to": "r_txd.d"},
-    {"from": "r_txd", "to": "txd"}
+    {"from": "u_fsm.busy", "to": "u_baud.run", "kind": "control"},
+    {"from": "u_fsm.load", "to": "u_path.load", "kind": "control"},
+    {"from": "u_fsm.shift", "to": "u_path.shift", "kind": "control"},
+    {"from": "u_fsm.line_sel", "to": "u_path.line_sel", "kind": "control"},
+    {"from": "u_path.txd", "to": "txd"}
   ]
 }

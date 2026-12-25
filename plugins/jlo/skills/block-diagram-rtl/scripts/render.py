@@ -26,7 +26,8 @@ U = 20                      # every pin, wire and symbol sits on this grid
 INK, CTL, FONT = "#2B3138", "#3E6FA3", "Arial, Helvetica, sans-serif"
 FRAME = "#6B7480"
 BIT, BUS = 1.5, 3.2         # stroke widths of a single bit and of a bus
-PIN_PX, NAME_PX, WIRE_PX = 11, 13, 12
+PIN_PX, NAME_PX, WIRE_PX = 14, 16, 14
+HEAD_PX = 18
 HEAD = 40                   # title strip of an expanded module
 # class: (legend name, fill, border)
 CLASSES = {
@@ -103,8 +104,9 @@ class Node:
         self.pins, self.prims, self.texts, self.halo = [], [], [], []
         self.child = None
 
-    def pin(self, name, side, x, y, role, ax=None, ay=None, bits=None, need=True):
-        p = dict(name=name, side=side, x=x, y=y, role=role, bits=bits, need=need, node=self,
+    def pin(self, name, side, x, y, role, ax=None, ay=None, bits=None, text=""):
+        """text is what the drawing already says at this pin."""
+        p = dict(name=name, side=side, x=x, y=y, role=role, bits=bits, text=text, node=self,
                  ax=x if ax is None else ax, ay=y if ay is None else ay, stub=None, used=False)
         self.pins.append(p)
         return p
@@ -112,12 +114,12 @@ class Node:
     def text(self, s, x, y, anchor="middle", px=PIN_PX, bold=False, col=INK):
         self.texts.append((str(s), x, y, anchor, px, bold, col))
 
-    def title(self, s, y=-9):
+    def title(self, s, y=-11):
         """Instance name outside the body."""
         if s:
             tw = text_w(s, NAME_PX, True)
             self.text(s, self.w / 2, y, px=NAME_PX, bold=True)
-            self.halo.append((self.w / 2 - tw / 2, y - 9, self.w / 2 + tw / 2, y + 7))
+            self.halo.append((self.w / 2 - tw / 2, y - 8, self.w / 2 + tw / 2, y + 8))
 
     def clock(self, y, name):
         """Clock pin: the triangle inside the lower left edge."""
@@ -132,7 +134,7 @@ class Node:
         if re.search(r"(_n|_ni|_b|_l|n)$", name) and name not in ("in",):
             self.prims.append(("dot", x, self.h + 4, 4))
             p["ay"] = self.h + 8
-        self.text("R", x, self.h - 9)
+        self.text("R", x, self.h - 10)
 
     def extent(self):
         r = [(0, 0, self.w, self.h)] + self.halo
@@ -156,11 +158,11 @@ def make_reg(d, ctx):
     n.prims.append(box(n.w, n.h))
     n.pin("d", "left", 0, 20, "in", bits=bits)
     n.pin("q", "right", n.w, 20, "out", bits=bits)
-    n.text("D", 9, 20)
-    n.text("Q", n.w - 10, 20)
+    n.text("D", 11, 20)
+    n.text("Q", n.w - 12, 20)
     if en:
         n.pin("en", "left", 0, 60, "in")
-        n.text("EN", 13, 60)
+        n.text("EN", 16, 60)
     clk, rst = clocked(d, ctx, True)
     n.clock(n.h - 20, clk or "clk")
     if rst:
@@ -193,18 +195,18 @@ def make_mux(d, ctx):
     if len(cases) != k:
         k = len(cases)
     tw = max(text_w(c, PIN_PX) for c in cases)
-    w, h, top = (40 if tw < 22 else 80), 40 * k, d.get("sel", "bottom") == "top"
+    w, h, top = (40 if tw < 24 else 80), 40 * k, d.get("sel", "bottom") == "top"
     n = Node(d["id"], "mux", "mux", w, h)
     s = 16 if k == 2 else 20
     n.prims.append(("body", [("M", 0, 0), ("L", w, s), ("L", w, h - s), ("L", 0, h), ("Z",)]))
     bits = d.get("bits")
     for i, c in enumerate(cases):
         n.pin(str(i), "left", 0, 20 + 40 * i, "in", bits=bits)
-        n.text(c, 7, 20 + 40 * i, "start")
+        n.text(c, 6, 20 + 40 * i, "start")
     n.pin("y", "right", w, 20 * k, "out", bits=bits)
     if top:
         n.pin("sel", "top", w // 2, 0, "in", ay=s / 2)
-        n.title(d.get("name"), h + 10)
+        n.title(d.get("name"), h + 12)
     else:
         n.pin("sel", "bottom", w // 2, h, "in", ay=h - s / 2)
         n.title(d.get("name"))
@@ -218,10 +220,10 @@ def make_alu(d, ctx):
     bits = d.get("bits")
     n.pin("a", "left", 0, 20, "in", bits=bits)
     n.pin("b", "left", 0, 100, "in", bits=bits)
-    n.text("A", 9, 22)
-    n.text("B", 9, 98)
+    n.text("A", 11, 24)
+    n.text("B", 11, 96)
     n.pin("y", "right", 80, 60, "out", bits=bits)
-    n.text(d.get("name", "ALU"), 46, 60, px=NAME_PX, bold=True)
+    n.text(d.get("name", "ALU"), 47, 60, px=NAME_PX, bold=True)
     if d.get("flags"):
         if len(d["flags"]) > 1:
             raise SpecError(f"'{d['id']}': an ALU takes one flag output; use a block for more")
@@ -242,7 +244,7 @@ def make_add(d, ctx):
     n.pin("a", "left", 0, 20, "in", bits=bits)
     n.pin("b", "left", 0, 60, "in", bits=bits)
     n.pin("y", "right", 40, 40, "out", bits=bits)
-    n.text(d.get("symbol", "+"), 25, 40, px=18, bold=True)
+    n.text(d.get("symbol", "+"), 25, 40, px=22, bold=True)
     n.title(d.get("name"))
     return n
 
@@ -260,19 +262,21 @@ def make_op(d, ctx):
     if not sym:
         raise SpecError(f"'{d['id']}': an op needs a 'symbol' such as ==, <<2 or \u00d7")
     one = d.get("inputs", 2) == 1
-    n = Node(d["id"], "op", "logic" if d.get("class") == "logic" else "arith", 60, 60 if one else 80)
+    w = max(40, up(text_w(sym, PIN_PX, True) + 20)) if one else 60
+    n = Node(d["id"], "op", "logic" if d.get("class") == "logic" else "arith", w, 40 if one else 80)
     if one:
-        n.h = 40
-        n.prims.append(circle(30, 20, 20))
-        n.pin("a", "left", 0, 20, "in", ax=10)
-        n.pin("y", "right", 60, 20, "out", ax=50)
+        k = 20 * 0.4477
+        n.prims.append(("body", [("M", 20, 0), ("L", w - 20, 0), ("C", w - k, 0, w, k, w, 20), ("C", w, 40 - k, w - k, 40, w - 20, 40),
+                                 ("L", 20, 40), ("C", k, 40, 0, 40 - k, 0, 20), ("C", 0, k, k, 0, 20, 0), ("Z",)]))
+        n.pin("a", "left", 0, 20, "in")
+        n.pin("y", "right", w, 20, "out")
     else:
         n.prims.append(circle(30, 40, 28))
         dx = 30 - math.sqrt(28 ** 2 - 20 ** 2)
         n.pin("a", "left", 0, 20, "in", ax=dx)
         n.pin("b", "left", 0, 60, "in", ax=dx)
         n.pin("y", "right", 60, 40, "out", ax=58)
-    n.text(sym, 30, n.h / 2, px=16 if text_w(sym, 16, True) < 32 else 12, bold=True)
+    n.text(sym, n.w / 2, n.h / 2, px=PIN_PX if one or text_w(sym, 20, True) > 40 else 20, bold=True)
     n.title(d.get("name"))
     return n
 
@@ -324,7 +328,7 @@ def make_const(d, ctx):
     v = str(d.get("value", d.get("name", "0")))
     n = Node(d["id"], "const", None, up(text_w(v, WIRE_PX) + 8), 40)
     n.text(v, n.w - 5, 20, "end", px=WIRE_PX)
-    n.pin("y", "right", n.w, 20, "out", bits=d.get("bits"))
+    n.pin("y", "right", n.w, 20, "out", bits=d.get("bits"), text="[" if "'" in v else "")   # 8'd1 shows its width
     return n
 
 
@@ -340,13 +344,13 @@ def make_split(d, ctx):
         bits = split_range(s)[1]
         tw = text_w(s, PIN_PX)
         if out:
-            n.pin(s, "right", 20, y, "out", ax=12, bits=bits)
+            n.pin(s, "right", 20, y, "out", ax=12, bits=bits, text=s)
             n.text(s, 17, y - 9, "start")
-            n.halo.append((17, y - 16, 17 + tw, y - 2))
+            n.halo.append((17, y - 17, 17 + tw, y - 2))
         else:
             n.pin(s, "left", 0, y, "in", ax=8, bits=bits)
             n.text(s, 3, y - 9, "end")
-            n.halo.append((3 - tw, y - 16, 3, y - 2))
+            n.halo.append((3 - tw, y - 17, 3, y - 2))
     if out:
         n.pin("in", "left", 0, 20 * k, "in", ax=8, bits=d.get("bits"))
     else:
@@ -387,10 +391,10 @@ def make_block(d, ctx):
     n.prims.append(box(w, h))
     if typ == "memory":
         n.prims.append(("line", [("M", 0, 5), ("L", w, 5)]))
-    yn = h / 2 - (8 if desc else 0) if plain else 20 + (18 if tops else 0)
+    yn = h / 2 - (8 if desc else 0) if plain else 17 + (18 if tops else 0)
     n.text(name, w / 2, yn, px=NAME_PX, bold=True)
     if desc:
-        n.text(desc, w / 2, yn + 16)
+        n.text(desc, w / 2, yn + 17)
     for ps, side, role in ((ins, "left", "in"), (outs, "right", "out")):
         off = up((rows - len(ps)) * 20)
         for i, (p, bits) in enumerate(ps):
@@ -405,7 +409,7 @@ def make_block(d, ctx):
                 x += 2 * U
             n.pin(p, side, x, 0 if side == "top" else h, "any", bits=bits)
             if not hide:
-                n.text(p, x, 10 if side == "top" else h - 9)
+                n.text(p, x, 11 if side == "top" else h - 10)
     if clk:
         n.clock(h - 20, clk)
     if rst:
@@ -419,7 +423,7 @@ def make_port(name, bits, role, label):
     n.prims.append(("port", [("M", 0, 1), ("L", w - 9, 1), ("L", w, 10), ("L", w - 9, 19), ("L", 0, 19), ("Z",)]))
     n.text(label, (w - 7) / 2, 10, px=WIRE_PX, bold=True)
     if role == "in":
-        n.pin(name, "right", w, 10, "out", bits=bits)
+        n.pin(name, "right", w, 10, "out", bits=bits, text=label)
     else:
         n.pin(name, "left", 0, 10, "in", bits=bits)
     return n
@@ -549,7 +553,8 @@ class Module:
                     src["stub"] = label
                 continue
             self.nets.append(dict(i=len(self.nets), name=name, src=src, sinks=sinks, bits=bits, label=label,
-                                  kind=kind, sw=BIT if str(bits) == "1" else BUS))
+                                  kind=kind, sw=BIT if str(bits) == "1" else BUS,
+                                  show=str(bits) != "1" and "[" not in src["text"]))
         for n in self.nodes.values():
             for p in n.pins:
                 if p["name"] in n.nc:
@@ -583,17 +588,35 @@ class Module:
     # ---- placement
 
     def solve(self):
-        err = None
-        for extra in range(6):
-            self.place(extra)
-            err = self.route()
-            if not err:
+        """Start as tight as possible; widen only the gap that is in the way."""
+        wide, extra, fails = {}, 0, 0
+        for _ in range(60):
+            self.place(wide, extra)
+            err, spots = self.route(16 + 3 * min(fails, 6))
+            if err:
+                gaps = {g for x, _ in spots for g, (a, b) in self.gaps.items() if a <= x * U <= b}
+                for g in gaps:
+                    wide[g] = wide.get(g, 0) + 1
+                fails += 1
+                extra += not gaps or fails % 3 == 0     # tight columns may also need free rows
+                if extra > 6 or max(wide.values(), default=0) > 12:
+                    break
+                continue
+            missed = {e["src"]["node"].col for e in self.finish()} & set(self.gaps)
+            grow = {c for c in missed if wide.get(c, 0) < 12}
+            if not grow:
                 break
+            for c in grow:
+                wide[c] = wide.get(c, 0) + 1
         if err:
             self.fail(f"could not route {err}; put connected symbols in neighbouring columns or split the module")
-        self.finish()
+        for e in self.nets:
+            if self.label_w(e) and not e["tag"]:
+                self.warn.append(f"{self.path}: no room for the label of wire {e['name']}; add a column or shorten it")
+            elif e["tag"] and e["tag"]["short"]:
+                self.warn.append(f"{self.path}: only the width of wire {e['name']} fits, not its name '{e['label']}'")
 
-    def place(self, extra):
+    def place(self, wide, extra):
         nodes = list(self.nodes.values())
         if not nodes:
             self.fail("has no nodes")
@@ -602,7 +625,7 @@ class Module:
         for p in ports:
             p.col = -1 if p.role == "in" else last
         ext = {id(n): n.extent() for n in nodes + ports}
-        gap = U + U * (extra // 2)
+        gap = U + U * extra
 
         # rows: centre every symbol on its row, then slide symbols so wires run straight
         rows = sorted({math.floor(n.row) for n in nodes})
@@ -724,55 +747,41 @@ class Module:
         every = nodes + ports
         lo = min(n.y + ext[id(n)][1] for n in every)
         back = sum(1 for e in self.nets if any(t["node"].col <= e["src"]["node"].col for t in e["sinks"]))
-        shift = up(HEAD + U + U * (extra // 2) - lo)
+        shift = up(HEAD + U * extra - lo)
         for n in every:
             n.y += shift
         self.h = up(max(n.y + ext[id(n)][3] for n in every)) + U * (2 + back + extra)
 
-        # columns: leave room for wire labels and for every net that has to turn
+        # columns: room for the nets that turn between them, and for stubs and names that stick out
         cols = sorted({n.col for n in every})
-        need = {}
-        for a, b in zip(cols, cols[1:]):
-            lanes, lab = 0, 0
-            for e in self.nets:
-                s = e["src"]
-                sy = s["node"].y + s["y"]
-                turn = False
-                for t in e["sinks"]:
-                    ty = t["node"].y + t["y"]
-                    if t["node"].col == b and (ty != sy or s["node"].col >= b) and t["side"] == "left":
-                        turn = True
-                    if t["node"].col <= a and s["node"].col == a:
-                        turn = True
-                    if t["side"] in ("top", "bottom") and s["node"].col == a:
-                        turn = True
-                lanes += turn
-                if s["node"].col == a and s["side"] == "right":
-                    lab = max(lab, self.label_w(e))
-            need[a] = up(max(2 * U, U * (lanes + 1 + extra) + lab + (8 if lab else 0)))
-        x = 0
+        half = {c: max(n.w for n in every if n.col == c) / 2 for c in cols}
+        out = lambda c, k: max(abs(ext[id(n)][k] - (0 if k == 0 else n.w)) + n.w / 2 - half[c] for n in every if n.col == c)
+        x, prev, self.gaps = 0, None, {}
         for c in cols:
             ns = [n for n in every if n.col == c]
-            if c == -1:
-                for n in ns:
-                    n.x = 0
-                x = max(n.w for n in ns)
-            elif c == last and ns[0].type == "port":
-                x += max(n.w for n in ns)
-                for n in ns:
-                    n.x = x - n.w
-            else:
-                if c == cols[0]:
-                    x = 2 * U
-                left = max(n.w / 2 - ext[id(n)][0] for n in ns)
-                right = max(ext[id(n)][2] - n.w / 2 for n in ns)
-                cx = x + left
-                for n in ns:
-                    n.x = up(cx - n.w / 2)
-                x = up(max(cx + right, max(n.x + ext[id(n)][2] for n in ns)))
-            x += need.get(c, 0)
+            if prev is not None:
+                lanes = 0
+                for e in self.nets:
+                    s = e["src"]
+                    sy = s["node"].y + s["y"]
+                    lanes += any((t["node"].col == c and t["side"] == "left" and (t["node"].y + t["y"] != sy or s["node"].col >= c))
+                                 or (s["node"].col == prev and (t["node"].col <= prev or t["side"] in ("top", "bottom")))
+                                 for t in e["sinks"])
+                room = max(2 * U, U * (lanes + 1), out(prev, 2) + out(c, 0) + 8) + U * wide.get(prev, 0)
+                self.gaps[prev] = (x, x + up(room))
+                x += up(room)
+            elif c != -1:
+                x = up(max(2 * U, out(c, 0) + U))
+            w = up(2 * half[c])
+            for n in ns:
+                port = n.type == "port"
+                n.x = x if port and c == -1 else x + w - n.w if port else x + up((w - n.w) / 2)
+            x += w
+            prev = c
+        if cols[-1] != last or ns[0].type != "port":
+            x += up(out(prev, 2))
         self.w = up(max(x + (0 if ports and cols[-1] == last else 2 * U),
-                        text_w(self.name, 15, True) + text_w(self.inst or "", 12) + 48))
+                        text_w(self.name, HEAD_PX, True) + text_w(self.inst or "", PIN_PX) + 48))
         for p in ports:
             if p.role == "out":
                 p.x = self.w - p.w
@@ -780,13 +789,13 @@ class Module:
     @staticmethod
     def label_w(e):
         w = text_w(e["label"], WIRE_PX, True) if e["label"] else 0
-        if str(e["bits"]) != "1":
+        if e["show"]:
             w += (6 if w else 0) + 12 + text_w(e["bits"], PIN_PX)
         return w
 
     # ---- routing: a maze router that renegotiates shared tracks
 
-    def route(self):
+    def route(self, rounds):
         gw, gh = self.w // U, self.h // U
         every = list(self.nodes.values()) + list(self.ports.values())
         blocked, soft = set(), {}
@@ -861,7 +870,7 @@ class Module:
             e["goals"] = {point(t): (SIDE_DIR[t["side"]] + 2) % 4 for t in e["sinks"]}
         order = sorted(self.nets, key=lambda e: max(abs(g[0] - e["srcpt"][0]) + abs(g[1] - e["srcpt"][1]) for g in e["goals"]))
         press = 6
-        for it in range(28):
+        for it in range(rounds):
             for e in order:
                 for p in list(e.get("tree", {})):
                     occ.get(p, {}).pop(e["i"], None)
@@ -870,7 +879,7 @@ class Module:
                 for g in sorted(e["goals"], key=near):
                     path = search(e, tree, g, e["goals"][g], press)
                     if not path:
-                        return f"wire {e['name']}"
+                        return f"wire {e['name']}", [e["srcpt"], g]
                     for a, b in zip(path, path[1:]):
                         d = STEP.index((b[0] - a[0], b[1] - a[1]))
                         tree[a] = tree.get(a, 0) | 1 << d
@@ -880,12 +889,12 @@ class Module:
                     occ.setdefault(p, {})[e["i"]] = m
             bad = [p for p, o in occ.items() if len(o) > 1 and sorted(o.values()) != [5, 10]]
             if not bad and it >= 2:
-                return None
+                return None, []
             for p in bad:
                 hist[p] = hist.get(p, 0) + 1
             press *= 1.35
         names = {self.nets[i]["name"] for p in bad for i in occ[p]}
-        return "without overlap: " + "; ".join(sorted(names)[:4])
+        return "without overlap: " + "; ".join(sorted(names)[:4]), bad
 
     # ---- geometry of the finished wires
 
@@ -925,7 +934,7 @@ class Module:
                 seen.add((q, back))
                 e["edges"].append((stops[p], stops[q], pts))
                 todo += [(q, k) for k in range(4) if tree[q] >> k & 1 and k != back] if stops[q][0] == "dot" else []
-        self.labels()
+        return self.labels()
 
     def labels(self):
         """Put each wire's name and width on a free horizontal stretch, near its source."""
@@ -942,12 +951,13 @@ class Module:
 
         # least room to choose from goes first
         room = lambda e: max([abs(a[0] - b[0]) for _, _, pts in e["edges"] for a, b in zip(pts, pts[1:]) if a[1] == b[1]] or [0]) - self.label_w(e)
+        missed = []
         for e in sorted(self.nets, key=room):
             e["tag"] = None
             full = self.label_w(e)
             if not full:
                 continue
-            for short in ([False, True] if e["label"] and str(e["bits"]) != "1" else [False]):
+            for short in ([False, True] if e["label"] and e["show"] else [False]):
                 w = full - (text_w(e["label"], WIRE_PX, True) + 6 if short else 0)
                 spots = []
                 for k, (_, _, pts) in enumerate(e["edges"]):
@@ -960,17 +970,16 @@ class Module:
                                 spots.append((0 if k == j == 0 else 40 + 10 * k, abs(x - a[0]) if a[0] < b[0] else abs(a[0] - x - w), x, a[1], k, run + abs(x - a[0])))
                         run += abs(a[0] - b[0]) + abs(a[1] - b[1])
                 for _, _, x, y, k, run in sorted(spots):
-                    b = (x, y - 16, x + w, y - 3)
+                    b = (x, y - 17, x + w, y - 3)
                     if free(b):
-                        e["tag"] = dict(x=x, y=y, edge=k, text="" if short else e["label"], w=w)
+                        e["tag"] = dict(x=x, y=y, edge=k, text="" if short else e["label"], w=w, short=short)
                         boxes.append(b)
                         break
                 if e["tag"]:
                     break
-            if not e["tag"]:
-                self.warn.append(f"{self.path}: no room for the label of wire {e['name']}; add a column or shorten it")
-            elif short:
-                self.warn.append(f"{self.path}: only the width of wire {e['name']} fits, not its name '{e['label']}'")
+            if not e["tag"] or e["tag"]["short"]:
+                missed.append(e)
+        return missed
 
 
 # ---------------------------------------------------------------- output
@@ -1019,7 +1028,7 @@ def legend(top, right):
     items = [(c, CLASSES[c][0], 16) for c in CLASSES if c in used] + [(k, names[k], 28) for k in names if k in lines]
     out, x, y = [], 0, 0
     for k, name, icon in items:
-        w = icon + 8 + text_w(name, 12) + 22
+        w = icon + 8 + text_w(name, PIN_PX) + 22
         if x and x + w - 22 > right:
             x, y = 0, y + 24
         out.append((k, name, x, y, icon))
@@ -1046,9 +1055,9 @@ def to_svg(title, top, key, w, h, x0, y0, ky):
     def module(m, ox, oy, depth):
         o.append(f'<rect x="{num(ox)}" y="{num(oy)}" width="{m.w}" height="{m.h}" fill="{frame_fill(depth)}" '
                  f'stroke="{FRAME}" stroke-width="{2 if depth == 0 else 1.6}"/>')
-        text(m.name, ox + 14, oy + 20, "start", 15, True)
+        text(m.name, ox + 12, oy + 20, "start", HEAD_PX, True)
         if m.inst:
-            text(m.inst, ox + 14 + text_w(m.name, 15, True) + 10, oy + 20, "start", 12, col=FRAME)
+            text(m.inst, ox + 12 + text_w(m.name, HEAD_PX, True) + 8, oy + 20, "start", PIN_PX, col=FRAME)
         for e in sorted(m.nets, key=lambda e: -e["sw"]):
             col, sw = wire_style(e)
             for _, _, pts in e["edges"]:
@@ -1082,12 +1091,12 @@ def to_svg(title, top, key, w, h, x0, y0, ky):
                 if t["text"]:
                     text(t["text"], x, y - 9, "start", WIRE_PX, True, col)
                     x += text_w(t["text"], WIRE_PX, True) + 6
-                if str(e["bits"]) != "1":
+                if e["show"]:
                     o.append(f'<path d="M{num(x)} {num(y + 6)}L{num(x + 8)} {num(y - 6)}" stroke="{col}" stroke-width="1.5"/>')
                     text(e["bits"], x + 10, y - 9, "start", PIN_PX, False, col)
 
     if title != top.name:
-        text(title, x0, 30, "start", 20, True)
+        text(title, x0, 28, "start", 22, True)
     module(top, x0, y0, 0)
     for k, name, x, y, icon in key:
         x, y = x + x0, y + ky
@@ -1095,7 +1104,7 @@ def to_svg(title, top, key, w, h, x0, y0, ky):
             o.append(f'<rect x="{num(x)}" y="{num(y)}" width="16" height="16" fill="{CLASSES[k][1]}" stroke="{CLASSES[k][2]}" stroke-width="1.5"/>')
         else:
             o.append(f'<path d="M{num(x)} {num(y + 8)}h28" stroke="{CTL if k == "ctl" else INK}" stroke-width="{BUS if k == "bus" else BIT}"/>')
-        text(name, x + icon + 8, y + 8, "start", 12)
+        text(name, x + icon + 8, y + 8, "start", PIN_PX)
     return "\n".join(o + ["</svg>", ""])
 
 
@@ -1140,7 +1149,7 @@ def to_drawio(title, top, key, w, h, x0, y0, ky):
         tw += pad if anchor != "middle" else 0
         al = {"start": "left", "middle": "center", "end": "right"}[anchor]
         vertex(i, s, f"text;html=1;align={al};verticalAlign=middle;spacing=0;spacingLeft={pad};spacingRight={pad};{font}fontSize={px};fontStyle={int(bold)};fontColor={col};"
-               + ("part=1;connectable=0;movable=0;" if part else ""), left, y - 8, tw, 16, parent)
+               + ("part=1;connectable=0;movable=0;" if part else ""), left, y - 9, tw, 18, parent)
 
     def edge(i, parent, a, b, pts, col, sw):
         """a and b are (cell id, x fraction, y fraction)."""
@@ -1152,10 +1161,10 @@ def to_drawio(title, top, key, w, h, x0, y0, ky):
                  f'<mxGeometry relative="1" as="geometry">' + (f'<Array as="points">{way}</Array>' if way else "") + '</mxGeometry></mxCell>')
 
     def module(m, mid, ox, oy, parent, depth):
-        name = f"<b>{escape(m.name)}</b>" + (f'&nbsp;&nbsp;<font style="font-size:12px" color="{FRAME}">{escape(m.inst)}</font>' if m.inst else "")
+        name = f"<b>{escape(m.name)}</b>" + (f'&nbsp;&nbsp;<font style="font-size:{PIN_PX}px" color="{FRAME}">{escape(m.inst)}</font>' if m.inst else "")
         o.append(f'<mxCell id={quoteattr(mid)} value={quoteattr(name)} style="html=1;container=1;collapsible=0;recursiveResize=0;rounded=0;'
                  f'fillColor={frame_fill(depth)};strokeColor={FRAME};strokeWidth={2 if depth == 0 else 1.6};verticalAlign=top;align=left;'
-                 f'spacingLeft=10;spacingTop=6;{font}fontSize=15;fontColor={INK};" vertex="1" parent={quoteattr(parent)}>'
+                 f'spacingLeft=10;spacingTop=5;{font}fontSize={HEAD_PX};fontColor={INK};" vertex="1" parent={quoteattr(parent)}>'
                  f'<mxGeometry x="{num(ox)}" y="{num(oy)}" width="{m.w}" height="{m.h}" as="geometry"/></mxCell>')
         sid = lambda n: f"{mid}/{n.id}"
 
@@ -1221,13 +1230,13 @@ def to_drawio(title, top, key, w, h, x0, y0, ky):
                     tw = text_w(t["text"], WIRE_PX, True)
                     on_wire(eid + "-name", t["text"], ls + f"fontSize={WIRE_PX};fontStyle=1;", x + tw / 2, -9, 0, 0)
                     x += tw + 6
-                if str(e["bits"]) != "1":
+                if e["show"]:
                     on_wire(eid + "-tick", "", f"shape=stencil({SLASH});strokeColor={col};strokeWidth=1.5;fillColor=none;", x + 4, -6, 8, 12)
                     bw = text_w(e["bits"], PIN_PX)
                     on_wire(eid + "-bits", e["bits"], ls + f"fontSize={PIN_PX};", x + 10 + bw / 2, -9, 0, 0)
 
     if title != top.name:
-        text("title", title, x0, 30, "start", 20, True, INK, "1", part=False)
+        text("title", title, x0, 28, "start", 22, True, INK, "1", part=False)
     module(top, "top", x0, y0, "1", 0)
     for i, (k, name, x, y, icon) in enumerate(key):
         x, y = x + x0, y + ky
@@ -1237,7 +1246,7 @@ def to_drawio(title, top, key, w, h, x0, y0, ky):
             o.append(f'<mxCell id="key-{i}" style="html=1;endArrow=none;strokeColor={CTL if k == "ctl" else INK};strokeWidth={BUS if k == "bus" else BIT};" '
                      f'edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="{num(x)}" y="{num(y + 8)}" as="sourcePoint"/>'
                      f'<mxPoint x="{num(x + 28)}" y="{num(y + 8)}" as="targetPoint"/></mxGeometry></mxCell>')
-        text(f"key-{i}-text", name, x + icon + 8, y + 8, "start", 12, False, INK, "1", part=False)
+        text(f"key-{i}-text", name, x + icon + 8, y + 8, "start", PIN_PX, False, INK, "1", part=False)
     return (f'<mxfile host="app.diagrams.net"><diagram id="rtl" name={quoteattr(title)}><mxGraphModel dx="{num(w)}" dy="{num(h)}" '
             f'grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="{num(w)}" '
             f'pageHeight="{num(h)}" background="#FFFFFF" math="0" shadow="0"><root><mxCell id="0"/><mxCell id="1" parent="0"/>\n'
@@ -1270,10 +1279,13 @@ def main():
     for w in dict.fromkeys(top.warn):
         print(f"warning: {w}", file=sys.stderr)
     title = spec.get("title", top.name)
-    x0, y0 = 40, 40 if title == top.name else 60
+    if top.w > 1600:
+        print(f"warning: the drawing is {top.w} px wide, so its text gets small on a page; stack parts in rows, "
+              "group them into submodules, or tag control wires", file=sys.stderr)
+    x0, y0 = 24, 24 if title == top.name else 52
     key, kh = legend(top, max(top.w, 400))
-    ky = y0 + top.h + 24
-    w, h = max(top.w, 400) + 80, ky + kh + 32
+    ky = y0 + top.h + 18
+    w, h = max(top.w, 400) + 48, ky + kh + 24
     base = Path(args.out) if args.out else Path(args.spec).with_suffix("")
     base.parent.mkdir(parents=True, exist_ok=True)
     for ext, fn in ((".drawio", to_drawio), (".svg", to_svg)):

@@ -38,6 +38,8 @@ If the user has edited the `.drawio` by hand, do not re-render over it. Edit tha
 - Clock and reset are never routed as wires. They appear as short named stubs.
 - Colour means symbol type and nothing else. Blue lines are control, dark lines are data, thick lines are buses.
 - Use names from the RTL. No tags, badges, icons or slogans inside blocks.
+- Keep it compact. The symbols should dominate the picture, not the wires between them, and the text must be readable when the whole diagram fits on a page. Do not leave empty columns.
+- If the renderer warns that the drawing is wide, fold it: put submodules above each other in one column instead of one long row, close a submodule, or tag control wires.
 - Aim for 5 to 15 symbols per module. Above that, close a submodule or make a second diagram.
 - Do not go down to gates unless the gates are the subject. One gate that forms an enable is fine; an adder made of gates is not.
 
