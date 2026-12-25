@@ -1,23 +1,20 @@
 ---
-name: block-diagram
-description: Draw embedded hardware block diagrams as editable draw.io files, with ICs as colour-coded blocks and the buses between them (I2C, SPI, UART, ADC, PWM, power, RF) as labelled lines. Use when the user wants a board, PCB, microcontroller, sensor node, robot or other electronics system drawn at block level, or asks for a high-level hardware architecture diagram. Not for software or cloud architecture, or pin-level schematics.
+name: block-diagram-embedded
+description: Draw embedded hardware block diagrams as editable draw.io files, with ICs as colour-coded blocks and the buses between them (I2C, SPI, UART, ADC, PWM, power, RF) as labelled lines. Use when the user wants a board, PCB, microcontroller, sensor node, robot or other electronics system drawn at block level, or asks for a high-level hardware architecture diagram. Not for software or cloud architecture, pin-level schematics, or RTL modules.
 ---
 
-# Block diagram
+# Embedded block diagram
 
 Draw what is on the board and how the parts talk to each other. Think of a KiCad schematic with every pin, resistor and net name removed: only the ICs and the links between them remain.
 
 You write a small JSON spec that says which blocks exist, where they sit on a grid, and what links them. `scripts/render.py` does the sizing, routing and drawing. Never write draw.io XML or SVG by hand: hand-placed coordinates are what make agent-drawn diagrams look bad.
 
-## Levels
-
-- **Embedded (high level):** ICs on a board. Read [references/embedded.md](references/embedded.md) before writing the spec.
-- **RTL (low level):** modules, submodules and ports. Not covered yet. Tell the user so instead of forcing RTL into the embedded format.
+This skill covers the board level only. For RTL (modules, submodules and ports), tell the user this skill does not cover it instead of forcing it into this format.
 
 ## Steps
 
 1. **Collect the parts.** Use the user's description, schematic, BOM, firmware pin map or devicetree. Every block and link needs a source. If a part number or bus is unknown, use a plain name ("Motion sensor") or leave the label out, and tell the user. Do not guess part numbers.
-2. **Write the spec** as `<name>.json` following [references/embedded.md](references/embedded.md). Start from [examples/sensor-node.json](examples/sensor-node.json), or [examples/motor-controller.json](examples/motor-controller.json) when the board has clear sections.
+2. **Write the spec** as `<name>.json` following [references/spec.md](references/spec.md). Start from [examples/sensor-node.json](examples/sensor-node.json), or [examples/motor-controller.json](examples/motor-controller.json) when the board has clear sections.
 3. **Render** from any folder (use `py` or `python3` if `python` is missing; no packages are needed):
 
    ```
