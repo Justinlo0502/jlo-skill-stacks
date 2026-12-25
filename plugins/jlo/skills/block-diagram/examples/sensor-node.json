@@ -1,0 +1,26 @@
+{
+  "title": "Wireless sensor node",
+  "blocks": [
+    {"id": "mcu",   "name": "ESP32-S3",  "desc": "Main controller",       "kind": "controller", "at": [1, 0], "span": [1, 4]},
+    {"id": "adc",   "name": "ADS1115",   "desc": "16-bit ADC",            "kind": "analog",     "at": [2, 0]},
+    {"id": "imu",   "name": "BMI270",    "desc": "Motion sensor",         "kind": "sensor",     "at": [2, 1]},
+    {"id": "oled",  "name": "SSD1306",   "desc": "OLED display",          "kind": "display",  "at": [2, 2]},
+    {"id": "nrf",   "name": "nRF24L01+", "desc": "2.4 GHz radio",         "kind": "radio",      "at": [2, 3]},
+    {"id": "probe", "name": "Soil probe","desc": "Moisture sensor",       "kind": "external",   "at": [3, 0]},
+    {"id": "ant",   "name": "Antenna",   "desc": "2.4 GHz",               "kind": "external",   "at": [3, 3]},
+    {"id": "gps",   "name": "NEO-M9N",   "desc": "GPS receiver",          "kind": "sensor",     "at": [0, 0]},
+    {"id": "flash", "name": "W25Q128",   "desc": "16 MB flash",           "kind": "memory",     "at": [0, 1]},
+    {"id": "ldo",   "name": "AP2112K",   "desc": "3.3 V regulator",       "kind": "power",      "at": [0, 3]},
+    {"id": "bat",   "name": "Li-ion cell", "desc": "3.7 V",               "kind": "external",   "at": [0, 4]}
+  ],
+  "links": [
+    {"from": "mcu",   "to": ["adc", "imu", "oled"], "label": "I2C",  "dir": "both"},
+    {"from": "mcu",   "to": "nrf",   "label": "SPI",   "dir": "both"},
+    {"from": "mcu",   "to": "gps",   "label": "UART",  "dir": "both"},
+    {"from": "mcu",   "to": "flash", "label": "QSPI",  "dir": "both"},
+    {"from": "probe", "to": "adc",   "label": "0-3 V", "type": "analog"},
+    {"from": "nrf",   "to": "ant",   "label": "RF",    "type": "rf", "dir": "both"},
+    {"from": "bat",   "to": "ldo",   "label": "VBAT",  "type": "power"},
+    {"from": "ldo",   "to": "mcu",   "label": "3V3",   "type": "power"}
+  ]
+}

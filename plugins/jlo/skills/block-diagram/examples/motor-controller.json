@@ -1,0 +1,32 @@
+{
+  "title": "Two-axis motor controller",
+  "groups": [
+    {"name": "Control", "contains": ["mcu", "can", "lcd"]},
+    {"name": "Motor drive", "contains": ["drv1", "drv2"]}
+  ],
+  "blocks": [
+    {"id": "host", "name": "Host",       "desc": "Vehicle CAN bus",     "kind": "external",   "at": [0, 0]},
+    {"id": "can",  "name": "TCAN1042",   "desc": "CAN transceiver",     "kind": "transceiver",  "at": [1, 0]},
+    {"id": "lcd",  "name": "ILI9341",    "desc": "TFT display",         "kind": "display",  "at": [1, 1]},
+    {"id": "mcu",  "name": "STM32G474",  "desc": "Motor control MCU",   "kind": "controller", "at": [2, 0], "span": [1, 2]},
+    {"id": "drv1", "name": "DRV8316",    "desc": "3-phase motor driver", "kind": "actuator",   "at": [3, 0]},
+    {"id": "drv2", "name": "DRV8316",    "desc": "3-phase motor driver", "kind": "actuator",   "at": [3, 1]},
+    {"id": "m1",   "name": "Motor A",    "desc": "24 V BLDC",           "kind": "external",   "at": [4, 0]},
+    {"id": "m2",   "name": "Motor B",    "desc": "24 V BLDC",           "kind": "external",   "at": [4, 1]},
+    {"id": "buck", "name": "LMR33630",   "desc": "3.3 V buck",          "kind": "power",      "at": [2, 2]},
+    {"id": "psu",  "name": "24 V input", "desc": "Bench supply",        "kind": "external",   "at": [1, 2]}
+  ],
+  "links": [
+    {"from": "host", "to": "can",  "label": "CAN",    "dir": "both"},
+    {"from": "mcu",  "to": "can",  "label": "FDCAN",  "dir": "both"},
+    {"from": "mcu",  "to": "lcd",  "label": "8080", "bits": 16},
+    {"from": "mcu",  "to": "drv1", "label": "PWM", "bits": 6},
+    {"from": "drv1", "to": "mcu",  "label": "ISENSE", "type": "analog"},
+    {"from": "mcu",  "to": "drv2", "label": "PWM", "bits": 6},
+    {"from": "drv2", "to": "mcu",  "label": "ISENSE", "type": "analog"},
+    {"from": "drv1", "to": "m1",   "label": "3-phase", "type": "power"},
+    {"from": "drv2", "to": "m2",   "label": "3-phase", "type": "power"},
+    {"from": "psu",  "to": "buck", "label": "24 V", "type": "power"},
+    {"from": "buck", "to": "mcu",  "label": "3V3", "type": "power"}
+  ]
+}
