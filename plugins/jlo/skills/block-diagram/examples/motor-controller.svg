@@ -2,78 +2,78 @@
 <title id="t">Two-axis motor controller</title>
 <desc id="d">Block diagram of Host, TCAN1042, ILI9341, STM32G474, DRV8316, DRV8316, Motor A, Motor B, LMR33630, 24 V input.</desc>
 <defs>
-<marker id="a-digital" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L12 5L0 10z" fill="#1B1F24"/></marker>
-<marker id="a-analog" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L12 5L0 10z" fill="#0F7480"/></marker>
-<marker id="a-power" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L12 5L0 10z" fill="#B3372F"/></marker>
-<marker id="a-rf" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L12 5L0 10z" fill="#6D4AA8"/></marker>
+<marker id="a-digital" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L12 5L0 10z" fill="#3A414A"/></marker>
+<marker id="a-analog" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L12 5L0 10z" fill="#3B777C"/></marker>
+<marker id="a-power" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L12 5L0 10z" fill="#A5574D"/></marker>
+<marker id="a-rf" viewBox="0 0 12 10" refX="12" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L12 5L0 10z" fill="#735F9C"/></marker>
 </defs>
 <rect width="1304" height="588" fill="#FFFFFF"/>
 <text x="40" y="46" font-size="20" font-weight="700" fill="#1B1F24">Two-axis motor controller</text>
 <g transform="translate(0 32)">
-<rect x="252" y="40" width="456" height="272" fill="#F3F5F7" stroke="#6B7480" stroke-width="1.5"/><text x="264" y="61" font-size="13" font-weight="700" fill="#1B1F24">Control</text>
-<rect x="836" y="40" width="192" height="272" fill="#F3F5F7" stroke="#6B7480" stroke-width="1.5"/><text x="848" y="61" font-size="13" font-weight="700" fill="#1B1F24">Motor drive</text>
-<path d="M176 128H272" fill="none" stroke="#1B1F24" stroke-width="2" marker-start="url(#a-digital)" marker-end="url(#a-digital)"/>
-<text x="214" y="120" font-size="13" font-weight="700" fill="#1B1F24" text-anchor="middle">CAN</text>
-<path d="M544 128H408" fill="none" stroke="#1B1F24" stroke-width="2" marker-start="url(#a-digital)" marker-end="url(#a-digital)"/>
-<text x="476" y="120" font-size="13" font-weight="700" fill="#1B1F24" text-anchor="middle">FDCAN</text>
-<path d="M544 248H408" fill="none" stroke="#1B1F24" stroke-width="2" marker-end="url(#a-digital)"/>
-<path d="M432.2 255L440.2 241" stroke="#1B1F24" stroke-width="2"/>
-<text x="476" y="240" font-size="13" font-weight="700" fill="#1B1F24" text-anchor="middle">8080 16b</text>
-<path d="M688 114H856" fill="none" stroke="#1B1F24" stroke-width="2" marker-end="url(#a-digital)"/>
-<path d="M730.2 121L738.2 107" stroke="#1B1F24" stroke-width="2"/>
-<text x="772" y="106" font-size="13" font-weight="700" fill="#1B1F24" text-anchor="middle">PWM 6b</text>
-<path d="M856 142H688" fill="none" stroke="#0F7480" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#a-analog)"/>
-<text x="772" y="134" font-size="13" font-weight="700" fill="#0F7480" text-anchor="middle">ISENSE</text>
-<path d="M688 234H856" fill="none" stroke="#1B1F24" stroke-width="2" marker-end="url(#a-digital)"/>
-<path d="M730.2 241L738.2 227" stroke="#1B1F24" stroke-width="2"/>
-<text x="772" y="226" font-size="13" font-weight="700" fill="#1B1F24" text-anchor="middle">PWM 6b</text>
-<path d="M856 262H688" fill="none" stroke="#0F7480" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#a-analog)"/>
-<text x="772" y="254" font-size="13" font-weight="700" fill="#0F7480" text-anchor="middle">ISENSE</text>
-<path d="M1008 128H1128" fill="none" stroke="#B3372F" stroke-width="3.5" marker-end="url(#a-power)"/>
-<text x="1078" y="120" font-size="13" font-weight="700" fill="#B3372F" text-anchor="middle">3-phase</text>
-<path d="M1008 248H1128" fill="none" stroke="#B3372F" stroke-width="3.5" marker-end="url(#a-power)"/>
-<text x="1078" y="240" font-size="13" font-weight="700" fill="#B3372F" text-anchor="middle">3-phase</text>
-<path d="M408 408H544" fill="none" stroke="#B3372F" stroke-width="3.5" marker-end="url(#a-power)"/>
-<text x="476" y="400" font-size="13" font-weight="700" fill="#B3372F" text-anchor="middle">24 V</text>
-<path d="M616 372V292" fill="none" stroke="#B3372F" stroke-width="3.5" marker-end="url(#a-power)"/>
-<text x="626" y="346.5" font-size="13" font-weight="700" fill="#B3372F" text-anchor="start">3V3</text>
-<rect x="40" y="84" width="136" height="88" fill="#FFFFFF" stroke="#3A414A" stroke-width="2"/><text x="108" y="126" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">Host</text>
+<rect x="252" y="40" width="456" height="272" fill="#F8F9FA" stroke="#6B7480" stroke-width="1.5"/><text x="264" y="61" font-size="13" font-weight="700" fill="#1B1F24">Control</text>
+<rect x="836" y="40" width="192" height="272" fill="#F8F9FA" stroke="#6B7480" stroke-width="1.5"/><text x="848" y="61" font-size="13" font-weight="700" fill="#1B1F24">Motor drive</text>
+<path d="M176 128H272" fill="none" stroke="#3A414A" stroke-width="2" marker-start="url(#a-digital)" marker-end="url(#a-digital)"/>
+<text x="214" y="120" font-size="13" font-weight="700" fill="#3A414A" text-anchor="middle">CAN</text>
+<path d="M544 128H408" fill="none" stroke="#3A414A" stroke-width="2" marker-start="url(#a-digital)" marker-end="url(#a-digital)"/>
+<text x="476" y="120" font-size="13" font-weight="700" fill="#3A414A" text-anchor="middle">FDCAN</text>
+<path d="M544 248H408" fill="none" stroke="#3A414A" stroke-width="2" marker-end="url(#a-digital)"/>
+<path d="M432.2 255L440.2 241" stroke="#3A414A" stroke-width="2"/>
+<text x="476" y="240" font-size="13" font-weight="700" fill="#3A414A" text-anchor="middle">8080 16b</text>
+<path d="M688 114H856" fill="none" stroke="#3A414A" stroke-width="2" marker-end="url(#a-digital)"/>
+<path d="M730.2 121L738.2 107" stroke="#3A414A" stroke-width="2"/>
+<text x="772" y="106" font-size="13" font-weight="700" fill="#3A414A" text-anchor="middle">PWM 6b</text>
+<path d="M856 142H688" fill="none" stroke="#3B777C" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#a-analog)"/>
+<text x="772" y="134" font-size="13" font-weight="700" fill="#3B777C" text-anchor="middle">ISENSE</text>
+<path d="M688 234H856" fill="none" stroke="#3A414A" stroke-width="2" marker-end="url(#a-digital)"/>
+<path d="M730.2 241L738.2 227" stroke="#3A414A" stroke-width="2"/>
+<text x="772" y="226" font-size="13" font-weight="700" fill="#3A414A" text-anchor="middle">PWM 6b</text>
+<path d="M856 262H688" fill="none" stroke="#3B777C" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#a-analog)"/>
+<text x="772" y="254" font-size="13" font-weight="700" fill="#3B777C" text-anchor="middle">ISENSE</text>
+<path d="M1008 128H1128" fill="none" stroke="#A5574D" stroke-width="3.5" marker-end="url(#a-power)"/>
+<text x="1078" y="120" font-size="13" font-weight="700" fill="#A5574D" text-anchor="middle">3-phase</text>
+<path d="M1008 248H1128" fill="none" stroke="#A5574D" stroke-width="3.5" marker-end="url(#a-power)"/>
+<text x="1078" y="240" font-size="13" font-weight="700" fill="#A5574D" text-anchor="middle">3-phase</text>
+<path d="M408 408H544" fill="none" stroke="#A5574D" stroke-width="3.5" marker-end="url(#a-power)"/>
+<text x="476" y="400" font-size="13" font-weight="700" fill="#A5574D" text-anchor="middle">24 V</text>
+<path d="M616 372V292" fill="none" stroke="#A5574D" stroke-width="3.5" marker-end="url(#a-power)"/>
+<text x="626" y="346.5" font-size="13" font-weight="700" fill="#A5574D" text-anchor="start">3V3</text>
+<rect x="40" y="84" width="136" height="88" fill="#FFFFFF" stroke="#7B838D" stroke-width="2"/><text x="108" y="126" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">Host</text>
 <text x="108" y="144" font-size="12" fill="#1B1F24" text-anchor="middle">Vehicle CAN bus</text>
-<rect x="272" y="84" width="136" height="88" fill="#56616E" stroke="#363E47" stroke-width="2"/><text x="340" y="126" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">TCAN1042</text>
-<text x="340" y="144" font-size="12" fill="#FFFFFF" text-anchor="middle">CAN transceiver</text>
-<rect x="272" y="204" width="136" height="88" fill="#2F6FB7" stroke="#1E4A7C" stroke-width="2"/><text x="340" y="246" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">ILI9341</text>
-<text x="340" y="264" font-size="12" fill="#FFFFFF" text-anchor="middle">TFT display</text>
-<rect x="544" y="84" width="144" height="208" fill="#1F3A5F" stroke="#14273F" stroke-width="2"/><text x="616" y="186" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">STM32G474</text>
-<text x="616" y="204" font-size="12" fill="#FFFFFF" text-anchor="middle">Motor control MCU</text>
-<rect x="856" y="84" width="152" height="88" fill="#96590A" stroke="#643A04" stroke-width="2"/><text x="932" y="126" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">DRV8316</text>
-<text x="932" y="144" font-size="12" fill="#FFFFFF" text-anchor="middle">3-phase motor driver</text>
-<rect x="856" y="204" width="152" height="88" fill="#96590A" stroke="#643A04" stroke-width="2"/><text x="932" y="246" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">DRV8316</text>
-<text x="932" y="264" font-size="12" fill="#FFFFFF" text-anchor="middle">3-phase motor driver</text>
-<rect x="1128" y="84" width="136" height="88" fill="#FFFFFF" stroke="#3A414A" stroke-width="2"/><text x="1196" y="126" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">Motor A</text>
+<rect x="272" y="84" width="136" height="88" fill="#D3D7DC" stroke="#6E7884" stroke-width="2"/><text x="340" y="126" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">TCAN1042</text>
+<text x="340" y="144" font-size="12" fill="#1B1F24" text-anchor="middle">CAN transceiver</text>
+<rect x="272" y="204" width="136" height="88" fill="#C6DDF2" stroke="#5B87AE" stroke-width="2"/><text x="340" y="246" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">ILI9341</text>
+<text x="340" y="264" font-size="12" fill="#1B1F24" text-anchor="middle">TFT display</text>
+<rect x="544" y="84" width="144" height="208" fill="#B9C9DE" stroke="#56708F" stroke-width="2"/><text x="616" y="186" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">STM32G474</text>
+<text x="616" y="204" font-size="12" fill="#1B1F24" text-anchor="middle">Motor control MCU</text>
+<rect x="856" y="84" width="152" height="88" fill="#EFDBB5" stroke="#97753A" stroke-width="2"/><text x="932" y="126" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">DRV8316</text>
+<text x="932" y="144" font-size="12" fill="#1B1F24" text-anchor="middle">3-phase motor driver</text>
+<rect x="856" y="204" width="152" height="88" fill="#EFDBB5" stroke="#97753A" stroke-width="2"/><text x="932" y="246" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">DRV8316</text>
+<text x="932" y="264" font-size="12" fill="#1B1F24" text-anchor="middle">3-phase motor driver</text>
+<rect x="1128" y="84" width="136" height="88" fill="#FFFFFF" stroke="#7B838D" stroke-width="2"/><text x="1196" y="126" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">Motor A</text>
 <text x="1196" y="144" font-size="12" fill="#1B1F24" text-anchor="middle">24 V BLDC</text>
-<rect x="1128" y="204" width="136" height="88" fill="#FFFFFF" stroke="#3A414A" stroke-width="2"/><text x="1196" y="246" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">Motor B</text>
+<rect x="1128" y="204" width="136" height="88" fill="#FFFFFF" stroke="#7B838D" stroke-width="2"/><text x="1196" y="246" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">Motor B</text>
 <text x="1196" y="264" font-size="12" fill="#1B1F24" text-anchor="middle">24 V BLDC</text>
-<rect x="544" y="372" width="144" height="72" fill="#B3372F" stroke="#7A231D" stroke-width="2"/><text x="616" y="406" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">LMR33630</text>
-<text x="616" y="424" font-size="12" fill="#FFFFFF" text-anchor="middle">3.3 V buck</text>
-<rect x="272" y="372" width="136" height="72" fill="#FFFFFF" stroke="#3A414A" stroke-width="2"/><text x="340" y="406" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">24 V input</text>
+<rect x="544" y="372" width="144" height="72" fill="#EDC8C1" stroke="#AB645A" stroke-width="2"/><text x="616" y="406" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">LMR33630</text>
+<text x="616" y="424" font-size="12" fill="#1B1F24" text-anchor="middle">3.3 V buck</text>
+<rect x="272" y="372" width="136" height="72" fill="#FFFFFF" stroke="#7B838D" stroke-width="2"/><text x="340" y="406" font-size="16" font-weight="700" fill="#1B1F24" text-anchor="middle">24 V input</text>
 <text x="340" y="424" font-size="12" fill="#1B1F24" text-anchor="middle">Bench supply</text>
-<rect x="40" y="476" width="16" height="16" fill="#1F3A5F" stroke="#14273F" stroke-width="1.5"/>
+<rect x="40" y="476" width="16" height="16" fill="#B9C9DE" stroke="#56708F" stroke-width="1.5"/>
 <text x="64" y="488.5" font-size="12" fill="#1B1F24">Controller</text>
-<rect x="140.4" y="476" width="16" height="16" fill="#56616E" stroke="#363E47" stroke-width="1.5"/>
+<rect x="140.4" y="476" width="16" height="16" fill="#D3D7DC" stroke="#6E7884" stroke-width="1.5"/>
 <text x="164.4" y="488.5" font-size="12" fill="#1B1F24">Bus transceiver</text>
-<rect x="275" y="476" width="16" height="16" fill="#2F6FB7" stroke="#1E4A7C" stroke-width="1.5"/>
+<rect x="275" y="476" width="16" height="16" fill="#C6DDF2" stroke="#5B87AE" stroke-width="1.5"/>
 <text x="299" y="488.5" font-size="12" fill="#1B1F24">Display / UI</text>
-<rect x="388.1" y="476" width="16" height="16" fill="#B3372F" stroke="#7A231D" stroke-width="1.5"/>
+<rect x="388.1" y="476" width="16" height="16" fill="#EDC8C1" stroke="#AB645A" stroke-width="1.5"/>
 <text x="412.1" y="488.5" font-size="12" fill="#1B1F24">Power</text>
-<rect x="469.6" y="476" width="16" height="16" fill="#96590A" stroke="#643A04" stroke-width="1.5"/>
+<rect x="469.6" y="476" width="16" height="16" fill="#EFDBB5" stroke="#97753A" stroke-width="1.5"/>
 <text x="493.6" y="488.5" font-size="12" fill="#1B1F24">Driver / actuator</text>
-<rect x="606.8" y="476" width="16" height="16" fill="#FFFFFF" stroke="#3A414A" stroke-width="1.5"/>
+<rect x="606.8" y="476" width="16" height="16" fill="#FFFFFF" stroke="#7B838D" stroke-width="1.5"/>
 <text x="630.8" y="488.5" font-size="12" fill="#1B1F24">Off-board</text>
-<path d="M40 508h32" stroke="#1B1F24" stroke-width="2"/>
+<path d="M40 508h32" stroke="#3A414A" stroke-width="2"/>
 <text x="80" y="512.5" font-size="12" fill="#1B1F24">Digital</text>
-<path d="M138.6 508h32" stroke="#0F7480" stroke-width="2" stroke-dasharray="7 4"/>
+<path d="M138.6 508h32" stroke="#3B777C" stroke-width="2" stroke-dasharray="7 4"/>
 <text x="178.6" y="512.5" font-size="12" fill="#1B1F24">Analog</text>
-<path d="M238.7 508h32" stroke="#B3372F" stroke-width="3.5"/>
+<path d="M238.7 508h32" stroke="#A5574D" stroke-width="3.5"/>
 <text x="278.7" y="512.5" font-size="12" fill="#1B1F24">Power</text>
 </g>
 </svg>

@@ -20,23 +20,23 @@ from xml.sax.saxutils import escape, quoteattr
 
 # kind: (legend name, fill, border, text)
 KINDS = {
-    "controller": ("Controller", "#1F3A5F", "#14273F", "#FFFFFF"),
-    "radio":      ("Radio", "#6D4AA8", "#4A3175", "#FFFFFF"),
-    "sensor":     ("Sensor", "#2E7D4F", "#1D5234", "#FFFFFF"),
-    "analog":     ("Analog / converter", "#0F7480", "#094B53", "#FFFFFF"),
-    "transceiver": ("Bus transceiver", "#56616E", "#363E47", "#FFFFFF"),
-    "display":    ("Display / UI", "#2F6FB7", "#1E4A7C", "#FFFFFF"),
-    "memory":     ("Memory", "#A23B72", "#6E264D", "#FFFFFF"),
-    "power":      ("Power", "#B3372F", "#7A231D", "#FFFFFF"),
-    "actuator":   ("Driver / actuator", "#96590A", "#643A04", "#FFFFFF"),
-    "external":   ("Off-board", "#FFFFFF", "#3A414A", "#1B1F24"),
+    "controller": ("Controller", "#B9C9DE", "#56708F", "#1B1F24"),
+    "radio":      ("Radio", "#D3C8E6", "#7A68A0", "#1B1F24"),
+    "sensor":     ("Sensor", "#C5DCC6", "#5F8A66", "#1B1F24"),
+    "analog":     ("Analog / converter", "#BCDCDC", "#4C8489", "#1B1F24"),
+    "transceiver": ("Bus transceiver", "#D3D7DC", "#6E7884", "#1B1F24"),
+    "display":    ("Display / UI", "#C6DDF2", "#5B87AE", "#1B1F24"),
+    "memory":     ("Memory", "#E8C9D8", "#9C6480", "#1B1F24"),
+    "power":      ("Power", "#EDC8C1", "#AB645A", "#1B1F24"),
+    "actuator":   ("Driver / actuator", "#EFDBB5", "#97753A", "#1B1F24"),
+    "external":   ("Off-board", "#FFFFFF", "#7B838D", "#1B1F24"),
 }
 # type: (legend name, colour, stroke width, dash)
 LINKS = {
-    "digital": ("Digital", "#1B1F24", 2, ""),
-    "analog":  ("Analog", "#0F7480", 2, "7 4"),
-    "power":   ("Power", "#B3372F", 3.5, ""),
-    "rf":      ("RF", "#6D4AA8", 2, "2 4"),
+    "digital": ("Digital", "#3A414A", 2, ""),
+    "analog":  ("Analog", "#3B777C", 2, "7 4"),
+    "power":   ("Power", "#A5574D", 3.5, ""),
+    "rf":      ("RF", "#735F9C", 2, "2 4"),
 }
 INK, FRAME, FONT = "#1B1F24", "#6B7480", "Arial, Helvetica, sans-serif"
 MARGIN, LANE, ARROW, PORT = 40, 16, 16, 28
@@ -468,7 +468,7 @@ def to_svg(spec, blocks, links, groups, hops, key, w, h, top):
           f'<g transform="translate(0 {top})">']
     for g in groups:
         o.append(f'<rect x="{n(g["x0"])}" y="{n(g["y0"])}" width="{n(g["x1"] - g["x0"])}" height="{n(g["y1"] - g["y0"])}" '
-                 f'fill="#F3F5F7" stroke="{FRAME}" stroke-width="1.5"/>'
+                 f'fill="#F8F9FA" stroke="{FRAME}" stroke-width="1.5"/>'
                  f'<text x="{n(g["x0"] + 12)}" y="{n(g["y0"] + 21)}" font-size="13" font-weight="700" fill="{INK}">{escape(g["name"])}</text>')
     for l in links:
         _, col, sw, dash = LINKS[l["type"]]
@@ -539,7 +539,7 @@ def to_drawio(spec, blocks, links, groups, key, w, h, top):
     for i, g in enumerate(groups):
         gid = f"group-{i}"
         origin[gid] = (g["x0"], g["y0"] + top)
-        vertex(gid, g["name"], f"html=1;container=1;collapsible=0;rounded=0;fillColor=#F3F5F7;strokeColor={FRAME};"
+        vertex(gid, g["name"], f"html=1;container=1;collapsible=0;rounded=0;fillColor=#F8F9FA;strokeColor={FRAME};"
                f"strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;{font}fontSize=13;fontStyle=1;fontColor={INK};",
                g["x0"], g["y0"] + top, g["x1"] - g["x0"], g["y1"] - g["y0"])
         parent.update({x: gid for x in g["contains"]})

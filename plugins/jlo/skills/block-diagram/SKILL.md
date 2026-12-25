@@ -1,6 +1,6 @@
 ---
 name: block-diagram
-description: Draw embedded hardware block diagrams as editable draw.io files, with ICs as solid colour-coded blocks and the buses between them (I2C, SPI, UART, ADC, PWM, power, RF) as labelled lines. Use when the user wants a board, PCB, microcontroller, sensor node, robot or other electronics system drawn at block level, or asks for a high-level hardware architecture diagram. Not for software or cloud architecture, or pin-level schematics.
+description: Draw embedded hardware block diagrams as editable draw.io files, with ICs as colour-coded blocks and the buses between them (I2C, SPI, UART, ADC, PWM, power, RF) as labelled lines. Use when the user wants a board, PCB, microcontroller, sensor node, robot or other electronics system drawn at block level, or asks for a high-level hardware architecture diagram. Not for software or cloud architecture, or pin-level schematics.
 ---
 
 # Block diagram
