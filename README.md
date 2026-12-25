@@ -1,12 +1,20 @@
 # jlo-skill-stacks
 
-My own agent skills, plus skill stacks I have forked. This repo is the single source; Claude Code and other agents install from it.
+Developing my own AI skill stack as I work on my projects.
 
 ## Install
 
 Use one method per agent, or the same skill will show up twice.
 
-### Claude Code
+### Claude projects, cloud sessions and Cowork
+
+1. Open https://claude.ai/customize/plugins and choose **Add**, then **Add marketplace**.
+2. Enter `Justinlo0502/jlo-skill-stacks`.
+3. Add the **jlo** plugin, then start a new session.
+
+To get updates without checking, turn on **Sync automatically** for the marketplace on that page. Claude Code in the terminal (2.1.273 or newer) also picks it up when signed in with the same claude.ai account, so skip the next section there.
+
+### Claude Code only
 
 ```
 claude plugin marketplace add Justinlo0502/jlo-skill-stacks
