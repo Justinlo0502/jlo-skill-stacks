@@ -1,0 +1,12 @@
+{
+  "name": "jlo-skill-stacks",
+  "description": "Justin's own skills and forked skill stacks",
+  "owner": { "name": "Justinlo0502" },
+  "plugins": [
+    {
+      "name": "jlo",
+      "source": "./plugins/jlo",
+      "description": "Skills written by Justin"
+    }
+  ]
+}
