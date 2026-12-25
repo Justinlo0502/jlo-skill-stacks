@@ -1,0 +1,38 @@
+{
+  "title": "Pipelined multiply-accumulate",
+  "name": "mac",
+  "rst": "rst_n",
+  "in": ["a[15:0]", "b[15:0]", "valid_in", "clear", "clk", "rst_n"],
+  "out": ["acc[39:0]", "valid_out"],
+  "nodes": [
+    {"id": "s1", "type": "pipe", "name": "S1", "lanes": ["a[15:0]", "b[15:0]", "valid", "clear"], "at": [0, 0]},
+    {"id": "mul", "type": "op", "symbol": "×", "at": [1, 0]},
+    {"id": "s2", "type": "pipe", "name": "S2", "lanes": ["prod[31:0]", "valid", "clear"], "at": [2, 0]},
+    {"id": "sx", "type": "block", "class": "arith", "name": "sign_ext", "in": ["i[31:0]"], "out": ["o[39:0]"], "at": [3, 0], "pin_names": false},
+    {"id": "sum", "type": "add", "bits": 40, "at": [5, 0]},
+    {"id": "m_clr", "type": "mux", "bits": 40, "at": [4, 1]},
+    {"id": "zero", "type": "const", "value": "40'd0", "bits": 40, "at": [3, 1]},
+    {"id": "r_acc", "type": "reg", "name": "acc_q", "bits": 40, "en": true, "at": [6, 0]},
+    {"id": "r_v", "type": "reg", "name": "valid_q", "bits": 1, "at": [6, 1]}
+  ],
+  "wires": [
+    {"from": "a", "to": "s1.a"},
+    {"from": "b", "to": "s1.b"},
+    {"from": "valid_in", "to": "s1.valid", "kind": "control"},
+    {"from": "clear", "to": "s1.clear", "kind": "control"},
+    {"from": "s1.a", "to": "mul.a"},
+    {"from": "s1.b", "to": "mul.b"},
+    {"from": "s1.valid", "to": "s2.valid", "kind": "control"},
+    {"from": "s1.clear", "to": "s2.clear", "kind": "control"},
+    {"from": "mul", "to": "s2.prod", "label": "prod"},
+    {"from": "s2.prod", "to": "sx.i"},
+    {"from": "sx.o", "to": "sum.a"},
+    {"from": "zero", "to": "m_clr.1"},
+    {"from": "s2.clear", "to": "m_clr.sel", "kind": "control"},
+    {"from": "m_clr", "to": "sum.b"},
+    {"from": "sum", "to": "r_acc.d", "label": "acc_d"},
+    {"from": "s2.valid", "to": ["r_acc.en", "r_v.d"], "kind": "control"},
+    {"from": "r_acc", "to": ["acc", "m_clr.0"]},
+    {"from": "r_v", "to": "valid_out", "kind": "control"}
+  ]
+}

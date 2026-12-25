@@ -1,0 +1,26 @@
+{
+  "title": "Loadable up counter",
+  "name": "counter",
+  "rst": "rst_n",
+  "in": ["d[7:0]", "load", "en", "clk", "rst_n"],
+  "out": ["count[7:0]", "tc"],
+  "nodes": [
+    {"id": "one",   "type": "const", "value": "8'd1", "bits": 8, "at": [0, 1]},
+    {"id": "inc",   "type": "add", "bits": 8, "at": [1, 1]},
+    {"id": "m_ld",  "type": "mux", "bits": 8, "at": [2, 0]},
+    {"id": "g_en",  "type": "or", "at": [2, 1]},
+    {"id": "r_cnt", "type": "reg", "name": "count_q", "bits": 8, "en": true, "at": [3, 0]},
+    {"id": "max",   "type": "op", "symbol": "==255", "inputs": 1, "at": [4, 1]}
+  ],
+  "wires": [
+    {"from": "one", "to": "inc.b"},
+    {"from": "inc", "to": "m_ld.0"},
+    {"from": "d", "to": "m_ld.1"},
+    {"from": "load", "to": ["m_ld.sel", "g_en.a"], "kind": "control"},
+    {"from": "en", "to": "g_en.b", "kind": "control"},
+    {"from": "g_en", "to": "r_cnt.en", "kind": "control"},
+    {"from": "m_ld", "to": "r_cnt.d", "label": "count_d"},
+    {"from": "r_cnt", "to": ["count", "inc.a", "max"]},
+    {"from": "max", "to": "tc"}
+  ]
+}

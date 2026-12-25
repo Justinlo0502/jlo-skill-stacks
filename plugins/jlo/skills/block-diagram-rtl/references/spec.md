@@ -1,0 +1,99 @@
+# Spec reference
+
+```json
+{
+  "title": "Loadable up counter",
+  "name": "counter",
+  "rst": "rst_n",
+  "in": ["d[7:0]", "load", "clk", "rst_n"],
+  "out": ["count[7:0]"],
+  "nodes": [
+    {"id": "m",   "type": "mux", "bits": 8, "at": [1, 0]},
+    {"id": "cnt", "type": "reg", "name": "count_q", "bits": 8, "at": [2, 0]}
+  ],
+  "wires": [
+    {"from": "d",   "to": "m.1"},
+    {"from": "m",   "to": "cnt.d", "label": "count_d"},
+    {"from": "cnt", "to": ["count", "m.0"]},
+    {"from": "load", "to": "m.sel", "kind": "control"}
+  ]
+}
+```
+
+## Module
+
+| Field | Meaning |
+|---|---|
+| `title` | Heading above the diagram |
+| `name` | Module name, shown in the frame |
+| `in`, `out` | Ports, written as in RTL: `clk`, `data[7:0]`, `data[W-1:0]` |
+| `clk`, `rst` | Net names that registers use by default. `clk` is `"clk"` and `rst` is none unless set |
+| `nodes`, `wires` | The contents |
+
+## Nodes
+
+Every node has `id`, `type` and `at: [column, row]`. `name` is the text shown and `bits` the width of its data pins.
+
+| `type` | Pins (inputs; outputs) | Extra fields |
+|---|---|---|
+| `reg` | `d`, `en`; `q` | `en: true` adds the enable pin |
+| `pipe` | one lane per name, same name on both sides | `lanes: ["pc[31:0]", "valid"]` |
+| `mux` | `0`, `1`, ... and `sel`; `y` | `inputs` (default 2), `cases: ["ADD", "SUB"]` for other labels, `sel: "top"` |
+| `add` | `a`, `b`; `y` | `symbol`, for example `"-"` |
+| `alu` | `a`, `b`, `op`; `y` | `flags: ["zero"]` (one), `op: "top"` or `op: false` |
+| `op` | `a`, `b`; `y` | `symbol`: `"=="`, `"<"`, `"×"`, `"<<2"`; `inputs: 1` for a unary one |
+| `and` `or` `xor` `nand` `nor` `xnor` | `a` to `d`; `y` | `inputs` 2 to 4, `neg: ["a"]` puts a bubble on that input |
+| `not` `buf` | `a`; `y` | |
+| `const` | ; `y` | `value`: `"32'd4"` |
+| `split` | `in`; one per slice | `out: ["[31:26]", "[25:21]"]` |
+| `concat` | one per slice; `y` | `in: ["[31:8]", "[7:0]"]` |
+| `block` | `in`; `out` | `in`, `out`, `top`, `bottom` pin lists, `desc`, `class`, `pin_names: false` |
+| `fsm` | as `block`, clocked | `desc` can list the states |
+| `memory` | as `block`, clocked | RAM, ROM, register file, FIFO. `"clk": null` for a combinational read-only one |
+| `module` | as `block` | Closed box, or open when it has its own `nodes` |
+
+`class` sets the colour of a `block`: `logic` (default), `arith`, `control`, `memory`, `register`, `module`.
+
+**Clock and reset.** `reg`, `pipe`, `fsm` and `memory` get a clock stub, and a reset stub when `rst` is set. Override per node with `"clk": "clk_rx"` or `"rst": null`. A `block` is clocked only if it has its own `"clk"`. Set `"rst": null` on registers without a reset, because the difference matters. A reset name ending in `n` or `_n` gets the active-low bubble.
+
+**Open submodule.** Give a `module` node its own `in`, `out`, `nodes` and `wires`. `module` is the module name and `name` the instance name. List `clk` and `rst_n` in its `in`; they connect by name.
+
+```json
+{"id": "u_baud", "type": "module", "module": "baud_gen", "name": "u_baud", "at": [0, 0],
+ "in": ["run", "clk", "rst_n"], "out": ["tick"], "nodes": [...], "wires": [...]}
+```
+
+## Wires
+
+| Field | Meaning |
+|---|---|
+| `from` | One source: `"alu.y"`, `"alu"` if it has one output, or a port name |
+| `to` | One sink, or a list for fan-out. Use one wire per source |
+| `label` | Signal name. Label nets that have a name in the RTL and leave out the obvious ones |
+| `bits` | Only needed when neither end has a width |
+| `kind` | `data` (default) or `control` |
+| `tag` | `true` draws a named stub at each end instead of a line |
+
+Use `tag` for control signals that cross the whole diagram, such as decoder outputs in a processor. Keep local control, such as an enable from the gate beside it, as a real wire.
+
+An unused input needs `"nc": ["pin"]` on its node.
+
+## Placement
+
+1. Columns follow the data: one column per step, left to right. Ports are placed for you.
+2. Row 0 is the main data path. Put address or immediate paths below it and control above it.
+3. A register's feedback may point left. It is routed around the outside.
+4. Only the order of rows matters. The script slides symbols up and down to straighten wires.
+5. Put a constant half a column before its sink: `"at": [2.5, 1]`.
+6. Order rows the way the pins are ordered. The block that drives `m.0` sits above the one that drives `m.1`.
+7. Leave a column free only where many wires turn.
+
+## Messages
+
+| Message | Fix |
+|---|---|
+| input is not driven | Add the wire, or list the pin in `nc` |
+| has two drivers | A pin takes one source. Add the missing mux |
+| could not route | Too many wires between two columns. Tag control nets, or split the module |
+| wire is 8 bits, but x is 16 | Add a `split`, `concat` or extension block, or correct the width |
+| no room for the label | Shorten the label, or move the sink one column on |

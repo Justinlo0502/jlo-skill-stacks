@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 572" width="1520" height="572" role="img" aria-labelledby="t" font-family="Arial, Helvetica, sans-serif">
+<title id="t">Pipelined multiply-accumulate</title>
+<rect width="1520" height="572" fill="#FFFFFF"/>
+<text x="40" y="37" font-size="20" text-anchor="start" font-weight="700" fill="#2B3138">Pipelined multiply-accumulate</text>
+<rect x="40" y="60" width="1440" height="440" fill="#FBFCFD" stroke="#6B7480" stroke-width="2"/>
+<text x="54" y="85.25" font-size="15" text-anchor="start" font-weight="700" fill="#2B3138">mac</text>
+<path d="M120 180L220 180" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<path d="M120 220L220 220" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<path d="M260 180L330.4 180" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<path d="M260 220L330.4 220" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<path d="M378 200L560 200" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<path d="M600 200L680 200" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<path d="M800 200L980 200L980 140L1020 140" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<path d="M760 440L880 440" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<path d="M920 420L1000 420L1000 180L1020 180" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<path d="M1060 160L1220 160" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<path d="M1300 160L1320 160" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<path d="M1320 160L1320 320L860 320L860 400L880 400" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<path d="M1320 160L1380 160" fill="none" stroke="#2B3138" stroke-width="3.2"/>
+<circle cx="1320" cy="160" r="4.5" fill="#2B3138"/>
+<path d="M120 260L220 260" fill="none" stroke="#3E6FA3" stroke-width="1.5"/>
+<path d="M100 300L220 300" fill="none" stroke="#3E6FA3" stroke-width="1.5"/>
+<path d="M260 260L540 260L540 240L560 240" fill="none" stroke="#3E6FA3" stroke-width="1.5"/>
+<path d="M260 300L540 300L540 280L560 280" fill="none" stroke="#3E6FA3" stroke-width="1.5"/>
+<path d="M600 280L700 280L700 480L900 480L900 452" fill="none" stroke="#3E6FA3" stroke-width="1.5"/>
+<path d="M600 240L1180 240" fill="none" stroke="#3E6FA3" stroke-width="1.5"/>
+<path d="M1180 240L1180 200L1220 200" fill="none" stroke="#3E6FA3" stroke-width="1.5"/>
+<path d="M1180 240L1180 360L1220 360" fill="none" stroke="#3E6FA3" stroke-width="1.5"/>
+<circle cx="1180" cy="240" r="3.5" fill="#3E6FA3"/>
+<path d="M1300 360L1380 360" fill="none" stroke="#3E6FA3" stroke-width="1.5"/>
+<path d="M220 340L204 340" stroke="#2B3138" stroke-width="1.5"/>
+<text x="201" y="343.85" font-size="11" text-anchor="end" fill="#2B3138">clk</text>
+<path d="M240 368L240 376" stroke="#2B3138" stroke-width="1.5"/>
+<text x="240" y="387.85" font-size="11" text-anchor="middle" fill="#2B3138">rst_n</text>
+<path d="M220 160L260 160L260 360L220 360Z" fill="#C6D6E9" stroke="#4F6C8E" stroke-width="2"/>
+<path d="M220 333L232 340L220 347" fill="none" stroke="#4F6C8E" stroke-width="1.6"/>
+<circle cx="240" cy="364" r="4" fill="#FFFFFF" stroke="#4F6C8E" stroke-width="1.6"/>
+<text x="240" y="354.85" font-size="11" text-anchor="middle" fill="#2B3138">R</text>
+<text x="240" y="155.55" font-size="13" text-anchor="middle" font-weight="700" fill="#2B3138">S1</text>
+<path d="M378 200C378 215.46 365.46 228 350 228C334.54 228 322 215.46 322 200C322 184.54 334.54 172 350 172C365.46 172 378 184.54 378 200Z" fill="#C8DEC9" stroke="#578360" stroke-width="2"/>
+<text x="350" y="205.6" font-size="16" text-anchor="middle" font-weight="700" fill="#2B3138">×</text>
+<path d="M560 320L544 320" stroke="#2B3138" stroke-width="1.5"/>
+<text x="541" y="323.85" font-size="11" text-anchor="end" fill="#2B3138">clk</text>
+<path d="M580 348L580 356" stroke="#2B3138" stroke-width="1.5"/>
+<text x="580" y="367.85" font-size="11" text-anchor="middle" fill="#2B3138">rst_n</text>
+<path d="M560 180L600 180L600 340L560 340Z" fill="#C6D6E9" stroke="#4F6C8E" stroke-width="2"/>
+<path d="M560 313L572 320L560 327" fill="none" stroke="#4F6C8E" stroke-width="1.6"/>
+<circle cx="580" cy="344" r="4" fill="#FFFFFF" stroke="#4F6C8E" stroke-width="1.6"/>
+<text x="580" y="334.85" font-size="11" text-anchor="middle" fill="#2B3138">R</text>
+<text x="580" y="175.55" font-size="13" text-anchor="middle" font-weight="700" fill="#2B3138">S2</text>
+<path d="M680 180L800 180L800 220L680 220Z" fill="#C8DEC9" stroke="#578360" stroke-width="2"/>
+<text x="740" y="204.55" font-size="13" text-anchor="middle" font-weight="700" fill="#2B3138">sign_ext</text>
+<path d="M1020 120L1060 140L1060 180L1020 200L1020 170L1030 160L1020 150Z" fill="#C8DEC9" stroke="#578360" stroke-width="2"/>
+<text x="1045" y="166.3" font-size="18" text-anchor="middle" font-weight="700" fill="#2B3138">+</text>
+<path d="M880 380L920 396L920 444L880 460Z" fill="#EFDDB9" stroke="#94743B" stroke-width="2"/>
+<text x="887" y="403.85" font-size="11" text-anchor="start" fill="#2B3138">0</text>
+<text x="887" y="443.85" font-size="11" text-anchor="start" fill="#2B3138">1</text>
+<text x="755" y="444.2" font-size="12" text-anchor="end" fill="#2B3138">40'd0</text>
+<path d="M1220 240L1204 240" stroke="#2B3138" stroke-width="1.5"/>
+<text x="1201" y="243.85" font-size="11" text-anchor="end" fill="#2B3138">clk</text>
+<path d="M1260 268L1260 276" stroke="#2B3138" stroke-width="1.5"/>
+<text x="1260" y="287.85" font-size="11" text-anchor="middle" fill="#2B3138">rst_n</text>
+<path d="M1220 140L1300 140L1300 260L1220 260Z" fill="#C6D6E9" stroke="#4F6C8E" stroke-width="2"/>
+<path d="M1220 233L1232 240L1220 247" fill="none" stroke="#4F6C8E" stroke-width="1.6"/>
+<circle cx="1260" cy="264" r="4" fill="#FFFFFF" stroke="#4F6C8E" stroke-width="1.6"/>
+<text x="1229" y="163.85" font-size="11" text-anchor="middle" fill="#2B3138">D</text>
+<text x="1290" y="163.85" font-size="11" text-anchor="middle" fill="#2B3138">Q</text>
+<text x="1233" y="203.85" font-size="11" text-anchor="middle" fill="#2B3138">EN</text>
+<text x="1260" y="254.85" font-size="11" text-anchor="middle" fill="#2B3138">R</text>
+<text x="1260" y="135.55" font-size="13" text-anchor="middle" font-weight="700" fill="#2B3138">acc_q</text>
+<path d="M1220 400L1204 400" stroke="#2B3138" stroke-width="1.5"/>
+<text x="1201" y="403.85" font-size="11" text-anchor="end" fill="#2B3138">clk</text>
+<path d="M1260 428L1260 436" stroke="#2B3138" stroke-width="1.5"/>
+<text x="1260" y="447.85" font-size="11" text-anchor="middle" fill="#2B3138">rst_n</text>
+<path d="M1220 340L1300 340L1300 420L1220 420Z" fill="#C6D6E9" stroke="#4F6C8E" stroke-width="2"/>
+<path d="M1220 393L1232 400L1220 407" fill="none" stroke="#4F6C8E" stroke-width="1.6"/>
+<circle cx="1260" cy="424" r="4" fill="#FFFFFF" stroke="#4F6C8E" stroke-width="1.6"/>
+<text x="1229" y="363.85" font-size="11" text-anchor="middle" fill="#2B3138">D</text>
+<text x="1290" y="363.85" font-size="11" text-anchor="middle" fill="#2B3138">Q</text>
+<text x="1260" y="414.85" font-size="11" text-anchor="middle" fill="#2B3138">R</text>
+<text x="1260" y="335.55" font-size="13" text-anchor="middle" font-weight="700" fill="#2B3138">valid_q</text>
+<path d="M40 171L111 171L120 180L111 189L40 189Z" fill="#FFFFFF" stroke="#6B7480" stroke-width="1.5"/>
+<text x="76.5" y="184.2" font-size="12" text-anchor="middle" font-weight="700" fill="#2B3138">a[15:0]</text>
+<path d="M40 211L111 211L120 220L111 229L40 229Z" fill="#FFFFFF" stroke="#6B7480" stroke-width="1.5"/>
+<text x="76.5" y="224.2" font-size="12" text-anchor="middle" font-weight="700" fill="#2B3138">b[15:0]</text>
+<path d="M40 251L111 251L120 260L111 269L40 269Z" fill="#FFFFFF" stroke="#6B7480" stroke-width="1.5"/>
+<text x="76.5" y="264.2" font-size="12" text-anchor="middle" font-weight="700" fill="#2B3138">valid_in</text>
+<path d="M40 291L91 291L100 300L91 309L40 309Z" fill="#FFFFFF" stroke="#6B7480" stroke-width="1.5"/>
+<text x="66.5" y="304.2" font-size="12" text-anchor="middle" font-weight="700" fill="#2B3138">clear</text>
+<path d="M40 391L91 391L100 400L91 409L40 409Z" fill="#FFFFFF" stroke="#6B7480" stroke-width="1.5"/>
+<text x="66.5" y="404.2" font-size="12" text-anchor="middle" font-weight="700" fill="#2B3138">clk</text>
+<path d="M40 431L91 431L100 440L91 449L40 449Z" fill="#FFFFFF" stroke="#6B7480" stroke-width="1.5"/>
+<text x="66.5" y="444.2" font-size="12" text-anchor="middle" font-weight="700" fill="#2B3138">rst_n</text>
+<path d="M1380 151L1471 151L1480 160L1471 169L1380 169Z" fill="#FFFFFF" stroke="#6B7480" stroke-width="1.5"/>
+<text x="1426.5" y="164.2" font-size="12" text-anchor="middle" font-weight="700" fill="#2B3138">acc[39:0]</text>
+<path d="M1380 351L1471 351L1480 360L1471 369L1380 369Z" fill="#FFFFFF" stroke="#6B7480" stroke-width="1.5"/>
+<text x="1426.5" y="364.2" font-size="12" text-anchor="middle" font-weight="700" fill="#2B3138">valid_out</text>
+<path d="M124 186L132 174" stroke="#2B3138" stroke-width="1.5"/>
+<text x="134" y="174.85" font-size="11" text-anchor="start" fill="#2B3138">16</text>
+<path d="M124 226L132 214" stroke="#2B3138" stroke-width="1.5"/>
+<text x="134" y="214.85" font-size="11" text-anchor="start" fill="#2B3138">16</text>
+<path d="M264 186L272 174" stroke="#2B3138" stroke-width="1.5"/>
+<text x="274" y="174.85" font-size="11" text-anchor="start" fill="#2B3138">16</text>
+<path d="M264 226L272 214" stroke="#2B3138" stroke-width="1.5"/>
+<text x="274" y="214.85" font-size="11" text-anchor="start" fill="#2B3138">16</text>
+<text x="382" y="195.2" font-size="12" text-anchor="start" font-weight="700" fill="#2B3138">prod</text>
+<path d="M414.08 206L422.08 194" stroke="#2B3138" stroke-width="1.5"/>
+<text x="424.08" y="194.85" font-size="11" text-anchor="start" fill="#2B3138">32</text>
+<path d="M604 206L612 194" stroke="#2B3138" stroke-width="1.5"/>
+<text x="614" y="194.85" font-size="11" text-anchor="start" fill="#2B3138">32</text>
+<path d="M804 206L812 194" stroke="#2B3138" stroke-width="1.5"/>
+<text x="814" y="194.85" font-size="11" text-anchor="start" fill="#2B3138">40</text>
+<path d="M764 446L772 434" stroke="#2B3138" stroke-width="1.5"/>
+<text x="774" y="434.85" font-size="11" text-anchor="start" fill="#2B3138">40</text>
+<path d="M924 426L932 414" stroke="#2B3138" stroke-width="1.5"/>
+<text x="934" y="414.85" font-size="11" text-anchor="start" fill="#2B3138">40</text>
+<text x="1064" y="155.2" font-size="12" text-anchor="start" font-weight="700" fill="#2B3138">acc_d</text>
+<path d="M1106.25 166L1114.25 154" stroke="#2B3138" stroke-width="1.5"/>
+<text x="1116.25" y="154.85" font-size="11" text-anchor="start" fill="#2B3138">40</text>
+<path d="M1289 326L1297 314" stroke="#2B3138" stroke-width="1.5"/>
+<text x="1299" y="314.85" font-size="11" text-anchor="start" fill="#2B3138">40</text>
+<rect x="40" y="524" width="16" height="16" fill="#C6D6E9" stroke="#4F6C8E" stroke-width="1.5"/>
+<text x="64" y="536.2" font-size="12" text-anchor="start" fill="#2B3138">Register</text>
+<rect x="134.24" y="524" width="16" height="16" fill="#EFDDB9" stroke="#94743B" stroke-width="1.5"/>
+<text x="158.24" y="536.2" font-size="12" text-anchor="start" fill="#2B3138">Mux</text>
+<rect x="204.96" y="524" width="16" height="16" fill="#C8DEC9" stroke="#578360" stroke-width="1.5"/>
+<text x="228.96" y="536.2" font-size="12" text-anchor="start" fill="#2B3138">Arithmetic</text>
+<path d="M311.56 532h28" stroke="#2B3138" stroke-width="3.2"/>
+<text x="347.56" y="536.2" font-size="12" text-anchor="start" fill="#2B3138">Bus</text>
+<path d="M391.88 532h28" stroke="#3E6FA3" stroke-width="1.5"/>
+<text x="427.88" y="536.2" font-size="12" text-anchor="start" fill="#2B3138">Control signal</text>
+</svg>

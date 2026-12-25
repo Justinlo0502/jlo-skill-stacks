@@ -9,7 +9,7 @@ Draw what is on the board and how the parts talk to each other. Think of a KiCad
 
 You write a small JSON spec that says which blocks exist, where they sit on a grid, and what links them. `scripts/render.py` does the sizing, routing and drawing. Never write draw.io XML or SVG by hand: hand-placed coordinates are what make agent-drawn diagrams look bad.
 
-This skill covers the board level only. For RTL (modules, submodules and ports), tell the user this skill does not cover it instead of forcing it into this format.
+This skill covers the board level only. For RTL (modules, muxes, registers and ports), use the block-diagram-rtl skill instead of forcing it into this format.
 
 ## Steps
 
