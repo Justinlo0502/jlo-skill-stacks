@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="140" viewBox="0 0 640 140"
+     role="img" aria-labelledby="title description">
+  <title id="title">Two stages of a batch pipeline</title>
+  <desc id="description">Input goes to validation at 120 records per minute, then to aggregation at 80 records per minute, then to output. Aggregation is the bottleneck.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="7" refY="3.5"
+            orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#243040"/>
+    </marker>
+  </defs>
+  <g stroke="#243040" stroke-width="2">
+    <rect x="110" y="12" width="170" height="84" rx="5" fill="#fff"/>
+    <rect x="360" y="12" width="170" height="84" rx="5" fill="#f3f7fa"/>
+    <path d="M22 56 H105" fill="none" marker-end="url(#arrow)"/>
+    <path d="M280 56 H355" fill="none" marker-end="url(#arrow)"/>
+    <path d="M530 56 H618" fill="none" marker-end="url(#arrow)"/>
+  </g>
+  <g font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" fill="#182230">
+    <g font-size="17" font-weight="bold">
+      <text x="195" y="45">Validation</text>
+      <text x="445" y="45">Aggregation</text>
+    </g>
+    <g font-size="15">
+      <text x="63" y="41">Input</text>
+      <text x="320" y="41">Records</text>
+      <text x="574" y="41">Output</text>
+      <text x="195" y="73">120 records/min</text>
+      <text x="445" y="73">80 records/min</text>
+    </g>
+    <text x="445" y="120" font-size="15" font-weight="bold" fill="#234a67">Bottleneck</text>
+  </g>
+</svg>
