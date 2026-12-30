@@ -7,6 +7,11 @@
       "name": "jlo",
       "source": "./plugins/jlo",
       "description": "Skills written by Justin"
+    },
+    {
+      "name": "rederive",
+      "source": "./plugins/rederive",
+      "description": "Learn a codebase by re-deriving its design decisions yourself, by Eric Zou"
     }
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "name": "rederive",
+  "description": "Explain code that AI wrote for you, in an interview or at work. It asks how you would build each part of your repo, so you re-derive its design decisions yourself. It also works on open source repos you want to learn.",
+  "author": {
+    "name": "Eric Zou",
+    "url": "https://github.com/EricJujianZou"
+  },
+  "homepage": "https://github.com/EricJujianZou/rederive",
+  "repository": "https://github.com/EricJujianZou/rederive",
+  "license": "MIT",
+  "keywords": [
+    "learning",
+    "codebase",
+    "socratic",
+    "system-design",
+    "interview-prep",
+    "skill"
+  ]
+}

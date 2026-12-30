@@ -10,7 +10,7 @@ Use one method per agent, or the same skill will show up twice.
 
 1. Open https://claude.ai/customize/plugins and choose **Add**, then **Add marketplace**.
 2. Enter `Justinlo0502/jlo-skill-stacks`.
-3. Add the **jlo** plugin, then start a new session.
+3. Add the **jlo** and **rederive** plugins, then start a new session.
 
 To get updates without checking, turn on **Sync automatically** for the marketplace on that page. Claude Code in the terminal (2.1.273 or newer) also picks it up when signed in with the same claude.ai account, so skip the next section there.
 
@@ -19,15 +19,17 @@ To get updates without checking, turn on **Sync automatically** for the marketpl
 ```
 claude plugin marketplace add Justinlo0502/jlo-skill-stacks
 claude plugin install jlo@jlo-skill-stacks
+claude plugin install rederive@jlo-skill-stacks
 ```
 
-Skills are then available in every project as `/jlo:<skill-name>`.
+Skills are then available in every project as `/<plugin>:<skill-name>`, such as `/rederive:rederive`.
 
 To update:
 
 ```
 claude plugin marketplace update jlo-skill-stacks
 claude plugin update jlo@jlo-skill-stacks
+claude plugin update rederive@jlo-skill-stacks
 ```
 
 Or turn on auto-update once: `/plugin`, then **Marketplaces**, then **jlo-skill-stacks**.
@@ -56,6 +58,12 @@ plugins/
     skills/<skill-name>/SKILL.md
 ```
 
+## Forked stacks
+
+| Stack | Source | Copied at | Changes |
+| --- | --- | --- | --- |
+| rederive | [EricJujianZou/rederive](https://github.com/EricJujianZou/rederive) (MIT) | `f8f4629` | Skill unchanged; `version` removed from `plugin.json` |
+
 ## Add a skill
 
 Create `plugins/jlo/skills/<skill-name>/SKILL.md`, starting with:
@@ -73,6 +81,7 @@ Keep skill names unique across stacks, because `npx skills` installs them all in
 
 1. Check that its license allows redistribution, since this repo is public.
 2. Copy it to `plugins/<stack>/` in the layout above, including its license file.
-3. Add an entry for it to the `plugins` list in `.claude-plugin/marketplace.json`.
+3. Remove `version` from its `plugin.json`, so every pushed commit counts as an update.
+4. Add an entry for it to the `plugins` list in `.claude-plugin/marketplace.json`, and a row to the table above.
 
 Run `claude plugin validate .` before pushing. The "No version specified" warning is expected: without a version, every pushed commit counts as an update.
