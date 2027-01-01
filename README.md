@@ -56,6 +56,17 @@ plugins/
     skills/<skill-name>/SKILL.md
 ```
 
+## Skills from other repos
+
+These live in the `jlo` plugin so they install with everything else. They are unmodified copies, each with its original license.
+
+| Skill | Source | Copied from commit |
+| --- | --- | --- |
+| `grill-me`, `grilling` | [mattpocock/skills](https://github.com/mattpocock/skills) | `558baad` |
+| `find-skills` | [vercel-labs/skills](https://github.com/vercel-labs/skills) | `d39719a` |
+
+`grill-me` only starts `grilling`, so keep both.
+
 ## Add a skill
 
 Create `plugins/jlo/skills/<skill-name>/SKILL.md`, starting with:
