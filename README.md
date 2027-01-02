@@ -62,10 +62,21 @@ These live in the `jlo` plugin so they install with everything else. They are un
 
 | Skill | Source | Copied from commit |
 | --- | --- | --- |
-| `grill-me`, `grilling` | [mattpocock/skills](https://github.com/mattpocock/skills) | `558baad` |
+| `grill-me`, `grilling`, `teach` | [mattpocock/skills](https://github.com/mattpocock/skills) | `558baad` |
 | `find-skills` | [vercel-labs/skills](https://github.com/vercel-labs/skills) | `d39719a` |
 
 `grill-me` only starts `grilling`, so keep both.
+
+`teach` only runs when you type it (`/jlo:teach <topic>`). It saves lessons and progress in the current folder, so run it in a folder of its own.
+
+## Recommended separately
+
+[Gateflow](https://github.com/codejunkie99/Gateflow-Plugin) adds RTL lint, simulation, synthesis, formal and a SystemVerilog learning mode. Its BSL 1.1 license is free for personal and educational use only, so it is not copied here. In Claude Code:
+
+```
+claude plugin marketplace add codejunkie99/Gateflow-Plugin
+claude plugin install gateflow@gateflow
+```
 
 ## Add a skill
 
