@@ -29,6 +29,7 @@
 | `in`, `out` | Ports, written as in RTL: `clk`, `data[7:0]`, `data[W-1:0]` |
 | `clk`, `rst` | Net names that registers use by default. `clk` is `"clk"` and `rst` is none unless set |
 | `nodes`, `wires` | The contents |
+| `groups` | Up to four relationship groups and their names in the key, for example `{"s": "Input stream"}`. Their order picks the colours: blue, plum, teal, ochre |
 | `focus` | What the `focus` colour means, for example `"Critical path"`. Only with `mark: "focus"` |
 
 ## Nodes
@@ -53,7 +54,7 @@ Every node has `id`, `type` and `at: [column, row]`. `name` is the text shown an
 | `memory` | as `block`, clocked | RAM, ROM, register file, FIFO. `"clk": null` for a combinational read-only one |
 | `module` | as `block` | Closed box, or open when it has its own `nodes` |
 
-**Colour.** Nodes are white. `mark` on a node or a wire colours it: `added` (green), `removed` (red, dashed) or `focus` (amber, needs the top-level `focus` text). For a before-and-after diagram, do not set marks by hand; use `--before`.
+**Colour.** Nodes are white unless all their data wires are in one `group` (see Wires). `mark` on a node or a wire colours it instead, and switches all group colours off: `added` (green), `removed` (red, dashed) or `focus` (amber, needs the top-level `focus` text). For a before-and-after diagram, do not set marks by hand; use `--before`.
 
 **Clock and reset.** `reg`, `pipe`, `fsm` and `memory` get a clock stub, and a reset stub when `rst` is set. Override per node with `"clk": "clk_rx"` or `"rst": null`. A `block` is clocked only if it has its own `"clk"`. Set `"rst": null` on registers without a reset, because the difference matters. A reset name ending in `n` or `_n` gets the active-low bubble.
 
@@ -75,6 +76,7 @@ Every node has `id`, `type` and `at: [column, row]`. `name` is the text shown an
 | `label` | Signal name. Label nets that have a name in the RTL and leave out the obvious ones |
 | `bits` | Only needed when neither end has a width |
 | `kind` | `data` (default) or `control`. It colours the whole wire, every sink |
+| `group` | A key of the top-level `groups`. Colours the whole wire, every sink. Submodule wires use the same keys |
 | `tag` | `true` draws a named stub at each end instead of a line. A list of sinks, as in `["mux.sel"]`, tags only those. Output ports are always wired |
 
 Use `tag` for control signals that cross the whole diagram, such as decoder outputs in a processor. Keep local control, such as an enable from the gate beside it, as a real wire.
@@ -102,5 +104,7 @@ An unused input needs `"nc": ["pin"]` on its node.
 | could not route | Too many wires between two columns. Tag control nets, or split the module |
 | wire is 8 bits, but x is 16 | Add a `split`, `concat` or extension block, or correct the width |
 | the drawing is ... px wide | Fold it into rows, close a submodule, or tag control wires |
+| group 'x' is not listed | Add it to the top-level `groups`, or fix the key |
+| at most 4 groups | Merge related groups, or leave the least important wires dark |
 | mark 'focus' needs a top-level 'focus' text | Say what the colour means, or remove the mark |
 | no room for the label | Shorten the label, or move the sink one column on |

@@ -11,8 +11,8 @@ Studied in December 2026 from published figures. Nothing is copied: all shapes i
 | Adder, ALU | V notch between the operands | Harris & Harris | Quartus and netlistsvg use a circle for the adder |
 | Bus | Thick line, slash and number | Xilinx guides, Harris & Harris | Quartus writes `[7..0]` in the name, Vivado `[7:0]` |
 | Junction | Dot where wires join, plain crossing where they do not | Quartus, Vivado, KiCad | Some draw a hop at crossings |
-| Control | Blue thin lines | Harris & Harris processors | |
-| Block colour | White; colour only marks a difference (Justin's choice) | Xilinx guides are black on white with one grey fill | Quartus, Vivado and many vendor block diagrams colour by type |
+| Control | Blue thin lines; grey when groups use colour | Harris & Harris processors | |
+| Colour | One per relationship (interface, clock domain, data path) or per change (Justin's choice), at most four, always named in the key | Vivado can colour clock, reset and interface nets; Simulink colours by sample time | Many vendor block diagrams colour by block type |
 | Clock and reset nets | Named stubs, no wires | KiCad net labels, Digital | Vivado and netlistsvg route them everywhere, which hides the data path |
 | Ports | Five-sided tags | Quartus, KiCad hierarchical labels | |
 | Pipeline register | Tall thin bar across all lanes | Harris & Harris, Ibex, CV32E40P | |

@@ -18,6 +18,7 @@ You write a JSON spec that says which symbols exist, roughly where they sit, and
    - [uart_tx.json](examples/uart_tx.json): a submodule drawn open inside its parent, FSM, shift register
    - [mac_pipeline.json](examples/mac_pipeline.json): pipeline registers
    - [riscv_single_cycle.json](examples/riscv_single_cycle.json): processor datapath with named control nets
+   - [axis_scaler.json](examples/axis_scaler.json): AXI4-Stream interfaces and handshake logic
 4. **Render** (use `py` or `python3` if `python` is missing; no packages are needed):
 
    ```
@@ -33,7 +34,24 @@ If the user has edited the `.drawio` by hand, do not re-render over it. Edit tha
 
 ## Colour
 
-Most diagrams need none. Before adding any, finish this sentence: "this block is coloured because ...". If the reason is not about what the reader should compare or notice, leave it white.
+Colour shows which parts belong together. It never shows what kind of symbol something is. Group the wires, name each group in the top-level `"groups"` field, and set `"group"` on each of its wires:
+
+```json
+"groups": {"s": "Input stream (s_axis)", "m": "Output stream (m_axis)"},
+"wires": [{"from": "s_axis_tdata", "to": "fifo.d", "group": "s"}]
+```
+
+The renderer picks the colours, tints a block whose data wires are all in one group, and lists the names in the key. A block where two colours meet stays white, which shows where paths join. Control wires without a group turn grey.
+
+Choose the groups by the first of these that fits the design:
+
+1. **Interfaces.** All signals of one bus or protocol share a colour, handshakes included, even those that point backwards: `tready` has the colour of its `tvalid`. An AXI4 port is one colour for all five channels.
+2. **Clock domains**, when there are two or more: one colour per domain. Leave the synchroniser crossing them white.
+3. **Data paths.** One colour per path that runs in one direction: next program counter, operands to result, write-back, a forwarding or feedback path.
+
+Use one kind of grouping per diagram, so that the reader can say what a colour means. Use at most four groups, and two or three if you can. Leave everything else dark: a lone signal, a shared constant, a configuration input. A diagram with only one group needs no colour. [axis_scaler.json](examples/axis_scaler.json) groups by interface, [riscv_single_cycle.json](examples/riscv_single_cycle.json) and [mac_pipeline.json](examples/mac_pipeline.json) by data path. Keep a group's colour the same across a set of diagrams by listing the groups in the same order.
+
+Two other uses of colour replace the group colours while they are in use:
 
 - **Before and after.** When the diagram explains a change (a pull request, a bug fix, a refactor), write one spec per version and let the script compare them:
 
@@ -42,18 +60,17 @@ Most diagrams need none. Before adding any, finish this sentence: "this block is
   ```
 
   It writes `after_diff.drawio` and `after_diff.svg` with both versions, one above the other. Removed parts are red and dashed in "Before", added parts are green in "After", and everything unchanged stays white. A part that was modified is red in the first and green in the second. Keep the same `id` and `at` for unchanged parts, so that they match and stay in place. [counter_basic.json](examples/counter_basic.json) and [counter.json](examples/counter.json) are such a pair.
-- **One thing to notice**, such as a critical path or the block under discussion: set `"mark": "focus"` on it, and put the reason in the top-level `"focus"` field. The key shows that text.
-- To mark a single diagram by hand, use `"mark": "added"` or `"mark": "removed"`.
+- **One thing to notice**, such as a critical path or the block under discussion: set `"mark": "focus"` on it, and put the reason in the top-level `"focus"` field. The key shows that text. To mark a single diagram by hand, use `"mark": "added"` or `"mark": "removed"`.
 
-Say in your reply what the colour stands for.
+Say in your reply what the colours stand for.
 
 ## Rules
 
 - Registers are the landmarks. Draw each one as `reg` or `pipe`, never as a plain box. The clock triangle is at the lower left, the reset at the bottom.
 - Draw each choice as a `mux`, with the real select value at each input. A `case` or `if` that picks data is a mux; do not hide it in a box called "logic".
 - Clock and reset are never routed as wires. They appear as short named stubs.
-- **Blocks are white.** Colour a block only when the diagram has to say that this block is different, and never by symbol type or for decoration. See "Colour" below.
-- Dark lines are data, blue lines are control, thick lines are buses.
+- Colour means a relationship or a change, never a symbol type or decoration. See "Colour" above.
+- Thick lines are buses. Without groups, dark lines are data and blue lines are control; with groups, ungrouped control is grey.
 - Use names from the RTL. No tags, badges, icons or slogans inside blocks.
 - Keep it compact. The symbols should dominate the picture, not the wires between them, and the text must be readable when the whole diagram fits on a page. Do not leave empty columns.
 - If the renderer warns that the drawing is wide, fold it: put submodules above each other in one column instead of one long row, close a submodule, or tag control wires.

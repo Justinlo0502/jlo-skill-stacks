@@ -30,7 +30,11 @@ PIN_PX, NAME_PX, WIRE_PX = 14, 16, 14
 HEAD_PX = 18
 HEAD = 40                   # title strip of an expanded module
 DASH = "6 4"
-# Symbols are white. A colour always answers "why is this one different?", and the key says so.
+# A colour always says how parts relate, and the key names it.
+# Relationship groups, in the order the spec lists them: (line, block fill). Checked for contrast
+# on white and for red-green colour blindness; more than these four cannot be told apart.
+PALETTE = [("#2E75B6", "#E6EEF6"), ("#6C366C", "#EDE7ED"), ("#3F9090", "#E8F2F2"), ("#A8842C", "#F5F0E6")]
+GROUP_MIN = 2.0             # a coloured single-bit wire is drawn this thick, so its hue shows
 # mark: (legend name, fill, line)
 MARKS = {
     "added":   ("Added", "#D3ECD7", "#2F7D3F"),
@@ -110,7 +114,7 @@ class Node:
 
     def __init__(self, nid, typ, w, h):
         self.id, self.type, self.w, self.h = nid, typ, w, h
-        self.mark, self.spec = None, {}
+        self.mark, self.spec, self.group = None, {}, None
         self.x = self.y = 0
         self.col = self.row = 0
         self.pins, self.prims, self.texts, self.halo = [], [], [], []
@@ -466,7 +470,7 @@ class Module:
         self.warn = []
         self.nodes, self.ports = {}, {}
         self.mark = None
-        self.ctx = ctx = {"focus": ctx.get("focus"), "clk": d.get("clk", ctx["clk"]), "rst": d.get("rst", ctx["rst"])}
+        self.ctx = ctx = {"focus": ctx.get("focus"), "groups": ctx["groups"], "clk": d.get("clk", ctx["clk"]), "rst": d.get("rst", ctx["rst"])}
         for role in ("in", "out"):
             for s in d.get(role, []):
                 name, bits = split_range(s)
@@ -576,6 +580,18 @@ class Module:
             kind = wr.get("kind", "data")
             if kind not in ("data", "control"):
                 self.fail(f"wire {name}: kind must be data or control")
+            group = wr.get("group")
+            if group is not None:
+                if group not in self.ctx["groups"]:
+                    self.fail(f"wire {name}: group '{group}' is not listed in the top-level 'groups'")
+                group = self.ctx["groups"][group]
+            # blue means control only in a drawing without groups; with them it would read as a group
+            base = group[1] if group else INK if kind == "data" else FRAME if self.ctx["groups"] else CTL
+            width = BIT if str(bits) == "1" else BUS
+            if group:
+                width = max(width, GROUP_MIN)
+            for p in sinks + [src]:
+                p["wired"] = (kind, group)
             tag = wr.get("tag")
             if tag:
                 label = label or wr["from"].split(".")[0]
@@ -585,7 +601,7 @@ class Module:
                 # an output port is always wired: a stub on a port at the far edge helps nobody
                 tagged = [p for t, p in zip(named, sinks) if (tag is True or t in tag) and p["node"].type != "port"]
                 mark = self.check_mark(wr, f"wire {name}")
-                look = (MARKS[mark][2] if mark else CTL if kind == "control" else INK, BIT if str(bits) == "1" else BUS)
+                look = (MARKS[mark][2] if mark else base, width)
                 for p in tagged:
                     p["look"], p["stub"] = look, label
                 sinks = [p for p in sinks if p not in tagged]
@@ -600,7 +616,7 @@ class Module:
                     and src["node"].type in ("add", "alu"):
                 self.warn.append(f"{self.path}: wire {name} has no width, so it is drawn as 1 bit; set 'bits'")
             self.nets.append(dict(i=len(self.nets), name=name, src=src, sinks=sinks, bits=bits, label=label,
-                                  kind=kind, sw=BIT if str(bits) == "1" else BUS,
+                                  kind=kind, sw=width, base=base, group=group,
                                   mark=self.check_mark(wr, f"wire {name}"), marked={}, show=str(bits) != "1" and "[" not in src["text"]))
         for n in self.nodes.values():
             for p in n.pins:
@@ -630,6 +646,34 @@ class Module:
                 q["stub"] = q.get("tag") or name
                 p.halo = []
                 self.add_stub(p, q)
+
+    def tint(self):
+        """A symbol whose data wires all belong to one group takes that group's colour."""
+        for n in [*self.nodes.values(), *self.ports.values()]:
+            if n.child:
+                n.child.tint()
+                continue
+            seen = {g for kind, g in (p.get("wired", ("control", None)) for p in n.pins) if g or kind == "data"}
+            n.group = seen.pop() if len(seen) == 1 else None
+
+    def marked(self):
+        return bool(self.mark or any(e["mark"] for e in self.nets)
+                    or any(n.mark or (n.child and n.child.marked()) for n in [*self.nodes.values(), *self.ports.values()]))
+
+    def ungroup(self):
+        """Drop relationship colours, so that a drawing with marks shows only those."""
+        for n in [*self.nodes.values(), *self.ports.values()]:
+            n.group = None
+            for p in n.pins:
+                if p["stub"] and "look" in p:
+                    wired = p.get("wired")
+                    p["look"] = (CTL if wired and wired[0] == "control" else INK, p["look"][1])
+            if n.child:
+                n.child.ungroup()
+        for e in self.nets:
+            if e["group"]:
+                e["sw"] = BIT if str(e["bits"]) == "1" else BUS
+            e["group"], e["base"] = None, CTL if e["kind"] == "control" else INK
 
     @staticmethod
     def add_stub(n, p):
@@ -1044,7 +1088,7 @@ class Module:
 # ---------------------------------------------------------------- output
 
 def wire_style(e, mark=None):
-    return MARKS[mark][2] if mark else CTL if e["kind"] == "control" else INK, e["sw"]
+    return MARKS[mark][2] if mark else e["base"], e["sw"]
 
 
 def edge_marks(e):
@@ -1067,13 +1111,18 @@ def stub_line(n, p):
             "bottom": (x, ay, x, y + 16, x, y + 24, "middle"), "top": (x, ay, x, y - 16, x, y - 24, "middle")}[p["side"]]
 
 
+def label_colour(col):
+    """Names stay dark on group colours: the lighter hues are too faint for small text."""
+    return INK if any(col == line for line, _ in PALETTE) else col
+
+
 def style_of(n, kind):
     """(fill, stroke, width)"""
-    fill, line = MARKS[n.mark][1:] if n.mark else ("#FFFFFF", INK)
+    fill, line = MARKS[n.mark][1:] if n.mark else (n.group[2], n.group[1]) if n.group else ("#FFFFFF", INK)
     if kind == "bar":
         return line, line, 1
     if kind == "port":
-        return fill, line if n.mark else FRAME, 1.5
+        return fill, line if n.mark or n.group else FRAME, 1.5
     return {"body": (fill, line, 2), "line": ("none", line, 1.6), "dot": ("#FFFFFF", line, 1.6)}[kind]
 
 
@@ -1127,26 +1176,37 @@ def compare(old, new):
     pair(stubs(old), stubs(new), set_stub, set_stub)
 
 
-def legend(tops, right, focus):
+def key_line(k, groups):
+    """(colour, width) of the key sample for a group or a line type."""
+    if k in groups:
+        return groups[k][1], BUS
+    return (FRAME if groups else CTL) if k == "ctl" else INK, BUS if k == "bus" else BIT
+
+
+def legend(tops, right, focus, groups):
     """Marks and line types in use: (mark or line, name, x, y) and the total height."""
-    marks, lines = set(), set()
+    marks, lines, used = set(), set(), set()
 
     def walk(m):
         marks.add(m.mark)
         for n in [*m.nodes.values(), *m.ports.values()]:
             marks.add(n.mark)
-            lines.update("ctl" for p in n.pins if p.get("look", (INK,))[0] == CTL)
+            lines.update("ctl" for p in n.pins if p.get("look", (INK,))[0] in (CTL, FRAME))
             if n.child:
                 walk(n.child)
         for e in m.nets:
             ms = edge_marks(e)
             marks.update(ms)
-            if None in ms:
+            if e["group"]:
+                used.add(e["group"][1])
+            if None in ms and not e["group"]:      # a group has its own key entry
                 lines.add("ctl" if e["kind"] == "control" else "bit" if e["sw"] == BIT else "bus")
     for m in tops:
         walk(m)
     names = {"bus": "Bus", "bit": "Single bit", "ctl": "Control signal"}
-    items = [(k, MARKS[k][0] or focus, 16) for k in MARKS if k in marks] + [(k, names[k], 28) for k in names if k in lines]
+    items = [(k, MARKS[k][0] or focus, 16) for k in MARKS if k in marks]
+    items += [(k, g[0], 28) for k, g in groups.items() if g[1] in used]
+    items += [(k, names[k], 28) for k in names if k in lines]
     out, x, y = [], 0, 0
     for k, name, icon in items:
         w = icon + 8 + text_w(name, PIN_PX) + 22
@@ -1164,7 +1224,7 @@ def svg_path(cmds, ox=0, oy=0):
     return "".join(o)
 
 
-def to_svg(title, panels, key, w, h, x0, ky):
+def to_svg(title, panels, key, w, h, x0, ky, groups):
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {num(w)} {num(h)}" width="{num(w)}" height="{num(h)}" '
          f'role="img" aria-labelledby="t" font-family="{FONT}">', f'<title id="t">{escape(title)}</title>',
          f'<rect width="{num(w)}" height="{num(h)}" fill="#FFFFFF"/>']
@@ -1197,7 +1257,7 @@ def to_svg(title, panels, key, w, h, x0, ky):
                     a, b, c, d, tx, ty, anchor = stub_line(n, p)
                     col, sw = p.get("look", (INK, BIT))
                     o.append(f'<path d="M{num(nx + a)} {num(ny + b)}L{num(nx + c)} {num(ny + d)}" stroke="{col}" stroke-width="{sw}"/>')
-                    text(p["stub"], nx + tx, ny + ty, anchor, col=col)
+                    text(p["stub"], nx + tx, ny + ty, anchor, col=label_colour(col))
             if n.child:
                 module(n.child, nx, ny, depth + 1)
             for pr in n.prims:
@@ -1215,11 +1275,11 @@ def to_svg(title, panels, key, w, h, x0, ky):
                 col, _ = wire_style(e, edge_marks(e)[t["edge"]])
                 x, y = ox + t["x"], oy + t["y"]
                 if t["text"]:
-                    text(t["text"], x, y - 9, "start", WIRE_PX, True, col)
+                    text(t["text"], x, y - 9, "start", WIRE_PX, True, label_colour(col))
                     x += text_w(t["text"], WIRE_PX, True) + 6
                 if e["show"]:
                     o.append(f'<path d="M{num(x)} {num(y + 6)}L{num(x + 8)} {num(y - 6)}" stroke="{col}" stroke-width="1.5"/>')
-                    text(e["bits"], x + 10, y - 9, "start", PIN_PX, False, col)
+                    text(e["bits"], x + 10, y - 9, "start", PIN_PX, False, label_colour(col))
 
     if title != panels[0][2].name:
         text(title, x0, 28, "start", 22, True)
@@ -1232,7 +1292,8 @@ def to_svg(title, panels, key, w, h, x0, ky):
         if k in MARKS:
             o.append(f'<rect x="{num(x)}" y="{num(y)}" width="16" height="16" fill="{MARKS[k][1]}" stroke="{MARKS[k][2]}" stroke-width="1.5"{dash(k)}/>')
         else:
-            o.append(f'<path d="M{num(x)} {num(y + 8)}h28" stroke="{CTL if k == "ctl" else INK}" stroke-width="{BUS if k == "bus" else BIT}"/>')
+            col, sw = key_line(k, groups)
+            o.append(f'<path d="M{num(x)} {num(y + 8)}h28" stroke="{col}" stroke-width="{sw}"/>')
         text(name, x + icon + 8, y + 8, "start", PIN_PX)
     return "\n".join(o + ["</svg>", ""])
 
@@ -1268,7 +1329,7 @@ def dot_colours(e):
     return [wire_style(e, next(m for (_, b, _), m in zip(e["edges"], ms) if b == ("dot", i)))[0] for i in range(len(e["dots"]))]
 
 
-def to_drawio(title, panels, key, w, h, x0, ky):
+def to_drawio(title, panels, key, w, h, x0, ky, groups):
     o = []
     dash = lambda mark: f"dashed=1;dashPattern={DASH};fixDash=1;" if mark == "removed" else ""
     font = "fontFamily=Arial;"
@@ -1334,7 +1395,7 @@ def to_drawio(title, panels, key, w, h, x0, ky):
                     at = end("pin", p, None)
                     tw = text_w(p["stub"], PIN_PX) + 4
                     host, hx, hy = (at[0], 0, 10 - p["y"]) if n.child else (sid(n), 0, 0)
-                    text(tid, p["stub"], hx + tx, hy + ty, anchor, PIN_PX, False, col, host,
+                    text(tid, p["stub"], hx + tx, hy + ty, anchor, PIN_PX, False, label_colour(col), host,
                          pad=0 if anchor == "middle" else 3)
                     edge(tid + "-w", mid, at, (tid, *{"left": (1, .5), "right": (0, .5), "bottom": (.5, 0), "top": (.5, 1)}[p["side"]]),
                          [], col, sw)
@@ -1364,7 +1425,7 @@ def to_drawio(title, panels, key, w, h, x0, ky):
                     o.append(f'<mxCell id={quoteattr(i)} value={quoteattr(escape(str(value)))} style={quoteattr(style)} vertex="1" connectable="0" '
                              f'parent={quoteattr(eid)}><mxGeometry x="{rel:.5f}" {size}relative="1" as="geometry"><mxPoint x="{-ww / 2 if ww else 0:g}" y="{dy}" as="offset"/></mxGeometry></mxCell>')
                 x = t["x"]
-                ls = "edgeLabel;html=1;resizable=0;align=center;verticalAlign=middle;labelBackgroundColor=none;" + font + f"fontColor={col};"
+                ls = "edgeLabel;html=1;resizable=0;align=center;verticalAlign=middle;labelBackgroundColor=none;" + font + f"fontColor={label_colour(col)};"
                 if t["text"]:
                     tw = text_w(t["text"], WIRE_PX, True)
                     on_wire(eid + "-name", t["text"], ls + f"fontSize={WIRE_PX};fontStyle=1;", x + tw / 2, -9, 0, 0)
@@ -1385,7 +1446,8 @@ def to_drawio(title, panels, key, w, h, x0, ky):
         if k in MARKS:
             vertex(f"key-{i}", "", f"html=1;fillColor={MARKS[k][1]};strokeColor={MARKS[k][2]};strokeWidth=1.5;{dash(k)}", x, y, 16, 16)
         else:
-            o.append(f'<mxCell id="key-{i}" style="html=1;endArrow=none;strokeColor={CTL if k == "ctl" else INK};strokeWidth={BUS if k == "bus" else BIT};" '
+            col, sw = key_line(k, groups)
+            o.append(f'<mxCell id="key-{i}" style="html=1;endArrow=none;strokeColor={col};strokeWidth={sw};" '
                      f'edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="{num(x)}" y="{num(y + 8)}" as="sourcePoint"/>'
                      f'<mxPoint x="{num(x + 28)}" y="{num(y + 8)}" as="targetPoint"/></mxGeometry></mxCell>')
         text(f"key-{i}-text", name, x + icon + 8, y + 8, "start", PIN_PX, False, INK, "1", part=False)
@@ -1408,8 +1470,14 @@ def read(path):
     spec = json.loads(Path(path).read_text(encoding="utf-8"))
     spec.setdefault("name", spec.get("module") or Path(path).stem)
     spec.pop("module", None)
-    top = Module(spec, {"clk": "clk", "rst": None, "focus": spec.get("focus")})
+    names = spec.get("groups", {})
+    if not isinstance(names, dict) or len(names) > len(PALETTE):
+        raise SpecError(f"'groups' maps a wire group to its name in the key, with at most {len(PALETTE)} groups; "
+                        "merge related groups, or leave the least important wires dark")
+    groups = {k: (v, *PALETTE[i]) for i, (k, v) in enumerate(names.items())}
+    top = Module(spec, {"clk": "clk", "rst": None, "focus": spec.get("focus"), "groups": groups})
     top.solve()
+    top.tint()
     return spec, top
 
 
@@ -1442,7 +1510,14 @@ def main():
     else:
         panels.append(("top", "", top, y))
         y += top.h + 18
-    key, kh = legend(tops, wide, spec.get("focus"))
+    if old or top.marked():
+        for m in tops:
+            m.ungroup()
+    groups = top.ctx["groups"]
+    for k, g in groups.items():
+        if not (old or top.marked()) and f'"group": "{k}"' not in json.dumps(spec):
+            print(f"warning: group '{k}' has no wires", file=sys.stderr)
+    key, kh = legend(tops, wide, spec.get("focus"), groups)
     w, h = wide + 48, y + kh + 24
     base = Path(args.out) if args.out else Path(args.spec).with_suffix("")
     if old and not args.out:
@@ -1450,7 +1525,7 @@ def main():
     base.parent.mkdir(parents=True, exist_ok=True)
     for ext, fn in ((".drawio", to_drawio), (".svg", to_svg)):
         f = base.with_name(base.name + ext)
-        f.write_text(fn(title, panels, key, w, h, x0, y), encoding="utf-8")
+        f.write_text(fn(title, panels, key, w, h, x0, y, groups), encoding="utf-8")
         print(f"wrote {f}")
     return 0
 
