@@ -1,0 +1,31 @@
+{
+  "title": "AXI4-Stream gain stage",
+  "name": "axis_scaler",
+  "rst": "rst_n",
+  "groups": {"s": "Input stream (s_axis)", "m": "Output stream (m_axis)"},
+  "in": ["s_axis_tdata[31:0]", "s_axis_tvalid", "s_axis_tlast", "gain[7:0]", "m_axis_tready", "clk", "rst_n"],
+  "out": ["s_axis_tready", "m_axis_tdata[31:0]", "m_axis_tvalid", "m_axis_tlast"],
+  "nodes": [
+    {"id": "mul", "type": "op", "symbol": "×", "at": [2, 0]},
+    {"id": "r_data", "type": "reg", "name": "data_q", "bits": 32, "en": true, "at": [3, 0]},
+    {"id": "r_last", "type": "reg", "name": "last_q", "bits": 1, "en": true, "at": [3, 1]},
+    {"id": "r_valid", "type": "reg", "name": "valid_q", "bits": 1, "en": true, "at": [3, 2]},
+    {"id": "empty", "type": "not", "at": [1, 3]},
+    {"id": "ready", "type": "or", "at": [2, 3]},
+    {"id": "take", "type": "and", "at": [2, 1]}
+  ],
+  "wires": [
+    {"from": "s_axis_tdata", "group": "s", "to": "mul.a"},
+    {"from": "gain", "to": "mul.b"},
+    {"from": "mul", "group": "s", "to": "r_data.d", "bits": 32},
+    {"from": "r_data", "group": "m", "to": "m_axis_tdata"},
+    {"from": "s_axis_tlast", "group": "s", "to": "r_last.d"},
+    {"from": "r_last", "group": "m", "to": "m_axis_tlast"},
+    {"from": "s_axis_tvalid", "group": "s", "to": ["take.a", "r_valid.d"], "kind": "control"},
+    {"from": "take", "to": ["r_data.en", "r_last.en"], "kind": "control", "label": "accept"},
+    {"from": "r_valid", "group": "m", "to": ["m_axis_tvalid", "empty.a"], "kind": "control"},
+    {"from": "empty", "to": "ready.a", "kind": "control"},
+    {"from": "m_axis_tready", "group": "m", "to": "ready.b", "kind": "control"},
+    {"from": "ready", "group": "s", "to": ["s_axis_tready", "take.b", "r_valid.en"], "kind": "control"}
+  ]
+}

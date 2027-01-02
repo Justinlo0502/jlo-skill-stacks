@@ -7,6 +7,7 @@
 3. `generate` / `if generate`: draw only the branch the chosen parameters select, and say which you left out.
 4. Ignore assertions, verification-only `ifdef` code and lint tie-offs.
 5. More than about 15 symbols and no submodules: make several diagrams (for example control, datapath, output), each a complete module spec with the same signal names. Do not invent submodules the code does not have. If you box up a group of logic anyway, say so in its `desc`.
+6. Decide the colour groups (SKILL.md, "Colour"). Port name prefixes such as `s_axis_` or `wb_` show the interfaces, and the clocks of the `always` blocks show the clock domains.
 
 ## Registers
 
